@@ -1,0 +1,64 @@
+site_name: Oposicions informàtica C1 · Castelló
+site_description: Preparació no oficial de la borsa de treball de tècnic especialista en informàtica
+site_url: https://jossanmar9.github.io/opos/
+repo_url: https://github.com/jossanmar9/opos
+theme:
+  name: material
+  language: ca
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Mode fosc
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Mode clar
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Inici: index.md
+  - Guia de preparació: guia.md
+  - Sistemes informàtics:
+      - "1. Components de l'ordinador": temes/01.md
+      - "2. Windows": temes/02.md
+      - "3. Xarxes": temes/03.md
+      - "4. Instal·lació i manteniment": temes/04.md
+  - Productivitat i suport:
+      - "5. Ofimàtica": temes/05.md
+      - "6. Suport a l'usuari": temes/06.md
+      - "7. Còpies de seguretat": temes/07.md
+  - Programació:
+      - "8. Algorismes": temes/08.md
+      - "9. Estructures de control": temes/09.md
+      - "10. Orientació a objectes": temes/10.md
+  - Bases de dades:
+      - "11. Bases de dades": temes/11.md
+      - "12. SQL": temes/12.md
+  - Web i aplicacions:
+      - "13. HTML i CSS": temes/13.md
+      - "14. Desenrotllament d'aplicacions": temes/14.md
+  - Seguretat i Administració:
+      - "15. Seguretat de la informació": temes/15.md
+      - "16. Protecció de dades": temes/16.md
+      - "17. ENS": temes/17.md
+      - "18. Xarxa SARA": temes/18.md
+  - Pràctica:
+      - Tests: practica/tests.md
+      - Supòsits: practica/suposits.md
+      - Simulacres: practica/simulacres.md
+  - Bibliografia: bibliografia.md
