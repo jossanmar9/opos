@@ -57,6 +57,7 @@ nav:
       - "16. Protecció de dades": temes/16.md
       - "17. ENS": temes/17.md
       - "18. Xarxa SARA": temes/18.md
+  - Repàs ràpid: repas/index.md
   - Pràctica:
       - Tests: practica/tests.md
       - Supòsits: practica/suposits.md
