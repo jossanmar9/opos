@@ -60,6 +60,7 @@ nav:
   - Repàs ràpid: repas/index.md
   - Pràctica:
       - Tests: practica/tests.md
+      - Preguntes de desenrotllament: practica/desenrotllament.md
       - Supòsits: practica/suposits.md
       - Simulacres: practica/simulacres.md
   - Bibliografia: bibliografia.md
