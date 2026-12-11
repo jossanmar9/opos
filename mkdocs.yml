@@ -63,4 +63,6 @@ nav:
       - Preguntes de desenrotllament: practica/desenrotllament.md
       - Supòsits: practica/suposits.md
       - Simulacres: practica/simulacres.md
+  - Banc ampliat:
+      - Tema 1: practica/banc/01.md
   - Bibliografia: bibliografia.md
