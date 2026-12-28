@@ -2,11 +2,15 @@ site_name: Oposicions informàtica C1 · Castelló
 site_description: Preparació no oficial de la borsa de treball de tècnic especialista en informàtica
 site_url: https://jossanmar9.github.io/opos/
 repo_url: https://github.com/jossanmar9/opos
+hooks:
+  - scripts/web_hook.py
 theme:
   name: material
   language: ca
   features:
+    - navigation.tabs
     - navigation.sections
+    - search.highlight
     - navigation.indexes
     - search.suggest
     - content.code.copy
@@ -32,6 +36,8 @@ markdown_extensions:
       permalink: true
 nav:
   - Inici: index.md
+  - Descàrregues PDF: descargues.md
+  - Entrenament online: entrenar.md
   - Guia de preparació: guia.md
   - Sistemes informàtics:
       - "1. Components de l'ordinador": temes/01.md
@@ -70,3 +76,4 @@ nav:
       - Tema 4: practica/banc/04.md
       - Tema 5: practica/banc/05.md
   - Bibliografia: bibliografia.md
+

@@ -1,6 +1,5 @@
 # Supòsits pràctics
 
-!!! warning "En preparació"
-    Pendent de redactar els 30 supòsits amb enunciat, criteris de resolució i solució raonada.
+El banc recull 85 situacions amb solució orientativa, principalment a partir dels casos resolts del temari i un nou exercici de maquinari. Estan disponibles per tema i bloc en l'aplicació i en PDF. Els casos són escenaris didàctics ficticis, no informació interna confirmada de l'Ajuntament.
 
-Es prioritzaran incidències de Windows, connectivitat, còpies de seguretat, atenció a usuaris, SQL i seguretat.
+[Resoldre supòsits online](../entrenament/index.html) · [Descargar els PDF de preguntes i solucions](../descargues.md).

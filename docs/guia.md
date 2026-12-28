@@ -18,3 +18,10 @@ La part de maquinari, Windows, xarxes i suport té una aplicació molt pràctica
 
 !!! warning "Material no oficial"
     Aquesta web no substituïx les bases ni els textos jurídics actualitzats. Els recursos d'entrenament no prediuen la forma exacta de l'examen.
+
+
+## Material revisat
+
+El temari recorre els 18 epígrafs de l’annex I, ampliats amb procediments municipals orientatius, casos tècnics i exemples. Els blocs són didàctics. Practica especialment la redacció: diagnòstic, hipòtesis, proves segures, justificació, acció autoritzada i validació.
+
+[Entrenament](entrenar.md) · [PDF](descargues.md).

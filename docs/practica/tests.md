@@ -1,6 +1,8 @@
 # Banc de tests per temes
 
-Quatre opcions i una resposta correcta. Intenta respondre abans de desplegar la solució.
+[Practica online amb 467 preguntes](../entrenament/index.html) · [Cuaderns en PDF](../descargues.md).
+
+La selecció inicial d’esta pàgina es conserva. Quatre opcions i una resposta correcta. Intenta respondre abans de desplegar la solució.
 
 ## Tema 1. Maquinari
 
@@ -990,4 +992,5 @@ Quatre opcions i una resposta correcta. Intenta respondre abans de desplegar la 
 
 ??? success "Resposta"
     **B. Deu dies naturals**
+
 

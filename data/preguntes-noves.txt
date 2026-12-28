@@ -1,0 +1,143 @@
+# 6
+Una usuària avisa que no pot imprimir, però no sabem si altres equips fallen. Quina és la primera comprovació útil?|Delimitar si l'error afecta un document, equip o tota la impressora|Reinstal·lar el sistema operatiu|Canviar tots els controladors de l'oficina|Donar permís d'administrador|Aïllar l'abast evita canvis innecessaris.
+Què diferencia una sol·licitud de servici d'una incidència?|La sol·licitud demana un servici previst; la incidència és una interrupció o degradació|La sol·licitud sempre té prioritat màxima|Una incidència no es registra|La sol·licitud no requerix autorització mai|Una alta autoritzada és una petició; una impressora que falla és una incidència.
+Una mateixa fallada d'accés afecta 15 persones. Què convé fer?|Relacionar els tiquets amb la incidència principal i escalar l'impacte|Tancar tots els tiquets sense comprovar|Tractar cadascun com un problema físic independent|Preguntar les contrasenyes a totes les persones|Un registre principal facilita coordinació i comunicació.
+Quina dada no s'ha d'incloure en un tiquet ordinari?|Contrasenya d'un compte corporatiu|Hora de la fallada|Codi d'error|Identificador d'actiu necessari|Els secrets requerixen custòdia específica i no han d'aparéixer en tiquets.
+Què és un workaround?|Una alternativa temporal per recuperar el servici sense eliminar necessàriament la causa|Una prova de restauració de totes les còpies|Un canvi definitiu que sempre elimina la causa|La prioritat del tiquet|Una solució temporal no substituïx investigar la causa recurrent.
+Quina informació és imprescindible en un escalat tècnic?|Símptomes, abast, proves i resultats|Només la frase no funciona|Contrasenyes de tots els usuaris|Únicament el número de tiquet sense context|Les dades de diagnòstic permeten continuar sense repetir treball.
+De 80 casos amb termini aplicable, 72 es resolen dins del termini. Quin és el compliment?|90 %|80 %|72 %|8 %|72/80 × 100 = 90 %.
+Quin indicador mostra si una solució ha sigut insuficient en una part dels casos?|Taxa de reobertura|Nombre de monitors|Capacitat del disc de suport|Longitud mitjana de contrasenya|La reobertura pot indicar resolució incompleta i necessita anàlisi.
+Per confirmar una resolució de correu, quina prova és més adequada?|Enviar i rebre un missatge de prova autoritzat amb la persona afectada|Mirar simplement si l'escriptori arranca|Borrar totes les carpetes del compte|Canviar la prioritat del tiquet|Cal validar la funcionalitat real que fallava.
+Què cal fer si una petició implica accedir a informació d'una altra unitat?|Comprovar autorització i necessitat abans de concedir l'accés|Concedir permisos si hi ha urgència verbal|Compartir la credencial d'un administrador|Deshabilitar el control de permisos|El suport no decidix permisos sense procediment.
+# 7
+Dilluns hi ha una completa i dimarts i dimecres incrementals. Què cal per recuperar dimecres amb una cadena convencional?|Completa i les dues incrementals en orde|Només la incremental de dimecres|Només la completa|Completa i incremental de dimarts exclusivament|Cada incremental depén dels canvis anteriors necessaris.
+Quina còpia tradicional acumula canvis des de l'última completa?|Diferencial|Incremental sempre|RAID 1|Cau de memòria|La diferencial conté els canvis respecte de la completa de referència.
+El servici pot perdre com a màxim 30 minuts de dades. Quin objectiu és?|RPO|RTO|MTBF|IOPS|RPO limita la pèrdua temporal acceptable.
+Una còpia es restaura en cinc hores i l'RTO és quatre. Què conclous?|No s'ha complit l'RTO|S'ha complit per tindre una còpia|No es pot mesurar l'RTO|L'RPO és necessàriament zero|El temps de recuperació supera l'objectiu.
+Què ha de comprovar una restauració de prova?|Que dades i aplicacions siguen recuperables i funcionals|Només que existix un nom de fitxer|Només el color de la consola|Que totes les còpies es puguen eliminar|Un treball finalitzat no garantix recuperació.
+Quina mesura protegeix davant l'eliminació de còpies amb credencials de producció?|Còpia immutable o offline amb accés separat|Una carpeta més del mateix disc|RAID 0|Desactivar les alertes|Separa el domini de fallada i les credencials.
+Una instantània local depén del volum base. Quin risc conserva?|La pèrdua del volum pot impedir la recuperació|Garantix una còpia externa|Permet recuperar sempre sense volum|Elimina la necessitat de retenció|La dependència no dona protecció independent.
+Quin concepte determina durant quant de temps es conserven les còpies?|Retenció|Latència|Màscara de xarxa|Freqüència de CPU|La retenció determina conservació de punts.
+Per copiar 80 GB a 200 MB/s en unitats decimals, quin temps ideal cal?|400 s|40 s|1600 s|160 s|80.000/200 = 400 segons.
+Què cal abans de restaurar sobre una ubicació de producció?|Verificar punt de recuperació, abast i autorització, i evitar sobreescriptura accidental|Esborrar totes les versions|Restaurar directament qualsevol fitxer|Desactivar registres|La restauració pot sobreescriure informació vàlida.
+# 8
+Quina propietat implica que un algorisme acaba després d'un nombre finit de passos?|Finitud|Volatilitat|Interoperabilitat|Herència|Un algorisme ha de finalitzar per entrades del domini previst.
+En un diagrama de flux, quin símbol representa usualment una decisió?|Rombe|Rectangle de procés|Oval d'inici o fi|Línia sense connexió|El rombe representa una condició amb branques.
+Per guardar el valor cert o fals, quin tipus és més apropiat?|Booleà|Enter sense restriccions|Cadena de text obligatòriament|Decimal monetari|El booleà representa dos valors lògics.
+Què val 17 % 5 en Python?|2|3|5|12|És el residu de dividir 17 entre 5.
+Quina és l'eixida de int("12") + 3 en Python?|15|123|12|Error per concatenació|int transforma la cadena en enter.
+En Python, què val 4 + 2 * 3?|10|18|12|6|La multiplicació precedix la suma.
+Si el percentatge és ús/capacitat, què cal validar?|Capacitat positiva i ús coherent|Només la longitud del nom de variable|Que capacitat siga zero|Que ús siga cadena sempre|S'evita divisió per zero i entrada inconsistent.
+Què fa una taula de seguiment?|Registra l'evolució de variables i condicions pas a pas|Compila el programa automàticament|Canvia el maquinari|Elimina totes les branques|Permet comprovar manualment l'algorisme.
+Quina diferència hi ha entre variable i constant conceptualment?|La variable pot canviar; la constant representa un valor que es manté|Les constants sempre són cadenes|Les variables mai tenen tipus|Les constants sempre ocupen més memòria|La constant evita dispersar valors que han de mantindre's.
+Què val not (True and False) en Python?|True|False|0.5|Error de sintaxi|True and False és False; la negació dóna True.
+# 9
+Quins valors recorre range(2, 7, 2)?|2, 4, 6|2, 4, 6, 8|2, 3, 4, 5, 6, 7|4, 6|El límit superior 7 no s'inclou.
+Un bucle while x < 5 amb x=5 s'executa quantes vegades?|Zero|Una|Cinc|Infinites sempre|La condició es comprova abans del cos.
+En un programa que sumera quantitats, amb quin valor inicial s'inicia normalment l'acumulador?|0|1|El primer índex obligatòriament|Un valor aleatori|Zero és l'element neutre de la suma.
+Què produeix break dins del bucle més intern?|Termina eixe bucle|Termina tots els programes oberts|Comença de nou eixe bucle|Canvia automàticament totes les variables|break ix del bucle on està.
+Què fa continue?|Passa a la següent iteració segons el control del bucle|Ix de la funció necessàriament|Elimina la condició|Executa dues vegades el cos|Omet les instruccions restants de la iteració.
+Un bucle exterior executa 3 iteracions i l'interior 4 per cadascuna. Quantes execucions del cos interior?|12|7|9|16|3 × 4 = 12.
+Quina condició accepta valors entre 0 i 10 inclosos en Python?|0 <= x <= 10|x < 0 and x > 10|x == 0 and x == 10|x > 0 or x < 10|La comparació encadenada inclou els dos límits.
+Quin error provoca usar un comptador sense actualitzar-lo si la condició sempre continua certa?|Bucle potencialment infinit|Error de tipus automàtic sempre|Conversió a cadena|Multiplicació de la RAM|La variable no progressa cap a la terminació.
+Per comptar equips actius en una llista, quina estructura correspon?|Recórrer i incrementar només si l'estat és actiu|Incrementar fora del bucle sempre|Eliminar cada element actiu|Restar una unitat per cada actiu|El comptador representa el nombre de coincidències.
+Què retorna sum([1, 3, 5])?|9|8|15|3|La suma és 1+3+5.
+# 10
+Què és un objecte en POO?|Instància concreta d'una classe|Només el fitxer que conté la classe|Una clau primària obligatòria|Una instrucció de xarxa|Té identitat, estat i comportament segons el model.
+Què descriu un atribut?|Una dada o estat associat a l'objecte|Una instrucció de retorn exclusivament|Una conexió SQL|Un paquet IP|Els atributs representen propietats de l'entitat.
+Quina pràctica protegeix l'estat coherent d'una incidència?|Mètodes de transició que validen la regla|Publicar sempre tots els camps modificables|Permetre que qualsevol codi canvie l'estat lliurement|Eliminar els atributs|L'encapsulació controla les modificacions.
+Dos objectes de la mateixa classe han de tindre llistes de notes pròpies. On inicialitzaries la llista?|En el constructor de cada instància|Com a única llista mutable de classe|En una constant global compartida|En una variable del sistema operatiu|Cada instància necessita un contenidor independent.
+Quan és apropiada l'herència entre Portatil i Equip?|Quan Portatil representa un tipus d'Equip i respecta el seu contracte|Només perquè tenen noms diferents|Quan els objectes no tenen relació|Quan vols compartir una contrasenya|L'herència modela especialització i substituïbilitat.
+Què permet el polimorfisme?|Invocar una operació comuna amb comportaments segons el tipus real|Eliminar totes les classes|Convertir cada mètode en atribut|Impedir la reutilització|Una interfície comuna facilita variants d'implementació.
+Equip té un objecte Assignacio associat. Quina relació és més natural?|Associació o composició segons el cicle de vida|Herència de Usuari|Identitat equivalent|Una variable buida|Una assignació és una entitat vinculada, no un tipus d'equip.
+Què representa self en un mètode d'instància de Python?|La instància que rep l'operació|Tots els objectes de la classe|La classe base exclusivament|El fitxer de codi|Permet accedir a atributs i mètodes de la instància.
+Quin avantatge té reutilitzar una classe amb responsabilitat definida?|Reduïx duplicació i concentra la validació|Garantix automàticament absència d'errors|Elimina necessitat de proves|Força una única classe per aplicació|La responsabilitat coherent facilita manteniment i proves.
+Què descriu un mètode tancar() d'una incidència?|Comportament que modifica l'estat segons regles|Només una etiqueta visual|Una taula de base de dades|Un controlador de dispositiu|Un mètode representa una operació de l'entitat.
+# 11
+Què identifica un registre de manera única en una taula?|Clau primària|Qualsevol camp de descripció|Nom del SGBD|Clau forana necessàriament|La PK imposa unicitat i absència de NULL.
+Una FK equip.dept_id referencia Departament.id. Què impedix una FK activa?|Referenciar un departament inexistent|Tindre molts equips en un departament|Crear un departament sense equips|Ordenar equips per id|És una restricció d'integritat referencial.
+Quina consulta conceptual troba registres amb data_baixa absent?|Data IS NULL|Data = NULL|Data = 0 sempre|Data = 'NULL' sempre|NULL es comprova amb IS NULL.
+Què evita separar el nom de departament en la seua taula?|Redundància i anomalies d'actualització|Tota necessitat de claus|La possibilitat de fer consultes|L'ús de relacions|Una única font de la dada facilita coherència.
+Quina relació representa un departament amb molts equips?|1:N|1:1 obligatòria|0:0|N:M necessàriament|Un departament pot referenciar-se des de moltes files d'equip.
+Què permet una transacció atòmica?|Aplicar totes les operacions o cap|Aplicar cada operació encara que la resta falle|Ignorar restriccions|Multiplicar l'espai disponible|L'atomicitat evita estats parcials.
+Quina diferència hi ha entre taula i camp?|La taula organitza registres i els camps representen propietats|Un camp conté totes les taules|Són sempre sinònims|Una taula és un protocol|Les columnes descriuen els atributs; les files les ocurrències.
+Què imposa UNIQUE(numero_serie) per a valors no nuls?|No repetir eixe número en dues files|No repetir el tipus d'equip|Només una fila en tota la taula|Crear una FK automàtica|La restricció valida unicitat del camp.
+Quin tipus és habitual per a quantitats enteres sense fracció?|INTEGER|BLOB|DATE|BOOLEAN sempre|Un enter representa quantitats discretes.
+Què aporta un índex sobre un camp consultat freqüentment?|Pot millorar lectures amb cost d'espai i escriptures|Garantix velocitat constant en totes les consultes|Elimina totes les restriccions|Substituïx una còpia de seguretat|Els índexs mantenen estructures de cerca.
+# 12
+Quina ordre consulta totes les columnes d'Equip?|SELECT * FROM Equip|SELECT Equip TO *|UPDATE * FROM Equip|INSERT * FROM Equip|SELECT especifica columnes i FROM la taula.
+Com filtres equips amb estat actiu?|WHERE estat = 'actiu'|GROUP BY 'actiu'|ORDER BY estat = 'actiu'|DELETE WHERE estat = 'actiu'|WHERE filtra files abans d'agregacions.
+Quina ordre afegix una fila nova?|INSERT INTO|UPDATE|DELETE|SELECT|INSERT crea registres.
+Què passa amb UPDATE Equip SET estat='baixa' sense WHERE?|Pot modificar totes les files elegibles|Només modifica la primera|No és SQL vàlid en cap SGBD|Crea una taula nova|Sense predicat no hi ha limitació de files.
+Com recuperes el nombre de files d'una taula?|SELECT COUNT(*) FROM Equip|SELECT SUM(*) FROM Equip|SELECT MAX(*) FROM Equip|SELECT ROW FROM Equip|COUNT(*) compta files.
+Quina clàusula ordena per id descendent?|ORDER BY id DESC|GROUP BY id DESC|WHERE id DESC|SORT id DESC|ORDER BY ordena el resultat.
+Quin JOIN conserva departaments encara que no tinguen equips?|LEFT JOIN amb Departament a l'esquerra|INNER JOIN|CROSS JOIN sempre|UNION ALL necessàriament|LEFT JOIN conserva files de l'esquerra.
+En LEFT JOIN amb cap equip coincident, què retorna COUNT(e.id) per al departament?|0|1|NULL|Error sempre|COUNT d'una columna no compta NULL.
+Quina ordre revertix una transacció pendent?|ROLLBACK|COMMIT|SELECT|CREATE|ROLLBACK desfà les modificacions de la transacció no confirmada.
+Què protegeix una sentència parametrizada?|Separa valors rebuts de la sintaxi SQL|Permet executar qualsevol cadena com a SQL|Elimina necessitat de permissions|Xifra totes les dades del disc|La parametrització reduïx risc d'injecció.
+# 13
+Quin element HTML conté el contingut principal visible?|body|head|meta|title|body representa el cos del document.
+Quin atribut d'un label associa el control al seu id?|for|href|src|class exclusivament|El valor de for coincidix amb l'id del control.
+Què defineix el selector CSS .avis?|Elements amb classe avis|Element amb id avis|Tots els elements avis únicament|Una propietat d'enllaç|El punt identifica classe.
+Una caixa content-box té width 100px, padding lateral 10px i border lateral 1px. Ample sense margin?|122px|100px|110px|120px|100+2×10+2×1 = 122.
+Què indica un codi HTTP 404?|Recurs no trobat|Autenticació correcta|Error exclusiu de DNS|Redirecció permanent sempre|404 és un estat HTTP relatiu al recurs.
+Quin atribut aporta una alternativa textual a una imatge informativa?|alt|style|width|target|alt comunica informació no visual.
+Quina opció facilita el disseny adaptable?|Media queries i disposicions flexibles|Amplària fixa de 2000px en totes les pantalles|Desactivar zoom|Text només en imatges|Els dissenys flexibles s'adapten a viewport.
+Quina propietat CSS canvia el color del text?|color|background-image|font-size|display|color controla el color de primer pla.
+Què significa que un formulari té required en un input?|El navegador comprova presència quan procedix, però cal validar al servidor|El servidor queda protegit de tota entrada maliciosa|El camp no s'envia mai|L'entrada queda xifrada al disc|La validació de client no és un control de servidor.
+En una web publicada en una subcarpeta, què pot causar un 404 del CSS?|Ruta absoluta que apunta a l'arrel del domini|L'ús de color blau|Un label amb for vàlid|L'ús d'un h1|Les rutes depenen de la ubicació de publicació.
+# 14
+Quin requisit és verificable?|Un equip amb préstec actiu no admet un segon préstec|L'aplicació serà genial|El programa sempre serà modern|La pantalla serà bona|Indica condició i resultat observable.
+Quin tipus de prova avalua una funció aïllada?|Unitària|Integració de tota la plataforma necessàriament|Acceptació final exclusivament|Desplegament|Una prova unitària avalua una unitat delimitada.
+Quina prova comprova que API i base de dades treballen juntes?|Integració|Ortografia|Prova exclusiva de CPU|Prova de color|Verifica interacció de components.
+Què comprova una prova de regressió?|Que canvis no trenquen funcions prèviament correctes|Que totes les aplicacions són noves|Que no hi ha comentaris|Que la RAM és suficient|Es repeixen proves rellevants després de modificacions.
+Què cal documentar en README?|Instal·lació, configuració sense secrets, execució i proves|Contrasenyes de producció|Només el logotip|Dades personals de prova|Facilita reproducció i manteniment.
+Què permet el control de versions?|Registrar canvis, comparar i recuperar versions|Substituir totes les còpies i autoritzacions|Evitar qualsevol prova|Executar automàticament totes les aplicacions|Git manté historial de versions.
+Quina pràctica ajuda a provar una regla de negoci?|Dades fictícies amb casos correctes, límits i errors|Provar només un cas perfecte|Modificar directament producció|Eliminar validacions|Cal comprovar comportament en diferents situacions.
+Què ha d'incloure un pla de desplegament?|Versió, verificació, còpia i reversió segons risc|Només l'hora d'inici|Desactivar tots els registres|Eliminar la documentació|Permet desplegar i recuperar de manera controlada.
+Quina capa ha de validar l'autorització d'una operació API?|Servidor o lògica autoritativa|Només CSS|Només el text del botó|Únicament el navegador|La interfície pot modificar-se; el servidor imposa el control.
+Dos tècnics reserven l'últim equip simultàniament. Què necessita el disseny?|Garantir la regla amb restricció o transacció coherent|Afegir només un color al botó|Augmentar el timeout sense control|Eliminar la base de dades|La concurrència pot generar duplicats.
+# 15
+Quina dimensió afecta la consulta no autoritzada d'un expedient?|Confidencialitat|Disponibilitat exclusivament|Capacitat|Latència|Es revela informació a qui no està autoritzat.
+Quina afecta una modificació indeguda de l'estat d'un tràmit?|Integritat|Només confidencialitat|Rendiment|Compatibilitat|Es perd exactitud o correcció de la informació.
+Una persona rep una petició MFA que no ha iniciat. Què ha de fer?|Rebutjar i comunicar pel canal establit|Aprovar per provar|Compartir el codi per correu|Desactivar el compte d'un company|Pot indicar intent d'accés no autoritzat.
+Un correu urgent demana credencials amb enllaç sospitós. Quina és la resposta adequada?|No usar l'enllaç i verificar per canal institucional|Enviar la contrasenya per confirmar|Obrir-lo i introduir dades fictícies sense autorització|Reenviar-lo a tot el personal indiscriminadament|Cal verificar i comunicar sense exposar credencials.
+Quina mesura minimitza l'impacte d'un compte compromés?|Permisos mínims i limitats|Permisos d'administrador per defecte|Compte compartit únic|Desactivar auditoria|Reduïx operacions i dades accessibles.
+Què és malware que xifra fitxers per extorsió?|Ransomware|DNS|Firmware|Hipervisor|Ransomware bloqueja dades o servicis per extorsionar.
+Si es detecta un endpoint compromés, què cal prioritzar?|Contenció coordinada i preservació d'evidències|Borrar tots els logs|Continuar utilitzant-lo sense informar|Enviar els fitxers a comptes personals|El procediment de resposta limita dany i conserva informació.
+Quina mesura no substituïx una còpia de seguretat independent?|RAID|Còpia externa verificada|Còpia offline|Còpia immutable independent|RAID aporta redundància, però replica canvis i té riscos compartits.
+Què aporta MFA?|Factors d'autenticació de categories diferents|Dos noms d'usuari idèntics|Dos fitxers de còpia del mateix secret|Un únic factor més curt|Combinar factors independents limita compromís.
+Què és una vulnerabilitat?|Una debilitat que pot ser aprofitada|Una còpia correcta|Un incident sempre consumat|Una llicència de programari|L'amenaça pot aprofitar una debilitat.
+# 16
+Quin reglament europeu regula amb caràcter general protecció de dades personals?|Reglament UE 2016/679|RD 311/2022|RD 4/2010|Llei 39/2015 exclusivament|RGPD; normativa complementària LOPDGDD.
+Quin principi requerix recopilar sols dades necessàries per a la finalitat?|Minimització|Portabilitat|Disponibilitat absoluta|Publicitat|Article 5.1.c RGPD.
+Quina dada és una categoria especial segons l'article 9 RGPD?|Dades relatives a la salut|Marca d'un teclat|Nombre d'impressores|Versió de Windows|Les dades de salut tenen règim reforçat.
+Quina base jurídica pot ser pertinent per a una tasca pública prevista legalment?|Missió en interés públic o exercici de poders públics|Consentiment obligatori en tots els tràmits|Publicitat per defecte|Cap base|Article 6.1.e i 6.3 RGPD segons el cas.
+Quin dret permet sol·licitar correcció de dades personals inexactes?|Rectificació|Portabilitat exclusivament|Oposició exclusivament|Disponibilitat|Article 16 RGPD.
+Quin dret no implica eliminar automàticament qualsevol dada administrativa?|Supressió|Accés|Rectificació|Informació|La supressió té condicions i excepcions, article 17.
+Una persona de suport rep una captura amb dades personals excessives. Què cal fer?|Limitar difusió i sol·licitar captura minimitzada si cal|Adjuntar-la a tots els tiquets|Publicar-la per documentar l'error|Enviar-la a un correu personal|Minimització i confidencialitat s'apliquen també al suport.
+Qui notifica a l'autoritat una violació quan correspon segons RGPD?|Responsable del tractament|Qualsevol empleat a títol personal automàticament|El fabricant de l'ordinador|La persona afectada necessàriament|Article 33; l'empleat comunica internament.
+Quan el responsable ha de notificar violació a l'autoritat si és possible?|Dins de 72 hores des que en té constància, quan siga exigible|Sempre després de 30 dies|A les 72 hores exactes sense excepció|No s'ha de notificar mai|Article 33 inclou condicions i sense dilació indeguda.
+Les dades pseudonimitzades que poden reidentificar-se continuen sent què?|Dades personals|Dades anònimes sempre|Dades no subjectes a cap control|Dades necessàriament públiques|La pseudonimització no equival a anonimització efectiva.
+# 17
+Quin reial decret regula l'ENS de referència?|RD 311/2022|RD 4/2010|RD 203/2021|RD 39/2015|El RD 311/2022 regula l'Esquema Nacional de Seguretat.
+Quina categoria resulta si una dimensió és alta?|Alta|Mitjana|Bàsica|Baixa automàticament|Annex I: una dimensió alta comporta categoria alta.
+Què recull l'annex II ENS?|Mesures de seguretat|Temari d'oposició|Terminis de notificació del RGPD exclusivament|Directori d'unitats|L'annex II agrupa mesures.
+En absència de nivell alt, si D és mitjana i altres bàsiques, quina categoria?|Mitjana|Alta|Bàsica|No classificable|El nivell màxim és mitjà.
+Quin principi justifica revisar configuracions davant canvis de risc?|Reavaluació periòdica|Confiança implícita|Publicació universal|Exclusió de responsabilitats|Art. 5 RD 311/2022.
+Què implica diferenciació de responsabilitats?|Distingir rols i evitar concentració indeguda de funcions|Cada empleat decidix tots els permisos|Compartir una credencial única|Eliminar registres|Els rols s'assignen segons responsabilitat.
+Què és una evidència de compliment de recuperació?|Resultat documentat de prova de restauració|Nom de la còpia sense prova|Logotip del fabricant|Llista de pantalles|Una prova valida la recuperabilitat real.
+Quina periodicitat mínima ordinària tenen auditories de categoria mitjana o alta?|Dos anys|Sis mesos sempre|Deu anys|Cap|Article 31 i annex III.
+Quina acció mostra gestió de canvis segura?|Autoritzar, provar, registrar i verificar el canvi|Instal·lar qualsevol programa demanat per telèfon|Desactivar protecció per agilitzar treball|Canviar permisos sense registre|Els canvis controlats limiten riscos.
+Quina diferència hi ha entre ENS i ENI?|ENS regula seguretat; ENI interoperabilitat|Són el mateix decret|ENS regula únicament ofimàtica|ENI és un antivirus|Són esquemes complementaris.
+# 18
+Què és la Xarxa SARA?|Infraestructura de comunicació i servicis entre administracions|Base única de dades personals|Un processador de textos|El gestor de contrasenyes municipal|Facilita interconnexió i accés a servicis.
+Quina funció té el Sistema d'Interconnexió de Registres?|Intercanviar assentaments registrals entre oficines integrades|Reparar discos|Emetre adreces IP als equips|Gestionar contrasenyes locals|SIR facilita intercanvi de registres.
+Què identifica DIR3?|Unitats orgàniques i oficines segons directori comú|Nuclis de la CPU|Versions de SQL|Discos de còpia|Permet identificació compartida.
+Quin servei facilita consultes de dades entre administracions autoritzades?|Plataforma d'Intermediació de Dades|Un switch domèstic|Impressió local|Administrador de tasques|PID proporciona servicis de consulta subjectes a condicions.
+Quina dimensió d'interoperabilitat assegura comprensió comuna del significat?|Semàntica|Només física|Termodinàmica|Geogràfica exclusivament|Els camps i codis han de tindre significat compartit.
+Què cal si un servei SARA és accessible però denega la petició?|Comprovar autorització, credencial i operació|Canviar IP a l'atzar|Desactivar els controls|Assumir que sempre és error del cable|La connectivitat no equival a autorització.
+Quin servei es relaciona amb validació de certificats i signatures?|@firma|DHCP|SMB|RAID|@firma facilita servicis de validació.
+Un assentament apunta a una unitat incorrecta. Què convé revisar primer si el transport funciona?|Codi de destí DIR3 i circuit de registre|RAM del servidor|Permisos NTFS locals de l'usuari|Tipus de monitor|El problema pot ser d'encaminament de negoci.
+Quina regla s'aplica a la consulta de dades accessibles tècnicament?|Només consultar amb finalitat i autorització procedents|Totes les dades són lliures per al personal|Es permet consulta per curiositat|No cal registre|La interconnexió no elimina les obligacions de protecció de dades.
+Què diferencia SARA de Cl@ve?|SARA facilita interconnexió; Cl@ve identificació electrònica|Ambdues són sistemes de fitxers|Cl@ve és un router|SARA és un compte local Windows|Tenen funcions diferents i complementàries.
