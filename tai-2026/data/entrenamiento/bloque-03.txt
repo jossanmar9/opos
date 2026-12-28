@@ -1,0 +1,234 @@
+# 1 | Modelado de datos y normalización
+@ Modelo entidad-relación
+Entidad | Tipo de objeto distinguible del dominio
+Atributo | Propiedad de entidad o relación
+Relación | Asociación entre entidades
+Cardinalidad | Número permitido de participaciones en asociación
+@ Restricciones
+PRIMARY KEY | Identifica cada fila de manera única y no nula
+FOREIGN KEY | Impone integridad referencial
+UNIQUE | Impide valores duplicados conforme semántica del motor
+CHECK | Evalúa condición declarada sobre valores
+@ Normalización
+1FN | Valores atómicos conforme al dominio y sin grupos repetitivos
+2FN | Sin dependencias parciales de atributos no clave respecto de claves candidatas
+3FN | Restringe dependencias transitivas de no clave según definición formal
+BCNF | Determinante de cada dependencia funcional no trivial es superclave
+@ Diseño de bases de datos
+Modelo conceptual | Representa realidad del negocio sin decisiones de almacenamiento
+Modelo lógico | Traduce estructuras al modelo de datos elegido
+Modelo físico | Define almacenamiento, índices y detalles de implementación
+Diccionario de datos | Documenta significado, tipos y restricciones de elementos
+@ Claves
+Superclave | Conjunto de atributos que identifica fila de manera única
+Clave candidata | Superclave mínima
+Clave alternativa | Clave candidata no elegida como primaria
+Clave compuesta | Clave formada por más de un atributo
+# 2 | Lenguajes de programación y estructuras de control
+@ Paradigmas
+Imperativo | Describe secuencia de instrucciones y cambios de estado
+Declarativo | Expresa objetivo o relaciones sin detallar todos los pasos
+Funcional | Computación centrada en evaluación y composición de funciones
+Orientado a objetos | Organiza comportamiento y estado mediante objetos
+@ Control
+Secuencia | Ejecuta instrucciones en orden
+Selección | Elige rama según condición
+Iteración | Repite un bloque conforme a condición o colección
+Recursión | Función que se llama a sí misma con caso base
+@ Tipos de datos
+Booleano | Valor lógico verdadero o falso
+Entero | Representación de números sin parte fraccionaria
+Cadena | Secuencia de caracteres
+Array | Colección indexada de elementos
+@ Operadores
+AND | Verdadero si ambos operandos booleanos son verdaderos
+OR | Verdadero si al menos un operando booleano es verdadero
+NOT | Invierte valor booleano
+XOR | Verdadero si exactamente uno de dos operandos booleanos es verdadero
+@ Herramientas y ejecución
+Compilador | Traduce programa a otra representación antes o durante ejecución
+Intérprete | Evalúa instrucciones de programa mediante un entorno de ejecución
+Depurador | Inspecciona ejecución, puntos de interrupción y variables
+Enlazador | Combina objetos y resuelve referencias para producir unidad final
+# 3 | SQL, procedimientos, eventos y disparadores
+@ Familias SQL
+DDL | Define o altera estructuras de datos
+DML | Manipula datos de tablas
+DCL | Gestiona permisos y autorizaciones
+TCL | Controla transacciones
+@ Consultas
+WHERE | Filtra filas antes de agregación
+GROUP BY | Agrupa filas por expresiones
+HAVING | Filtra grupos después de agregación
+ORDER BY | Ordena filas del resultado
+@ Uniones
+INNER JOIN | Filas que cumplen condición de unión en ambos lados
+LEFT JOIN | Todas las filas del lado izquierdo y coincidencias del derecho
+RIGHT JOIN | Todas las filas del lado derecho y coincidencias del izquierdo
+FULL OUTER JOIN | Filas coincidentes y no coincidentes de ambos lados
+@ Agregados
+COUNT(*) | Número total de filas del grupo
+SUM | Suma de valores no nulos
+AVG | Media de valores no nulos
+MAX | Mayor valor no nulo
+@ Automatización de BD
+Procedimiento almacenado | Rutina invocable que ejecuta operaciones definidas
+Función almacenada | Rutina que devuelve valor según contrato del motor
+Trigger | Rutina ejecutada ante evento de datos o esquema según motor
+Evento programado | Operación ejecutada conforme a planificación temporal del motor
+# 4 | POO, patrones y UML
+@ Pilares de POO
+Encapsulación | Oculta detalles internos detrás de interfaz controlada
+Abstracción | Selecciona características esenciales de un concepto
+Herencia | Construye un tipo a partir de características de otro
+Polimorfismo | Misma interfaz puede presentar comportamientos específicos de tipo
+@ Relaciones UML
+Asociación | Vínculo estructural entre clases
+Generalización | Relación entre especialización y tipo general
+Composición | Agregación fuerte con dependencia de ciclo de vida de partes
+Dependencia | Uso de un elemento que puede verse afectado por cambios de otro
+@ Diagramas UML
+Clases | Estructura estática de tipos y relaciones
+Secuencia | Interacciones ordenadas temporalmente entre participantes
+Actividades | Flujo de acciones y decisiones
+Casos de uso | Objetivos de actores respecto al sistema
+@ Patrones GoF
+Factory Method | Delega creación concreta a mecanismo de fabricación polimórfico
+Adapter | Adapta interfaz existente a esperada
+Observer | Notifica cambios a suscriptores
+Strategy | Permite intercambiar algoritmos mediante interfaz común
+@ SOLID
+SRP | Una razón principal de cambio por unidad
+OCP | Abierto a extensión y cerrado a modificación
+LSP | Subtipos sustituibles respetando contrato del supertipo
+DIP | Módulos de alto y bajo nivel dependen de abstracciones
+# 5 | Java EE, Jakarta EE y .NET
+@ Jakarta EE
+Jakarta Persistence | Persistencia objeto-relacional y gestión de entidades
+Jakarta REST | Creación de servicios REST
+Jakarta Servlet | Procesamiento de peticiones HTTP en contenedor web
+Jakarta CDI | Inyección de dependencias y contextos
+@ Java
+JVM | Máquina virtual que ejecuta bytecode
+JDK | Kit de desarrollo con compilador y herramientas
+JAR | Archivo de clases y recursos Java
+Maven | Herramienta de dependencias y construcción de proyectos
+@ .NET
+CLR | Entorno de ejecución de código administrado
+CIL | Lenguaje intermedio común
+JIT | Compilación a código máquina durante ejecución
+CTS | Sistema de tipos común
+@ Plataforma .NET
+ASP.NET Core | Marco de aplicaciones y servicios web
+Entity Framework Core | ORM y acceso a datos
+Razor | Sintaxis de plantillas que combina marcado y C#
+NuGet | Gestión y distribución de paquetes
+@ Componentes de aplicación
+Controlador | Recibe petición y coordina respuesta
+Servicio | Encapsula lógica de aplicación o negocio
+Repositorio | Abstrae acceso a persistencia
+DTO | Objeto de transferencia de datos entre capas o límites
+# 6 | Arquitecturas cliente-servidor, multicapas y servicios web
+@ Arquitecturas
+Cliente-servidor | Roles de solicitante y proveedor de servicios
+Tres capas | Separación de presentación, lógica y datos
+Microservicios | Servicios desplegables independientemente con límites definidos
+Monolito | Aplicación desplegada como unidad integrada
+@ Métodos HTTP
+GET | Recuperar representación de recurso
+POST | Procesar contenido según semántica del recurso
+PUT | Crear o sustituir estado del recurso identificado
+DELETE | Eliminar asociación entre recurso y funcionalidad actual
+@ Tecnologías de servicios
+SOAP | Protocolo de mensajes estructurados XML
+WSDL | Descripción de interfaces de servicios web
+REST | Estilo arquitectónico con interfaz uniforme y restricciones
+OpenAPI | Especificación para describir APIs HTTP
+@ Infraestructura
+Proxy inverso | Intermedia solicitudes hacia uno o varios servidores de origen
+Balanceador | Distribuye tráfico entre instancias de servicio
+API gateway | Entrada para gestión de APIs, políticas y encaminamiento
+Broker de mensajes | Intermediario de comunicación asíncrona entre productores y consumidores
+@ Integración
+Serialización | Conversión de objeto a representación transferible
+Autenticación | Verificación de identidad
+Autorización | Decisión sobre permisos de acceso
+Idempotencia | Repetir operación produce mismo efecto pretendido
+# 7 | Desarrollo web y lenguajes de marcado y script
+@ HTML semántico
+main | Contenido dominante del documento
+nav | Sección principal de enlaces de navegación
+article | Contenido independiente susceptible de distribución
+footer | Pie con información de sección o documento
+@ Formularios HTML
+label | Etiqueta accesible asociada a control de formulario
+fieldset | Agrupación de controles relacionados
+legend | Leyenda de un fieldset
+button | Control accionable por el usuario
+@ CSS
+margin | Espacio exterior a borde de la caja
+padding | Espacio entre contenido y borde
+border | Límite alrededor del contenido y relleno
+display | Determina tipo de caja y comportamiento de layout
+@ JavaScript
+let | Declaración de variable con ámbito de bloque reasignable
+const | Declaración de enlace con ámbito de bloque no reasignable
+Promise | Representa resultado futuro de operación asíncrona
+addEventListener | Registra un manejador de eventos en un objetivo
+@ XML y web
+XSD | Esquema para restringir estructura y tipos de documentos XML
+XPath | Lenguaje para seleccionar nodos de un documento XML
+XSLT | Transformación de documentos XML
+DOM | Interfaz de representación y manipulación de documentos como árbol
+# 8 | Accesibilidad, usabilidad y desarrollo seguro
+@ WCAG: principios
+Perceptible | Información y controles pueden percibirse por usuarios
+Operable | Elementos y navegación pueden manejarse
+Comprensible | Información y funcionamiento resultan comprensibles
+Robusto | Contenido interoperable con agentes y tecnologías de asistencia
+@ Accesibilidad web
+Texto alternativo | Equivalente textual de contenido visual no decorativo
+Foco visible | Indicador perceptible del elemento activo con teclado
+Encabezados semánticos | Jerarquía estructurada para orientar lectura y navegación
+Subtítulos | Representación textual sincronizada del audio relevante
+@ Riesgos de aplicación
+SQL injection | Entrada no confiable interpretada como parte de una consulta
+XSS | Ejecución de contenido script no confiable en contexto web
+CSRF | Petición no deseada aprovechando sesión de víctima
+Control de acceso roto | Operaciones sobre recursos sin permisos correctamente verificados
+@ Mitigaciones
+Consultas parametrizadas | Separan datos de la estructura de una consulta SQL
+Codificación contextual de salida | Evita interpretar datos no confiables como marcado o script
+Token anti-CSRF | Valida que petición proviene de flujo autorizado de aplicación
+Validación de autorización servidor | Comprueba permiso efectivo para cada operación y recurso
+@ Normativa y métodos
+RD 1112/2018 | Accesibilidad de sitios web y aplicaciones móviles del sector público
+WCAG | Pautas de accesibilidad al contenido web
+EN 301 549 | Requisitos de accesibilidad de productos y servicios TIC
+OWASP ASVS | Requisitos para verificación de seguridad de aplicaciones
+# 9 | Repositorios, metodologías, CI, pruebas y control de versiones
+@ Git
+git add | Incorpora cambios seleccionados al área de preparación
+git commit | Registra instantánea del índice en repositorio local
+git fetch | Descarga referencias y objetos sin integrar automáticamente
+git push | Envía referencias y objetos al remoto según permisos
+@ Scrum
+Product Owner | Maximiza valor y gestiona eficazmente Product Backlog
+Scrum Master | Facilita establecimiento y eficacia de Scrum
+Developers | Crean incremento utilizable en cada Sprint
+Sprint Retrospective | Inspección y planificación para mejorar calidad y eficacia del equipo
+@ Niveles de prueba
+Unitaria | Comprueba comportamiento de unidad aislada
+Integración | Comprueba interacción entre componentes
+Sistema | Comprueba sistema integrado frente a requisitos
+Aceptación | Valida adecuación a necesidades de negocio y criterios de aceptación
+@ Integración y entrega
+CI | Integra cambios frecuentemente y ejecuta verificaciones automatizadas
+Entrega continua | Mantiene cambios en estado desplegable tras verificaciones
+Despliegue continuo | Publica automáticamente cambios que superan controles
+Pipeline | Secuencia automatizada de tareas de construcción, prueba y entrega
+@ Organización de desarrollo
+Cascada | Fases secuenciales con entregables y transiciones
+Iterativo | Refinamiento del producto mediante ciclos repetidos
+Incremental | Construcción mediante entregas parciales de funcionalidad
+Kanban | Visualiza flujo y limita trabajo en curso para mejorar entrega

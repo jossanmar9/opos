@@ -1,0 +1,5 @@
+# Base de datos de entrenamiento
+
+Archivos de bloques con temas (#), grupos (@) y asociaciones concepto | descripción. Cada grupo genera 20 ítems de repaso y 10 variantes de examen. Los casos usan dos familias parametrizadas. **Alcance de la edición generada:** 7.100 instancias de ítems con IDs diferentes, no 7.100 preguntas conceptualmente inéditas. La base consta de 680 asociaciones curadas (170 grupos de cuatro); de ellas se generan 3.400 ítems de banco y 1.700 variantes reservadas. Los casos se construyen desde dos familias de escenarios parametrizados (40 variantes por familia, 25 preguntas cada una), con ejercicios y algunos enunciados compartidos. Los simulacros usan variantes del mismo núcleo conceptual, no una colección completamente inédita. Se han comprobado recuentos, cuatro opciones distintas, claves, consultas de lectura SQL en SQLite y cálculos IPv4; quedan pendientes revisión independiente de todas las afirmaciones, mayor diversidad conceptual y fuentes primarias por ítem. Los test de tema, bloque y acumulativos reutilizan el banco.
+
+Generación: python -m scripts.build_training y python -m scripts.build_review.

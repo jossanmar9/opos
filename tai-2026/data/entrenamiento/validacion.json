@@ -1,0 +1,41 @@
+{
+  "instancias": 7100,
+  "asociaciones_base": 680,
+  "grupos": 170,
+  "preguntas_banco": 3400,
+  "variantes_reservadas": 1700,
+  "items_casos_parametrizados": 2000,
+  "enunciados_distintos_textualmente": 5600,
+  "tipos": {
+    "contraste": 680,
+    "reconocimiento": 680,
+    "comparación": 1020,
+    "comprensión": 680,
+    "relación múltiple": 340,
+    "relación reservada": 680,
+    "comparación reservada": 1020,
+    "cálculo": 880,
+    "aplicación": 1120
+  },
+  "volumenes": {
+    "Bloque_01": 1900,
+    "Bloque_02": 1600,
+    "Bloque_03": 1900,
+    "Bloque_04": 2000,
+    "Acumulativos": 800,
+    "Casos_Desarrollo": 500,
+    "Casos_Sistemas": 500,
+    "Simulacros_01": 675,
+    "Simulacros_02": 675,
+    "Simulacros_03": 675,
+    "Simulacros_04": 675
+  },
+  "validaciones": [
+    "7100 IDs únicos",
+    "cuatro opciones diferentes por ítem",
+    "solución y explicación no vacías",
+    "consultas de casos ejecutadas en SQLite",
+    "cálculos IPv4 mediante ipaddress",
+    "no revisión independiente de todas las afirmaciones"
+  ]
+}

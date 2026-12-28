@@ -1,32 +1,53 @@
-# Oposiciones de Informática C1 · Castellón
+# Oposiciones de Informática 2026
 
-Material de preparación independiente para la bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (convocatoria 37/2026).
+Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo. Elige la oposición que estás preparando.
 
-!!! info "Formato de la prueba"
-    Las bases prevén un ejercicio escrito teórico-práctico de **90 minutos**, de 0 a 10 puntos, con un mínimo de 5. No concretan si las preguntas serán tipo test, abiertas o supuestos.
+<div class="portal-grid" markdown="1">
 
-## Temario de estudio
+<div class="portal-card" markdown="1">
 
-El programa se divide en 18 temas. Los seis bloques siguientes son agrupaciones didácticas para facilitar el estudio; no modifican el anexo I de las bases. La teoría ampliada incluye funcionamiento, administración, diagnóstico, ejemplos y procedimientos.
+<span class="portal-kicker">Administración General del Estado · C1</span>
 
-| Bloque | Temas | Material |
-| --- | --- | --- |
-| 1. Sistemas informáticos | 1–4 | [Consultar temas](temes/01.md) |
-| 2. Productividad y soporte | 5–7 | [Consultar temas](temes/05.md) |
-| 3. Programación | 8–10 | [Consultar temas](temes/08.md) |
-| 4. Bases de datos | 11–12 | [Consultar temas](temes/11.md) |
-| 5. Web y aplicaciones | 13–14 | [Consultar temas](temes/13.md) |
-| 6. Seguridad y Administración | 15–18 | [Consultar temas](temes/15.md) |
+## TAI 2026
 
-[**Descargar el temario en PDF**](descargues.md) · [Guía de preparación](guia.md)
+Cuerpo de Técnicos Auxiliares de Informática. Programa de ingreso libre publicado el 26 de noviembre de 2026.
 
-## Entrenamiento
+<p class="portal-facts"><strong>34 temas</strong> · 4 bloques · 382 páginas del temario completo</p>
 
-- 467 preguntas tipo test.
-- 402 preguntas de desarrollo con respuestas orientativas.
-- 85 supuestos prácticos.
-- 10 simulacros escritos de 90 minutos, con rúbricas sobre 10 puntos.
+<div class="portal-actions" markdown="1">
 
-[**Comenzar el entrenamiento interactivo**](entrenament/index.html) · [Repaso rápido](repas/index.md)
+[Entrar al temario](tai-2026/index.md){ .md-button .md-button--primary }
 
-El material está redactado en castellano. Es una preparación independiente; consulta las bases y los textos normativos vigentes. Los casos municipales son simulaciones didácticas y no describen sistemas internos confirmados del Ayuntamiento.
+<div class="portal-links" markdown="1">
+[Descargas PDF](tai-2026/descargas.md) · [Entrenar online](tai-2026/practica/index.html)
+</div>
+
+</div>
+
+</div>
+
+<div class="portal-card portal-card--local" markdown="1">
+
+<span class="portal-kicker">Administración local · C1</span>
+
+## Ayuntamiento de Castellón 2026
+
+Bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (37/2026).
+
+<p class="portal-facts"><strong>18 temas</strong> · 6 bloques · 412 páginas del temario completo</p>
+
+<div class="portal-actions" markdown="1">
+
+[Entrar al temario](castellon-2026/index.md){ .md-button .md-button--primary }
+
+<div class="portal-links" markdown="1">
+[Descargas PDF](castellon-2026/descargues.md) · [Entrenar online](castellon-2026/entrenament/index.html)
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+Los materiales son gratuitos y de preparación independiente. Cada convocatoria mantiene su propio programa, ejercicios, correcciones e historial de práctica. Consulta siempre las bases oficiales.

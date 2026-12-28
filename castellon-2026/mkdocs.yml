@@ -1,0 +1,80 @@
+site_name: Oposiciones Informática C1 · Castellón
+site_description: Preparación independiente de la bolsa de trabajo de técnico especialista en informática
+site_url: https://jossanmar9.github.io/opos/castellon-2026/
+repo_url: https://github.com/jossanmar9/opos
+hooks:
+  - scripts/web_hook.py
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Modo claro
+extra_css:
+  - estilos/estudio.css
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Inicio: index.md
+  - Descargas PDF: descargues.md
+  - Entrenamiento online: entrenar.md
+  - Guía de preparación: guia.md
+  - Bloque 1 · Sistemas informáticos:
+      - "1. Componentes del ordenador": temes/01.md
+      - "2. Windows": temes/02.md
+      - "3. Redes": temes/03.md
+      - "4. Instalación y mantenimiento": temes/04.md
+  - Bloque 2 · Productividad y soporte:
+      - "5. Ofimática": temes/05.md
+      - "6. Soporte al usuario": temes/06.md
+      - "7. Copias de seguridad": temes/07.md
+  - Bloque 3 · Programación:
+      - "8. Fundamentos de programación": temes/08.md
+      - "9. Estructuras de control": temes/09.md
+      - "10. Orientación a objetos": temes/10.md
+  - Bloque 4 · Bases de datos:
+      - "11. Bases de datos": temes/11.md
+      - "12. SQL": temes/12.md
+  - Bloque 5 · Web y aplicaciones:
+      - "13. HTML y CSS": temes/13.md
+      - "14. Desarrollo de aplicaciones": temes/14.md
+  - Bloque 6 · Seguridad y Administración:
+      - "15. Seguridad de la información": temes/15.md
+      - "16. Protección de datos": temes/16.md
+      - "17. ENS": temes/17.md
+      - "18. Red SARA": temes/18.md
+  - Repaso rápido: repas/index.md
+  - Práctica:
+      - Tests: practica/tests.md
+      - Preguntas de desarrollo: practica/desenrotllament.md
+      - Supuestos prácticos: practica/suposits.md
+      - Simulacros: practica/simulacres.md
+  - Banco ampliado:
+      - Tema 1: practica/banc/01.md
+      - Tema 2: practica/banc/02.md
+      - Tema 3: practica/banc/03.md
+      - Tema 4: practica/banc/04.md
+      - Tema 5: practica/banc/05.md
+  - Bibliografía: bibliografia.md

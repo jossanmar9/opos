@@ -1,0 +1,234 @@
+# 1 | Constitución Española, derechos fundamentales y Corona
+@ Constitución: principios y artículos
+Art. 1.1 | Estado social y democrático de Derecho; valores superiores
+Art. 1.2 | Soberanía nacional residente en el pueblo español
+Art. 1.3 | Monarquía parlamentaria como forma política
+Art. 2 | Unidad de la Nación y autonomía de nacionalidades y regiones
+@ Derechos constitucionales
+Art. 15 | Derecho a la vida e integridad física y moral
+Art. 16 | Libertad ideológica, religiosa y de culto
+Art. 18 | Honor, intimidad, propia imagen e inviolabilidad domiciliaria
+Art. 20 | Libertades de expresión e información
+@ Derechos y garantías
+Art. 21 | Derecho de reunión pacífica y sin armas
+Art. 22 | Derecho de asociación
+Art. 23 | Participación en asuntos públicos y acceso a funciones públicas
+Art. 24 | Tutela judicial efectiva y garantías procesales
+@ Garantía constitucional y reforma
+Art. 53.2 | Tutela preferente y sumaria y recurso de amparo en los términos previstos
+Art. 54 | Institución del Defensor del Pueblo
+Art. 167 | Procedimiento general de reforma constitucional
+Art. 168 | Reforma agravada de determinados contenidos constitucionales
+@ Corona: actos y sucesión
+Art. 56 | Jefatura del Estado y posición constitucional del Rey
+Art. 57 | Sucesión a la Corona
+Art. 59 | Regencia en los supuestos constitucionales
+Art. 64 | Refrendo de los actos del Rey en los términos constitucionales
+# 2 | Cortes Generales, Tribunal Constitucional y Defensor del Pueblo
+@ Cortes: Constitución
+Art. 66 | Representación del pueblo español y potestad legislativa estatal
+Art. 67 | Prohibición del mandato imperativo
+Art. 69 | Senado como Cámara de representación territorial
+Art. 71 | Inviolabilidad e inmunidad parlamentarias
+@ Organización parlamentaria
+Art. 72 | Reglamentos y autonomía interna de las Cámaras
+Art. 73 | Períodos ordinarios de sesiones y sesiones extraordinarias
+Art. 75 | Funcionamiento en Pleno y por Comisiones
+Art. 78 | Diputaciones Permanentes
+@ Tribunal Constitucional
+Recurso de inconstitucionalidad | Control abstracto de normas con rango de ley
+Cuestión de inconstitucionalidad | Duda planteada por un órgano judicial sobre norma aplicable y relevante
+Recurso de amparo | Protección de derechos susceptibles de amparo constitucional
+Conflicto de competencia | Controversia competencial entre Estado y comunidades autónomas o entre estas
+@ Composición del TC: requisitos constitucionales
+Composición total | Doce magistrados
+Mandato de magistrado | Nueve años
+Renovación parcial | Por terceras partes cada tres años
+Mayoría de propuesta de cada Cámara | Tres quintos de sus miembros
+@ Defensor del Pueblo y supervisión
+Defensor del Pueblo | Alto comisionado de las Cortes para defensa de derechos del título I
+Cortes Generales | Órgano ante el que rinde cuentas el Defensor del Pueblo
+Queja | Vía para comunicar una posible actuación administrativa irregular
+Informe anual | Instrumento ordinario de rendición de cuentas a las Cortes
+# 3 | Gobierno y relaciones con las Cortes
+@ Gobierno: Constitución
+Art. 97 | Dirección de política interior y exterior, administración y defensa
+Art. 98 | Composición del Gobierno
+Art. 99 | Investidura del Presidente del Gobierno
+Art. 101 | Cese del Gobierno
+@ Control parlamentario
+Moción de censura | Exige mayoría absoluta e incluye candidato alternativo
+Cuestión de confianza | Planteada por el Presidente previa deliberación del Consejo de Ministros
+Interpelación | Instrumento de preguntas y debate sobre actuación gubernamental
+Decreto-ley | Norma provisional por extraordinaria y urgente necesidad, sujeta a convalidación o derogación por Congreso
+@ Ley 50/1997: instrumentos
+Consejo de Ministros | Órgano colegiado central del Gobierno
+Comisiones Delegadas | Órganos colegiados para cuestiones comunes a varios departamentos
+Secretarios de Estado | Órganos superiores de la Administración General del Estado
+Comisión General de Secretarios de Estado y Subsecretarios | Examina asuntos que se someten al Consejo de Ministros, salvo excepciones
+@ Investidura y control: artículos
+Art. 108 | Responsabilidad política solidaria del Gobierno ante el Congreso
+Art. 110 | Comparecencia de miembros del Gobierno ante Cámaras y comisiones
+Art. 112 | Cuestión de confianza
+Art. 113 | Moción de censura
+@ Normas del Gobierno
+Real decreto legislativo | Norma con rango de ley por delegación de las Cortes
+Real decreto del Consejo de Ministros | Disposición o resolución aprobada por el Gobierno con esta forma
+Orden ministerial | Disposición de un titular de departamento ministerial
+Proyecto de ley | Iniciativa legislativa aprobada por Consejo de Ministros y remitida al Congreso
+# 4 | Empleo público, transparencia y Agenda 2030
+@ TREBEP: clases de personal
+Funcionario de carrera | Relación estatutaria permanente por nombramiento legal
+Funcionario interino | Nombramiento temporal por razones justificadas de necesidad y urgencia
+Personal laboral | Presta servicios mediante contrato de trabajo
+Personal eventual | Funciones expresamente calificadas de confianza o asesoramiento especial
+@ TREBEP: conceptos
+Oferta de empleo público | Instrumento para necesidades con asignación presupuestaria que deban proveerse con nuevo personal
+Concurso | Procedimiento de provisión basado en valoración de méritos y capacidades
+Libre designación | Apreciación discrecional de idoneidad en convocatoria pública
+Carrera horizontal | Progresión sin necesidad de cambiar de puesto
+@ Control y ética de empleo público
+Incompatibilidad | Restricción para compatibilizar actividades conforme a Ley 53/1984
+Evaluación del desempeño | Procedimiento que mide y valora conducta profesional y rendimiento
+Negociación colectiva | Determinación de condiciones de trabajo mediante los ámbitos previstos
+Régimen disciplinario | Sistema de faltas, sanciones y procedimiento con garantías
+@ Ley 19/2013: transparencia
+Publicidad activa | Difusión periódica de información sin petición individual
+Derecho de acceso | Solicitud de información pública en términos legales
+Inadmisión | Decisión motivada por causa legal de no tramitar la solicitud
+Reclamación | Vía potestativa ante órgano de garantía frente a resolución de acceso
+@ Agenda 2030: objetivos
+ODS 1 | Fin de la pobreza
+ODS 5 | Igualdad de género
+ODS 9 | Industria, innovación e infraestructuras
+ODS 16 | Paz, justicia e instituciones sólidas
+# 5 | Igualdad, violencia de género, diversidad, discapacidad y dependencia
+@ Ley Orgánica 3/2007: conceptos
+Discriminación directa por sexo | Trato menos favorable por razón de sexo en situación comparable
+Discriminación indirecta por sexo | Desventaja particular por criterio aparentemente neutro sin justificación suficiente
+Acoso sexual | Comportamiento de naturaleza sexual que atenta contra dignidad en los términos legales
+Acoso por razón de sexo | Comportamiento basado en sexo con propósito o efecto lesivo para dignidad
+@ Medidas de igualdad
+Acción positiva | Medida específica razonable y proporcionada para corregir desigualdad de hecho
+Plan de igualdad | Conjunto ordenado de medidas tras diagnóstico de situación
+Transversalidad | Integración del principio de igualdad en políticas públicas
+Presencia equilibrada | Composición conforme a proporción prevista por normativa aplicable
+@ Normativa
+LO 1/2004 | Medidas de protección integral contra violencia de género
+LO 3/2007 | Igualdad efectiva de mujeres y hombres
+Ley 4/2023 | Igualdad real y efectiva de personas trans y garantía de derechos LGTBI
+RDL 1/2013 | Texto refundido de derechos de las personas con discapacidad e inclusión social
+@ Discapacidad e inclusión
+Accesibilidad universal | Condición de entornos, procesos, bienes y servicios utilizables y comprensibles
+Ajustes razonables | Modificaciones necesarias y adecuadas sin carga desproporcionada o indebida
+Diseño universal | Diseño de productos y entornos utilizables por todas las personas en la mayor medida posible
+Igualdad de oportunidades | Ausencia de discriminación y adopción de medidas de acción positiva cuando proceda
+@ Dependencia (Ley 39/2006)
+Grado I | Dependencia moderada
+Grado II | Dependencia severa
+Grado III | Gran dependencia
+PIA | Programa individual de atención
+# 6 | Sociedad de la información, identidad y firma electrónica
+@ Confianza electrónica: eIDAS
+Firma electrónica | Datos electrónicos asociados a otros datos utilizados por firmante para firmar
+Sello electrónico | Datos usados por persona jurídica para garantizar origen e integridad
+Sello de tiempo electrónico | Vincula datos a un instante y acredita existencia en ese momento
+Certificado de firma electrónica | Vincula datos de validación de firma con persona física y confirma su nombre o seudónimo
+@ Criptografía e identidad
+Clave privada | Material secreto bajo control del titular para operaciones criptográficas
+Clave pública | Material compartible para verificar firma o cifrar según algoritmo
+Hash | Resumen de longitud fijada que permite detectar cambios
+Certificado X.509 | Vincula clave pública con identidad y atributos mediante firma del emisor
+@ Servicios de identificación
+Cl@ve | Sistema común de identificación electrónica de ciudadanía mediante modalidades admitidas
+DNIe | Documento nacional con certificados y medios electrónicos de identificación y firma
+Nodo eIDAS | Interoperabilidad transfronteriza de sistemas de identificación notificados
+@firma | Plataforma de validación de certificados y firmas electrónicas
+@ Niveles y propiedades
+Firma simple | Firma electrónica sin requisitos adicionales de avanzada o cualificada
+Firma avanzada | Vinculada al firmante, identificación y detección de modificaciones según eIDAS
+Firma cualificada | Avanzada basada en certificado cualificado y dispositivo cualificado de creación
+No repudio | Propiedad apoyada por evidencia que dificulta negar una actuación atribuible
+@ Formatos de firma
+CAdES | Firma basada en sintaxis CMS
+XAdES | Firma electrónica avanzada basada en XML
+PAdES | Firma electrónica avanzada integrada en PDF
+ASiC | Contenedor asociado que puede agrupar objetos y firmas
+# 7 | Protección de datos, derechos digitales y Reglamento europeo de IA
+@ RGPD: principios
+Limitación de finalidad | Recogida con fines determinados, explícitos y legítimos
+Minimización | Datos adecuados, pertinentes y limitados a lo necesario
+Exactitud | Datos exactos y actualizados cuando sea necesario
+Limitación del plazo de conservación | Mantener identificación solo durante tiempo necesario salvo excepciones
+@ RGPD: responsables
+Responsable | Determina fines y medios del tratamiento
+Encargado | Trata datos personales por cuenta del responsable
+Delegado de protección de datos | Asesora y supervisa cumplimiento en los términos del RGPD
+Autoridad de control | Organismo público independiente supervisor de aplicación del RGPD
+@ Derechos de interesados
+Acceso | Conocer si se tratan datos y obtener información y copia según RGPD
+Rectificación | Corregir datos inexactos y completar incompletos
+Supresión | Eliminar datos cuando concurre causa legal, con excepciones
+Portabilidad | Recibir y transmitir datos facilitados en formato estructurado cuando se cumplen requisitos
+@ Gestión de seguridad RGPD
+Art. 25 | Protección de datos desde el diseño y por defecto
+Art. 30 | Registro de actividades de tratamiento
+Art. 32 | Seguridad del tratamiento
+Art. 35 | Evaluación de impacto relativa a protección de datos
+@ Reglamento europeo de IA
+Prácticas prohibidas | Usos que la norma prohíbe por el riesgo inaceptable definido
+Sistemas de alto riesgo | Sistemas sometidos a requisitos específicos de gestión, datos y supervisión
+Alfabetización en IA | Conocimientos y capacidades para uso informado de sistemas de IA
+Supervisión humana | Medidas para permitir a personas supervisar el funcionamiento conforme a requisitos aplicables
+# 8 | Procedimiento electrónico, ENS, ENI y guías CCN-STIC
+@ Ley 39/2015: identificación y firma
+Art. 9 | Sistemas de identificación de interesados
+Art. 10 | Sistemas de firma admitidos
+Art. 11 | Uso de medios de identificación y firma en procedimiento
+Art. 14 | Derecho y obligación de relacionarse electrónicamente
+@ Ley 39/2015: trámites
+Art. 16 | Registros
+Art. 24 | Silencio administrativo en procedimientos a solicitud del interesado
+Art. 40 | Notificación
+Art. 43 | Práctica de notificaciones electrónicas
+@ ENS: dimensiones
+Disponibilidad | Acceso al servicio o información cuando se necesita
+Confidencialidad | Acceso a información limitado a sujetos autorizados
+Integridad | Protección de información frente a alteración indebida
+Trazabilidad | Posibilidad de atribuir y reconstruir actuaciones
+@ ENI y documentos
+Interoperabilidad organizativa | Coordinación de organizaciones y procesos
+Interoperabilidad semántica | Comprensión inequívoca del significado de datos intercambiados
+Interoperabilidad técnica | Compatibilidad de sistemas, interfaces y estándares
+Interoperabilidad en el tiempo | Conservación y acceso a información a lo largo de su ciclo de vida
+@ Normas y guías
+RD 311/2022 | Regula el Esquema Nacional de Seguridad
+RD 4/2010 | Regula el Esquema Nacional de Interoperabilidad
+Ley 40/2015 | Régimen jurídico del sector público
+RD 203/2021 | Reglamento de actuación y funcionamiento del sector público por medios electrónicos
+# 9 | Sedes electrónicas, identificación y servicios comunes
+@ Servicios comunes AGE
+SIR | Interconexión de registros entre administraciones
+GEISER | Gestión integrada de servicios de registro
+PID | Intermediación de datos para evitar solicitar documentos disponibles
+SIA | Sistema de información administrativa sobre procedimientos y servicios
+@ Notificación y acceso
+DEHú | Dirección Electrónica Habilitada única para acceso a notificaciones
+Carpeta Ciudadana | Acceso integrado a información y trámites del ciudadano
+PAGe | Punto de Acceso General electrónico
+Notific@ | Servicio común de gestión y envío de notificaciones
+@ Identificación y firma
+Cl@ve | Identificación electrónica común de ciudadanos
+@firma | Validación de firma y certificados
+AutoFirma | Aplicación de escritorio para operaciones de firma electrónica
+VALIDe | Servicio de comprobación de certificados y firmas
+@ Recursos y directorios
+DIR3 | Directorio común de unidades orgánicas y oficinas
+SIA | Inventario de procedimientos y servicios administrativos
+Red SARA | Infraestructura de comunicación entre administraciones
+Inside | Gestión e intercambio de documentos y expedientes electrónicos
+@ Conceptos de administración electrónica
+Sede electrónica | Dirección electrónica bajo responsabilidad de una administración u organismo
+Portal de internet | Punto de acceso a información y, en su caso, a sede
+Código seguro de verificación | Código vinculado a documento que permite comprobar autenticidad en sede según sistema
+Expediente electrónico | Conjunto ordenado de documentos y actuaciones de un procedimiento en formato electrónico

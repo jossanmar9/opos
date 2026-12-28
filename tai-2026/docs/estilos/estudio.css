@@ -1,0 +1,20 @@
+/* Reading-oriented layout: primary navigation stays on the left. */
+.md-header{box-shadow:0 1px 5px #15243b20}
+.md-grid{max-width:92rem}
+.md-typeset{font-size:.82rem;line-height:1.75}
+.md-typeset h1{font-weight:700;letter-spacing:-.025em;line-height:1.22;color:var(--md-default-fg-color)}
+.md-typeset h2{font-weight:650;line-height:1.3}
+.md-typeset h3{font-weight:650}
+.md-nav--primary .md-nav__title{font-weight:700}
+.md-nav__item--section>.md-nav__link{font-weight:700;margin-top:1rem}
+.md-nav__link--active{font-weight:700}
+.md-typeset table:not([class]){font-size:.76rem}
+.md-typeset table:not([class]) th{background:var(--md-default-fg-color--lightest)}
+@media screen and (min-width:76.25em){
+ .md-sidebar--primary{width:15.5rem;border-right:1px solid var(--md-default-fg-color--lightest)}
+ .md-sidebar--primary .md-sidebar__scrollwrap{padding-right:1rem}
+ .md-content{min-width:0}
+ .md-content__inner{margin-right:1.4rem;margin-left:1.4rem}
+ .md-sidebar--secondary{width:12rem}
+}
+@media screen and (max-width:76.24em){.md-typeset{font-size:.8rem}}

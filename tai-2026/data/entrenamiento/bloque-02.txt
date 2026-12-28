@@ -1,0 +1,156 @@
+# 1 | Informática básica y arquitectura de ordenadores
+@ Arquitectura de CPU
+ALU | Ejecuta operaciones aritméticas y lógicas
+Unidad de control | Coordina etapas de ejecución e interpretación de instrucciones
+Registro de programa (PC) | Contiene dirección de la siguiente instrucción según arquitectura
+Registro de instrucción | Conserva instrucción que se está decodificando o ejecutando
+@ Memorias
+SRAM | Memoria volátil sin refresco periódico empleada típicamente en caché
+DRAM | Memoria volátil que requiere refresco de celdas
+Flash NAND | Memoria no volátil habitual en SSD
+ROM | Memoria destinada a conservar contenido sin alimentación
+@ Taxonomía de Flynn
+SISD | Un flujo de instrucciones y un flujo de datos
+SIMD | Un flujo de instrucciones sobre múltiples flujos de datos
+MISD | Múltiples flujos de instrucciones sobre un flujo de datos
+MIMD | Múltiples flujos de instrucciones y de datos
+@ Representación
+Binario | Base 2
+Octal | Base 8
+Decimal | Base 10
+Hexadecimal | Base 16
+@ Rendimiento y arranque
+Caché L1 | Nivel habitualmente más próximo al núcleo y de menor latencia
+MMU | Traducción de direcciones virtuales y físicas
+UEFI | Interfaz de firmware moderna para arranque y servicios de plataforma
+DMA | Transferencia de datos entre dispositivo y memoria con menor intervención CPU
+# 2 | Periféricos, impresión, almacenamiento y videoconferencia
+@ Interfaces y buses
+USB | Bus serie para conexión de periféricos y alimentación según versión
+HDMI | Interfaz digital de audio y vídeo habitual en pantallas
+DisplayPort | Interfaz de vídeo digital con opciones de transporte múltiple
+SATA | Interfaz serie para dispositivos de almacenamiento
+@ Almacenamiento
+HDD | Soporte magnético con platos y cabezales
+SSD | Almacenamiento de estado sólido sin partes mecánicas móviles
+NVMe | Protocolo para almacenamiento no volátil diseñado para PCIe
+LTO | Familia de cinta magnética para archivado y copias
+@ Impresión
+Láser | Tambor fotosensible y tóner fijado sobre papel
+Inyección de tinta | Deposita pequeñas gotas de tinta líquida
+Térmica directa | Oscurece papel termosensible por calor
+Matricial | Impacto de agujas sobre cinta entintada
+@ Vídeo y audio
+Códec | Algoritmo o implementación de codificación y decodificación multimedia
+Resolución | Número de píxeles que componen la imagen
+Frecuencia de refresco | Ciclos de actualización de pantalla por segundo
+Jitter | Variación temporal del retardo de paquetes
+@ Protocolo o tecnología
+IPP | Protocolo de impresión mediante Internet
+SIP | Señalización para establecer y modificar sesiones multimedia
+RTP | Transporte de flujos multimedia en tiempo real
+USB HID | Clase de dispositivos de interfaz humana
+# 3 | Estructuras de datos, ficheros, algoritmos y formatos
+@ Estructuras de datos
+Pila | Acceso último en entrar, primero en salir
+Cola | Acceso primero en entrar, primero en salir
+Lista enlazada | Nodos conectados mediante referencias o enlaces
+Tabla hash | Localización de elementos por función de dispersión y gestión de colisiones
+@ Recorrido de árbol binario
+Preorden | Raíz, izquierda, derecha
+Inorden | Izquierda, raíz, derecha
+Postorden | Izquierda, derecha, raíz
+Por niveles | Se visitan nodos nivel a nivel desde raíz
+@ Algoritmos
+Búsqueda binaria | Divide intervalo de búsqueda en datos ordenados
+Burbuja | Intercambia elementos adyacentes fuera de orden
+Merge sort | Divide y combina subsecuencias ordenadas
+Dijkstra | Caminos mínimos desde un origen con pesos no negativos
+@ Complejidad
+O(1) | Cota constante independiente del tamaño de entrada
+O(log n) | Cota logarítmica
+O(n) | Cota lineal
+O(n²) | Cota cuadrática
+@ Formatos
+CSV | Registros tabulares delimitados
+JSON | Valores estructurados con objetos y arrays
+XML | Documento con elementos y etiquetas
+YAML | Serialización de datos con sintaxis habitual de indentación
+# 4 | Sistemas operativos: Windows, Unix, Linux y móviles
+@ Sistema operativo
+Kernel | Núcleo que gestiona recursos y llamadas al sistema
+Shell | Interfaz de interpretación de órdenes
+Proceso | Instancia de programa en ejecución con estado y recursos
+Hilo | Unidad de ejecución dentro de proceso
+@ Planificación de CPU
+FCFS | Orden de llegada de procesos
+Round Robin | Turnos con quantum temporal
+SJF | Prioriza proceso con menor duración estimada
+Prioridades | Selección por nivel de prioridad asignado
+@ Sistemas de ficheros
+NTFS | Sistema de ficheros Windows con ACL y journaling
+ext4 | Sistema de ficheros Linux con journaling
+FAT32 | Sistema de ficheros con límite de archivo cercano a 4 GiB
+exFAT | Formato habitual para medios intercambiables y archivos grandes
+@ Directorios Linux
+/etc | Configuración del sistema
+/var/log | Registros de actividad
+/home | Directorios personales habituales
+/proc | Vista virtual de información de kernel y procesos
+@ Móviles
+Android | Sistema con kernel Linux y marco de aplicaciones propio
+iOS | Sistema operativo móvil de Apple
+Sandbox | Aislamiento de aplicaciones y recursos
+OTA | Actualización distribuida por red sin instalación física por cable
+# 5 | SGBD relacionales, orientados a objetos y NoSQL
+@ Modelo relacional
+Clave primaria | Identifica de forma única cada fila y no admite NULL
+Clave foránea | Referencia una clave de otra relación o la misma conforme a restricciones
+Tupla | Fila de una relación
+Atributo | Columna o característica de una relación
+@ ACID
+Atomicidad | Transacción completa o ninguna de sus operaciones
+Consistencia | Preservación de invariantes y restricciones de base de datos
+Aislamiento | Control de interferencias entre transacciones concurrentes
+Durabilidad | Persistencia de cambios confirmados ante fallos según garantías
+@ Familias NoSQL
+Clave-valor | Asociaciones de clave única con valor
+Documental | Almacena documentos estructurados o semiestructurados
+Grafo | Nodos y relaciones con propiedades
+Columna ancha | Filas identificadas por clave con familias de columnas
+@ Productos y modelos típicos
+PostgreSQL | SGBD objeto-relacional con SQL
+Redis | Almacén en memoria de estructuras de datos, habitual clave-valor
+MongoDB | Base orientada a documentos BSON
+Neo4j | Base de grafos con lenguaje Cypher
+@ Transacciones y concurrencia
+COMMIT | Confirma cambios de transacción
+ROLLBACK | Revierte cambios no confirmados conforme ámbito
+Bloqueo | Restringe operaciones concurrentes sobre recurso
+MVCC | Mantiene versiones de filas para gestionar concurrencia
+# 6 | Inteligencia artificial, inteligencia de negocio, OLTP y OLAP
+@ Aprendizaje automático
+Supervisado | Aprende a partir de ejemplos con etiquetas u objetivos
+No supervisado | Identifica patrones sin etiquetas de objetivo
+Por refuerzo | Aprende decisiones mediante recompensas y entorno
+Transferencia | Reutiliza conocimiento de un modelo o tarea previamente aprendido
+@ Medidas de clasificación
+Precisión | TP dividido entre TP más FP
+Exhaustividad | TP dividido entre TP más FN
+Exactitud | Aciertos totales divididos entre casos totales
+F1 | Media armónica de precisión y exhaustividad
+@ Modelos y problemas
+Regresión | Predice valor numérico continuo
+Clasificación | Predice clase o categoría
+Clustering | Agrupa instancias por similitud
+Red neuronal | Modelo de capas con unidades y parámetros aprendibles
+@ Inteligencia de negocio
+ETL | Extrae, transforma y carga datos
+ELT | Extrae, carga y transforma en destino
+Data warehouse | Repositorio integrado orientado a análisis histórico
+Data mart | Subconjunto analítico focalizado en área
+@ Modelado dimensional
+Tabla de hechos | Contiene medidas y claves de dimensiones
+Dimensión | Describe ejes de análisis
+Esquema estrella | Hechos enlazados a dimensiones típicamente desnormalizadas
+Esquema copo de nieve | Dimensiones con niveles normalizados en tablas adicionales

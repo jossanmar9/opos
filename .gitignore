@@ -2,4 +2,9 @@ site/
 __pycache__/
 *.pyc
 .venv/
-docs/entrenament/data/
+/docs/tai-2026/
+/docs/castellon-2026/
+/tai-2026/docs/practica/data/
+/castellon-2026/docs/entrenament/data/
+/tai-2026/site/
+/castellon-2026/site/

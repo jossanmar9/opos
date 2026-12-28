@@ -1,0 +1,260 @@
+# 1 | Administración y mantenimiento de sistemas operativos
+@ Comandos Linux
+systemctl status | Consulta estado de unidad systemd
+journalctl -u | Consulta diario filtrado por unidad systemd
+df -h | Muestra uso de sistemas de ficheros en unidades legibles
+free -h | Muestra memoria y swap en unidades legibles
+@ Gestión Linux
+chmod | Modifica bits de permiso de fichero
+chown | Modifica propietario o grupo de fichero
+ps | Consulta procesos
+crontab | Gestiona programación periódica del usuario
+@ Windows
+Get-Service | Consulta servicios del sistema mediante PowerShell
+Get-Process | Consulta procesos mediante PowerShell
+Get-WinEvent | Consulta registros de eventos mediante PowerShell
+Get-NetIPConfiguration | Consulta configuración IP de interfaces con PowerShell
+@ Servicios de directorio
+OU | Unidad organizativa para organizar objetos y delegar administración
+GPO | Objeto de políticas de grupo
+Grupo de seguridad | Agrupa identidades para asignación de permisos
+Controlador de dominio | Servidor que presta servicios de directorio del dominio
+@ Operación segura
+Parche | Corrección distribuida de software
+Rollback | Retorno controlado a estado anterior
+Hardening | Reducción de superficie de exposición mediante configuración segura
+Monitorización | Recopilación y análisis de métricas, eventos y estados
+# 2 | BD, almacenamiento, copias y virtualización
+@ RAID con discos iguales
+RAID 0 | Distribución en bandas sin redundancia
+RAID 1 | Espejo de datos
+RAID 5 | Bandas con paridad distribuida simple
+RAID 6 | Bandas con doble paridad distribuida
+@ Almacenamiento
+DAS | Dispositivo de almacenamiento conectado directamente
+NAS | Almacenamiento por ficheros a través de red
+SAN | Red de almacenamiento a nivel de bloques
+iSCSI | Transporte de comandos SCSI sobre IP
+@ Copias
+Completa | Copia todos los datos del ámbito seleccionado
+Incremental | Copia cambios desde copia anterior según cadena
+Diferencial | Copia cambios desde última copia completa
+Snapshot | Captura estado puntual lógico, no necesariamente copia independiente
+@ Continuidad
+RPO | Pérdida máxima de datos tolerable medida en tiempo
+RTO | Tiempo objetivo para recuperar servicio
+MTTR | Tiempo medio de reparación o recuperación según definición
+Prueba de restauración | Verificación de recuperabilidad real de datos o servicio
+@ Virtualización
+Hipervisor tipo 1 | Ejecuta virtualización directamente sobre plataforma de hardware
+Hipervisor tipo 2 | Funciona sobre sistema operativo anfitrión
+VDI | Infraestructura de escritorios virtuales centralizados
+Contenedor | Aislamiento de procesos compartiendo kernel del host en modelo habitual
+# 3 | Correo electrónico, contenedores, microservicios y nube
+@ Correo electrónico
+SMTP | Transferencia y envío de mensajes
+IMAP | Acceso y sincronización de buzón remoto
+POP3 | Recuperación de mensajes desde buzón
+MIME | Representación de contenidos y adjuntos en correo
+@ Seguridad de correo
+SPF | Publica emisores autorizados mediante DNS para identidad evaluada
+DKIM | Firma criptográfica de partes de mensaje
+DMARC | Política de alineación y tratamiento basada en SPF y DKIM
+STARTTLS | Negociación de TLS sobre conexión iniciada sin TLS implícito
+@ Docker
+docker pull | Descarga imagen desde registro
+docker run | Crea y arranca contenedor a partir de imagen
+docker ps | Lista contenedores activos por defecto
+docker logs | Muestra registros disponibles del contenedor
+@ Kubernetes
+Pod | Unidad mínima desplegable de uno o varios contenedores relacionados
+Deployment | Gestiona réplicas y actualizaciones declarativas de pods
+Service | Abstracción estable de acceso a conjunto de endpoints
+ConfigMap | Objeto para datos de configuración no confidencial
+@ Modelos de nube
+IaaS | Recursos de infraestructura virtual, cliente gestiona SO y aplicaciones
+PaaS | Plataforma gestionada para desplegar aplicaciones
+SaaS | Aplicación ofrecida como servicio al usuario
+Nube híbrida | Combina infraestructuras de nube diferenciadas integradas
+# 4 | Administración y monitorización de redes locales
+@ Servicios de red
+DHCP | Asignación dinámica de configuración IP
+DNS | Resolución distribuida de nombres y otros registros
+NTP | Sincronización de relojes
+SNMP | Supervisión y gestión de dispositivos de red
+@ Directorio y acceso
+LDAP | Protocolo de acceso a servicios de directorio
+Kerberos | Autenticación basada en tickets
+RADIUS | AAA centralizado para acceso de red
+802.1X | Control de acceso basado en puerto
+@ Métricas
+Throughput | Tasa de datos transferidos por unidad de tiempo
+Latencia | Retardo de transferencia
+Pérdida de paquetes | Proporción de paquetes que no llegan al destino
+Jitter | Variación del retardo entre paquetes
+@ Herramientas Linux
+ip addr | Consulta o configura direcciones de interfaz
+ip route | Consulta o manipula tabla de rutas IP
+ss | Consulta sockets de red
+dig | Realiza consultas DNS
+@ Operación
+Inventario de activos | Registro de dispositivos, software, propietarios y atributos
+Línea base | Referencia histórica de comportamiento normal
+Alerta | Aviso por condición relevante detectada por monitorización
+Ticket | Registro de solicitud o incidencia con seguimiento
+# 5 | Seguridad de la información, criptografía, CPD e incidencias
+@ Principios de seguridad
+Confidencialidad | Protección frente a divulgación no autorizada
+Integridad | Protección frente a modificación no autorizada
+Disponibilidad | Acceso oportuno a datos y servicios
+Autenticidad | Garantía relativa a identidad y origen declarado
+@ Criptografía
+AES | Algoritmo de cifrado simétrico por bloques
+RSA | Algoritmo asimétrico basado en aritmética modular
+SHA-256 | Función hash de 256 bits
+HMAC | Código de autenticación basado en hash y clave secreta
+@ Infraestructura CPD
+SAI | Suministro eléctrico temporal condicionado ante fallo de alimentación
+PDU | Distribución eléctrica a equipos en rack
+HVAC | Climatización y ventilación de entorno
+Control de acceso físico | Restricción y registro de entrada a instalaciones
+@ Respuesta a incidentes
+Detección | Identificación de evento potencialmente dañino
+Contención | Limitar propagación e impacto del incidente
+Erradicación | Eliminar causa o elementos maliciosos
+Recuperación | Restaurar servicio de manera controlada y comprobar funcionamiento
+@ Gestión de seguridad
+CVE | Identificador público de vulnerabilidad
+CVSS | Marco de puntuación de severidad de vulnerabilidades
+SIEM | Recopilación y correlación centralizada de eventos
+EDR | Detección y respuesta en dispositivos endpoint
+# 6 | Comunicaciones, medios, conmutación y redes móviles
+@ Magnitudes
+Frecuencia | Ciclos de una señal por unidad de tiempo
+Baudio | Símbolos transmitidos por segundo
+Bit/s | Bits transmitidos por segundo
+dBm | Potencia expresada en decibelios respecto a un milivatio
+@ Modulación
+ASK | Varía amplitud según símbolos
+FSK | Varía frecuencia según símbolos
+PSK | Varía fase según símbolos
+QAM | Modula componentes en cuadratura con amplitudes y fases
+@ Multiplexación
+TDM | Asigna intervalos de tiempo
+FDM | Divide espectro en bandas de frecuencia
+WDM | Combina canales ópticos de distintas longitudes de onda
+CDM | Distingue comunicaciones por códigos
+@ Medios
+Par trenzado | Conductores agrupados en pares para reducir interferencia
+Coaxial | Conductor central rodeado por dieléctrico y pantalla
+Fibra monomodo | Guía óptica que propaga un modo principal
+Radio | Propagación electromagnética sin guía física
+@ Redes móviles
+GSM | Tecnología celular digital de segunda generación
+UMTS | Familia celular de tercera generación
+LTE | Tecnología de banda ancha móvil de cuarta generación
+NR | Interfaz radio de quinta generación
+# 7 | Modelos OSI, TCP/IP y protocolos
+@ Capas OSI
+Física | Transmite señales y bits
+Enlace | Entrega tramas en dominio de enlace
+Red | Encaminamiento con direcciones lógicas
+Transporte | Comunicación extremo a extremo y multiplexación de procesos
+@ Protocolos de Internet
+IP | Entrega de datagramas de mejor esfuerzo
+ICMP | Mensajes de control y error de capa Internet
+ARP | Resuelve IPv4 a dirección de enlace en redes como Ethernet
+NDP | Descubrimiento de vecinos y routers en IPv6 mediante ICMPv6
+@ Transporte y routing
+TCP | Flujo fiable ordenado orientado a conexión
+UDP | Transporte de datagramas sin garantías de entrega propias
+OSPF | Enrutamiento interior de estado de enlace
+BGP | Intercambio de rutas entre sistemas autónomos basado en políticas
+@ Puertos habituales
+SSH | TCP 22
+DNS | UDP o TCP 53
+HTTPS clásico | TCP 443
+NTP | UDP 123
+@ IPv6
+::1 | Dirección de loopback
+fe80::/10 | Direcciones de enlace local
+ff00::/8 | Direcciones multicast
+2001:db8::/32 | Prefijo reservado para documentación
+# 8 | Internet, HTTP, HTTPS y SSL/TLS
+@ Arquitectura Internet
+AS | Conjunto de redes bajo política común de encaminamiento
+ISP | Proveedor de servicios de Internet
+IXP | Punto de intercambio de tráfico entre redes
+CDN | Red de distribución de contenido cerca de usuarios
+@ Registros DNS
+A | Dirección IPv4
+AAAA | Dirección IPv6
+MX | Servidor de correo y preferencia
+CNAME | Alias de otro nombre
+@ Estado HTTP
+200 | Solicitud procesada correctamente
+201 | Recurso creado
+304 | Representación no modificada en petición condicional
+404 | Recurso no encontrado
+@ Semántica HTTP
+GET | Obtener representación, seguro e idempotente
+PUT | Crear o sustituir recurso, idempotente pero no seguro
+POST | Procesar datos, sin idempotencia garantizada
+HEAD | Metadatos de GET sin cuerpo de respuesta
+@ Seguridad de transporte
+TLS | Protección de confidencialidad, integridad y autenticación de canal
+Certificado X.509 | Vincula identidad/atributos a clave pública
+HSTS | Política de agente web para utilizar HTTPS
+DNSSEC | Verificación de origen e integridad de datos DNS firmados
+# 9 | Seguridad de redes, VPN y puesto de usuario
+@ Controles
+Firewall con estado | Filtra considerando estado de conexiones
+IDS | Detecta actividad sospechosa y alerta
+IPS | Detecta y puede bloquear tráfico de forma activa
+WAF | Control especializado en tráfico de aplicaciones web
+@ Segmentación
+DMZ | Zona intermedia para servicios que necesitan acceso externo
+VLAN | Dominio lógico de enlace separado
+VRF | Tabla o instancia lógica independiente de encaminamiento
+Bastión | Equipo o servicio de acceso administrativo controlado
+@ IPsec
+AH | Integridad/autenticación IP sin confidencialidad
+ESP | Protección de carga incluida confidencialidad según suite
+IKEv2 | Negocia parámetros y asociaciones de seguridad
+Modo túnel | Encapsula paquete IP completo dentro de otro paquete
+@ Puesto y acceso
+MFA | Autenticación mediante factores de categorías distintas
+EDR | Telemetría y respuesta frente a amenazas de endpoint
+MDM | Gestión central de configuración y dispositivos móviles
+BitLocker | Cifrado de volúmenes del ecosistema Windows
+@ VPN y acceso remoto
+Site-to-site | Conecta redes mediante pasarelas
+Acceso remoto | Conecta dispositivo o usuario a recursos autorizados
+Full tunnel | Encauza tráfico predeterminado por túnel
+Split tunnel | Encauza solo prefijos o aplicaciones definidos por túnel
+# 10 | Redes locales, topología, acceso al medio e interconexión
+@ Topologías
+Bus | Nodos conectados a medio compartido lineal
+Estrella | Nodos conectados a equipo central
+Anillo | Conexiones forman circuito cerrado
+Malla completa | Cada nodo tiene enlace directo con todos los demás
+@ Dispositivos
+Hub | Repetidor multipuerto que comparte dominio de colisión
+Switch L2 | Reenvía tramas conforme a tablas MAC y VLAN
+Router | Reenvía paquetes entre redes IP por tabla de rutas
+AP | Conecta estaciones WLAN a sistema de distribución
+@ Estándares IEEE
+802.3 | Ethernet
+802.11 | Redes locales inalámbricas WLAN
+802.1Q | Puentes y VLAN con etiquetado de tramas
+802.1AX | Agregación de enlaces
+@ Acceso al medio
+CSMA/CD | Escucha y detección de colisiones en Ethernet half-duplex histórico
+CSMA/CA | Escucha y evitación de colisiones usada por Wi-Fi
+Token passing | Derecho de transmisión por posesión de testigo
+Polling | Coordinador consulta y concede turno de transmisión
+@ Control de red conmutada
+STP | Previene bucles de capa 2 creando árbol activo
+LACP | Negocia miembros de grupo de agregación
+PoE | Alimenta equipos a través de cable Ethernet según estándar
+IGMP snooping | Optimiza distribución multicast IPv4 observando mensajes de membresía

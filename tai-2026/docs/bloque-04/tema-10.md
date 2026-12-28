@@ -1,0 +1,135 @@
+# Tema 10. Redes de área local, acceso al medio y dispositivos de interconexión
+
+**Programa:** redes de área local; topología; técnicas de transmisión; métodos de acceso; dispositivos de interconexión.
+
+## 1. Diseño y alcance de una LAN
+
+Una LAN conecta equipos dentro de ámbito limitado como edificio, planta o campus bajo administración común. Su alcance no se define por un número exacto de metros ni por usar protocolo concreto. Ethernet domina LAN cableada y Wi-Fi WLAN; pueden coexistir mediante puentes/AP y routing. PAN cubre entorno personal, MAN área metropolitana y WAN áreas extensas; una VLAN separa dominio de enlace lógicamente y no equivale a WAN. Una LAN puede contener numerosas subredes y VLAN. Red conmutada moderna suele organizarse en acceso, distribución y núcleo, o arquitectura spine-leaf en un centro de datos; tamaños pequeños pueden colapsar funciones. Diseño jerárquico facilita escalado, dominios de fallo, redundancia y operación.
+
+Topología física describe conexiones reales; lógica describe recorrido/acceso. En bus todos comparten soporte, antiguo Ethernet coaxial con terminadores; fallo de troncal puede afectar conjunto. Estrella conecta nodos a dispositivo central, cable roto afecta normalmente nodo y fallo central afecta todos sus dependientes. Estrella extendida jerarquiza estrellas. Anillo enlaza nodos circularmente; tráfico puede circular según método de acceso; anillos redundantes mejoran disponibilidad con protocolo apropiado. Malla total conecta cada par (n(n-1)/2 enlaces bidireccionales), malla parcial reduce coste seleccionando enlaces; cinco nodos malla total requieren 10 enlaces. Árbol conecta niveles, facilita expansión pero ramas dependen de nodos superiores. Híbrida combina diseños. Un hub en estrella física crea medio lógico compartido; un switch en estrella física crea enlaces separados. La topología lógica no se deduce exclusivamente de dibujo de cables.
+
+En acceso se conectan puestos, AP, impresoras, teléfonos y dispositivos IoT. Distribución concentra acceso y aplica políticas/routing según diseño. Núcleo ofrece transporte rápido y resiliente. En spine-leaf cada leaf conecta normalmente a cada spine y endpoints conectan a leaf; se busca previsibilidad de saltos y tráfico este-oeste. Los enlaces redundantes de capa 2 requieren mecanismos de prevención de bucles o agregación; en capa 3 se pueden utilizar rutas múltiples y protocolos dinámicos. No conectar cables redundantes sin plan. La documentación debe registrar rack, puerto, toma, latiguillo, VLAN, velocidad, alimentación, responsable y versión de diagrama.
+
+## 2. Ethernet IEEE 802.3 y trama
+
+Ethernet especifica métodos MAC y distintas capas físicas. MAC Ethernet normalmente 48 bits expresados en seis octetos hexadecimales. Primer bit transmitido de primer octeto (I/G) distingue unicast/grupo; bit U/L distingue administración universal/local. FF:FF:FF:FF:FF:FF es broadcast. Las direcciones multicast tienen bit de grupo activado; no todas son broadcast. La asignación local incluye direcciones aleatorizadas de privacidad y virtuales, por lo que MAC no constituye identidad autenticada ni prueba de fabricante. Unicast se dirige a interfaz, multicast a grupo, broadcast a todos en dominio de broadcast.
+
+| Campo trama Ethernet II | Longitud |
+|---|---|
+| MAC destino | 6 bytes |
+| MAC origen | 6 bytes |
+| EtherType | 2 bytes |
+| Datos y relleno | 46–1500 bytes sin etiqueta |
+| FCS | 4 bytes |
+
+Trama Ethernet básica sin VLAN tiene tamaño mínimo 64 y máximo 1518 bytes desde destino a FCS. Preámbulo 7 bytes y SFD 1 indican sincronización/inicio, no forman parte del cálculo habitual de tamaño. Interframe gap equivale a 96 bit-times (12 octetos de tiempo) en Ethernet clásico, tampoco es campo de trama. EtherType 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6. En interpretación IEEE 802.3 longitud se usan valores hasta 1500; EtherType a partir de 1536 (zona intermedia reservada), LLC/SNAP permiten multiplexación en formatos pertinentes. FCS usa CRC-32: si no coincide se descarta normalmente; no es firma criptográfica. En prácticas, adaptador puede retirar FCS antes de captura.
+
+Etiqueta 802.1Q añade 4 bytes después de MAC origen en trama ordinaria: TPID (habitual 0x8100) y TCI con PCP 3 bits, DEI 1 bit y VID 12 bits. PCP permite clasificación de prioridad; DEI indica elegibilidad de descarte conforme a política; VID identifica VLAN, 0 prioridad sin VLAN explícita y 4095 reservado, habitualmente VLAN 1–4094 utilizables según equipo. Tamaño máximo ordinario etiquetado 1522 bytes con mismo MTU 1500. QinQ usa etiquetas apiladas en escenarios de operador con requisitos de tamaño. Jumbo frames permiten tamaños superiores en implementaciones (por ejemplo MTU 9000), pero no existe soporte universal; todos los segmentos relevantes y equipos deben admitirlo.
+
+Eficiencia aproximada para trama máxima sin VLAN en Ethernet 1 Gbit/s: cada transmisión consume 1518+8+12 =1538 bytes equivalentes, de los que 1500 corresponden a carga Ethernet, eficiencia 97,5%. Paquetes por segundo de tramas mínimas: 1.000.000.000 / ((64+8+12)*8) ≈ 1.488.095 tramas/s. No confundir rendimiento en bit/s con capacidad en paquetes/s. Para TCP/IP v4 sin opciones, datos aplicación por trama máxima 1460, eficiencia sobre medio ~94,9% sin ACK ni retransmisión, y throughput real menor por múltiples factores. Una trama de 1500 bytes de payload no mide 1500 bytes desde destino a FCS.
+
+## 3. Medios físicos y técnicas de transmisión en Ethernet
+
+La notación 1000BASE-T expresa tasa nominal 1000 Mbit/s, transmisión baseband y par trenzado. 10BASE-T 10 Mbit/s, 100BASE-TX 100 Mbit/s, 1000BASE-T 1 Gbit/s, 2.5/5GBASE-T tasas intermedias, 10GBASE-T 10 Gbit/s según características de cableado. 100BASE-FX, 1000BASE-SX/LX, 10GBASE-SR/LR y variantes de mayor velocidad utilizan fibra con ópticas/distancias según especificación. SFP, SFP+, QSFP y formatos relacionados alojan módulos para distintas velocidades/medios; que encajen físicamente no asegura compatibilidad de velocidad, fibra, longitud de onda, potencia y soporte comercial. DAC usa cobre de conexión directa para distancias cortas. AOC integra óptica en cable. Elegir conforme a presupuesto óptico y matriz del fabricante.
+
+| PHY | Medio/uso típico |
+|---|---|
+| 10BASE-T | Cobre, Ethernet histórico |
+| 100BASE-TX | Cobre, dos pares |
+| 1000BASE-T | Cobre, cuatro pares, canal estándar hasta 100 m |
+| 10GBASE-T | Cobre, Cat 6A hasta 100 m bajo especificación |
+| 1000BASE-SX | Fibra multimodo, óptica corta |
+| 1000BASE-LX | Fibra monomodo y ciertos casos multimodo |
+| 10GBASE-SR | Fibra multimodo |
+| 10GBASE-LR | Fibra monomodo |
+
+Cableado estructurado incluye distribuidor de edificio, planta, cableado horizontal, backbone, paneles de parcheo y tomas. Canal de cobre habitual hasta 100 m (en modelos típicos 90 m enlace permanente y 10 m latiguillos), con límites dependientes de estándar/instalación. Patch panel es organización/conexión pasiva, no conmuta; switch activo conecta tráfico. Esquemas T568A/B asignan pares a pines. Cable directo usa mismo esquema ambos extremos, cruzado A/B en contexto Ethernet antiguo; Auto MDI-X soluciona muchos casos automáticamente, no sustituye certificación. No deshacer trenzado excesivo en terminación. Separar potencia/datos según normativa e instalación; etiquetar, medir continuidad, diafonía y pérdidas con herramienta adecuada. Un cable que negocia 100 Mbit/s pero se esperaba 1 Gbit/s puede tener par defectuoso o terminación, además de configuración o NIC.
+
+La codificación física representa bits en símbolos; 10BASE-T usa Manchester, 100BASE-TX combina 4B/5B y MLT-3 con procesos de codificación, 1000BASE-T utiliza modulación PAM de varios niveles en cuatro pares con procesamiento bidireccional; otras variantes emplean 8B/10B o 64B/66B según PHY. El overhead de codificación se tiene en cuenta en especificación de tasa MAC y física; no descontar doblemente. Autonegociación anuncia capacidades para elegir modos compatibles; en Ethernet moderno full-duplex predominante. Forzar velocidad/dúplex solo conforme a diseño y ambos extremos; un duplex mismatch puede generar colisiones tardías, CRC y bajo rendimiento. Auto MDI-X, EEE y autonegociación son mecanismos distintos.
+
+PoE transmite alimentación por cable Ethernet conforme a IEEE 802.3af/at/bt (tipos/clases). PSE suministra, PD consume. 802.3af tipo 1 hasta 15,4 W en PSE y ~12,95 W disponibles en PD según condiciones estándar; 802.3at tipo 2 hasta 30 W y 25,5 W; 802.3bt tipos 3/4 hasta 60/90 W en PSE con potencia disponible inferior en PD. Ver clase negociada, presupuesto total switch, disipación, cableado, temperatura y UPS. Un switch de 24 puertos PoE de presupuesto 195 W no puede prometer 30 W simultáneos en los 24: 720 W. Ocho AP con 18 W presupuestados y cuatro teléfonos 7 W suman 172 W, quedando 23 W nominales, antes de margen y criterios del fabricante. Evitar inyectores pasivos incompatibles.
+
+## 4. Métodos de acceso al medio
+
+Si varios nodos comparten medio, necesitan coordinar cuándo transmiten. Acceso por contienda permite competir: ALOHA transmite y recupera ante colisión, slotted ALOHA sincroniza ranuras; CSMA escucha portadora antes de transmitir. En CSMA/CD (Carrier Sense Multiple Access with Collision Detection) de Ethernet compartido half-duplex, estación escucha medio, transmite si libre, detecta colisión, interrumpe con señal de jam y reintenta tras backoff exponencial binario con límites. El tiempo de ranura clásico de 512 bit-times para 10/100 Ethernet half-duplex se relaciona con diámetro de colisión y tamaño mínimo 64 bytes; el Ethernet gigabit half-duplex histórico empleó extensión de portadora. Full-duplex punto a punto sobre switch no comparte contienda de esa forma, no usa CSMA/CD. La pregunta «Ethernet usa CSMA/CD» se refiere a modo compartido clásico, no a todas instalaciones modernas.
+
+Acceso por turno: polling hace que coordinador conceda turno a estaciones; token passing otorga derecho a transmitir a poseedor de testigo lógico (Token Ring IEEE 802.5 histórico, FDDI sobre fibra como tecnología histórica de anillo/token). Es más determinista en condiciones previstas que contienda, pero debe gestionar pérdida del token y fallos. Acceso por reserva/ranuras permite asignar tiempos o recursos de frecuencia; se utiliza en diversas redes, incluido wireless. Multiplexación horizontal y métodos de acceso son conceptos relacionados pero no idénticos: TDMA distribuye tiempo entre usuarios; FDMA distribuye bandas; CDMA códigos; OFDMA subportadoras/recursos; no atribuirlos indistintamente a Ethernet.
+
+Wi-Fi usa CSMA/CA porque una estación radio no puede detectar colisión como Ethernet clásico mientras emite, y no todos nodos se oyen. Antes de transmitir verifica medio (físico y virtual), espera intervalos y backoff aleatorio. ACK confirma tramas unicast según mecanismo, falta de ACK puede indicar pérdida/colisión y provocar reintento. NAV mantiene reserva virtual; RTS/CTS opcional reduce problema de nodo oculto (A y C oyen AP B, pero no se oyen entre sí), con overhead. El nodo expuesto puede retrasar transmisión aunque destino no interfiera. EDCA prioriza categorías de tráfico mediante parámetros de contienda; no garantiza latencia estricta. OFDMA y planificación en generaciones recientes permiten compartir recursos con múltiples estaciones, sin eliminar todos mecanismos de contienda.
+
+## 5. Dispositivos de interconexión
+
+| Equipo | Función característica |
+|---|---|
+| Repetidor | Regenera/extiende señal, capa física |
+| Hub | Repetidor multipuerto, medio compartido |
+| Bridge | Filtra/reenvía tramas según MAC |
+| Switch L2 | Puente multipuerto, tabla MAC, VLAN |
+| Switch L3 | Conmutación y routing mediante interfaces L3 |
+| Router | Encaminamiento entre redes IP |
+| AP | Conecta estaciones WLAN a sistema de distribución |
+| Módem/ONT | Adapta/termina medio de acceso específico |
+| Gateway | Traducción/intermediación según contexto |
+| Firewall | Aplica política de seguridad en capas pertinentes |
+
+Un hub repite señal por puertos, todos comparten dominio de colisión y ancho de banda half-duplex. Un switch crea dominios de colisión por puerto (sin colisiones en enlaces full-duplex) y mantiene un dominio broadcast por VLAN. Un router separa dominios de broadcast, no reenvía broadcast L2 ordinario entre interfaces. Un switch L3 puede actuar router mediante SVI o puerto en modo enrutado. Un AP modo bridge extiende VLAN a clientes autorizados; no es necesariamente router/NAT. Un equipo doméstico comercializado como router puede integrar router, switch, AP, firewall, DHCP y DNS forwarder.
+
+El switch aprende MAC origen y puerto/VLAN de las tramas recibidas; al buscar MAC destino, reenvía al puerto conocido, filtra si está en mismo puerto de entrada, o inunda unicast desconocido por puertos elegibles de VLAN salvo entrada. Broadcast también se inunda; multicast puede optimizarse con IGMP/MLD snooping y querier correctamente configurados. Entradas dinámicas caducan. La tabla MAC no es tabla ARP ni tabla de rutas. Si un equipo cambia de puerto, switch aprende ubicación nueva; flapping continuo sugiere bucle o dispositivos múltiples según contexto. Store-and-forward recibe trama completa y verifica FCS antes de reenviar; cut-through puede iniciar antes y reducir latencia, con limitaciones acerca de errores; implementación varía. Buffer absorbe ráfagas, pero saturación produce drops y aumento de retardo. Flow control PAUSE (802.3x) puede frenar enlace full-duplex, requiere evaluar impacto de congestión y no equivale a TCP flow control.
+
+## 6. VLAN, trunks y agregación de enlaces
+
+Un puerto access asocia tramas ordinarias sin etiqueta a VLAN configurada; etiqueta interna se aplica según switch y se retira al egresar por puerto sin etiquetar. Un trunk transporta varias VLAN con etiquetas 802.1Q, salvo VLAN nativa/no etiquetada según configuración. Configurar ambos extremos de forma coherente, restringir lista de VLAN y evitar negociación automática innecesaria. VLAN nativa no debe confundirse con VLAN por defecto ni gestión. PVID identifica VLAN para tramas de entrada sin etiqueta según modelo de bridge. Un puerto de teléfono IP puede transportar voz etiquetada y datos sin etiqueta según diseño. VLAN gestión debe tener acceso restringido desde zona autorizada; cambiar número VLAN no constituye autenticación. Inter-VLAN routing se hace mediante router-on-a-stick con subinterfaces etiquetadas o switch L3 con SVI, y políticas ACL/firewall.
+
+Ejemplo: VLAN 10 usuarios 10.10.10.0/24, VLAN 20 telefonía 10.10.20.0/24, VLAN 30 servidores 10.10.30.0/24, VLAN 99 gestión. Switch de acceso conecta PCs por VLAN 10, teléfonos por voz VLAN 20, trunk hacia distribución permite 10,20,99 y solo VLAN 30 si tiene necesidad de extenderla. SVI 10.10.10.1 actúa gateway de usuarios; acceso a servidores por ACL con servicios concretos. Los hosts en misma VLAN pueden comunicar en L2 aunque router esté caído si no dependen de otros servicios. Un host con máscara errónea puede considerar local un destino remoto y emitir ARP sin respuesta. DHCP relay en SVI ayuda a llegar a servidor DHCP central. VLAN y subred no son lo mismo, aunque diseño habitual asigna una subred IPv4 por VLAN.
+
+LACP se especifica en IEEE 802.1AX y negocia miembros de agregación (LAG). Distribución suele usar hash de direcciones/puertos para preservar orden de flujos; dos enlaces 1 Gbit/s ofrecen capacidad agregada potencial 2 Gbit/s para múltiples flujos, pero un flujo suele limitarse a un miembro 1 Gbit/s. Modos active/passive: al menos extremo activo para negociar según implementación; agregación estática requiere configuración compatible. LAG no une arbitrariamente dos switches independientes salvo arquitectura compatible (stack/MLAG u otra). STP considera agregado lógico como enlace. Revisar velocidad, dúplex, VLAN, hashing, número mínimo de miembros y riesgos de reparto desigual. No confundir LACP con STP ni bonding activo-respaldo.
+
+## 7. Bucles de capa 2 y Spanning Tree
+
+Ethernet de capa 2 no posee TTL propio para cada trama; enlaces redundantes formando ciclo pueden provocar tormentas broadcast, duplicación y cambios continuos en tabla MAC. STP crea árbol sin bucles sobre topología física redundante bloqueando caminos alternativos. BPDU intercambian información de puente y coste. Root bridge elegido por menor Bridge ID (prioridad y extensión de sistema cuando aplica, MAC para desempate). Cada puente no raíz selecciona root port por mejor camino, cada segmento designated port por mejor BPDU; puertos restantes no reenvían datos en estados bloqueados. Coste expresa preferencia asociada a velocidad/administración; no número de saltos necesariamente. STP original 802.1D histórico tiene estados blocking, listening, learning, forwarding, disabled; RSTP introducido como 802.1w usa estados discarding, learning, forwarding y roles root/designated/alternate/backup. Estándares modernos se integran en 802.1Q.
+
+MSTP (histórico 802.1s) asigna múltiples VLAN a instancias, permite distintos árboles y reduce instancias comparado con un árbol por VLAN; exige coherencia de región (nombre/revisión/mapa VLAN-instancia). Variantes de fabricante pueden mantener STP por VLAN. La convergencia RSTP usa mecanismos de propuesta/acuerdo en enlaces adecuados y puertos edge; no asumir tiempo fijo de todos diseños. Edge/PortFast permite transición rápida en puertos destinados a hosts, no debe usarse sin protección donde se conecten switches no autorizados. BPDU Guard desactiva/protege puerto edge ante BPDU según implementación; Root Guard evita que puerto designado acepte raíz inesperada; Loop Guard detecta pérdida de BPDUs en roles pertinentes. Storm control limita tráfico según umbrales, no reemplaza prevención de bucle.
+
+Triángulo A-B-C: A tiene Bridge ID menor y es raíz. Enlaces iguales, B y C seleccionan su enlace directo a A como root port. En enlace B-C, si Bridge ID B menor, B queda designated y C alternate/discarding (supuestos de empate indicados). Ante caída A-C, C puede usar C-B-A tras reconvergencia. Si A-B y A-C pertenecen a distintas VLAN/instancias, resultados dependen de diseño. Configurar raíz y secundaria intencionadamente cerca de distribución, no dejar elección a MAC aleatoria. Un cambio de raíz inesperado es alerta operativa. Verificar show spanning-tree (sintaxis dependiente del fabricante), puertos bloqueados esperados y contadores de cambios.
+
+## 8. WLAN IEEE 802.11
+
+WLAN usa radio, estaciones STA y AP. BSS es conjunto básico de servicio, BSSID identifica instancia normalmente mediante MAC. SSID es nombre lógico, varios AP pueden compartirlo formando ESS sobre sistema de distribución. IBSS corresponde a modo ad hoc histórico, no infraestructura central. Mesh conecta nodos con backhaul inalámbrico o mixto, requiere planificación de capacidad y seguridad. Un AP multi-SSID puede asociar VLAN/seguridad por servicio; múltiples SSID aumentan señalización. Roaming depende de cliente y red; 802.11k/v/r puede asistir medición, transición y autenticación rápida según soporte, no garantiza continuidad absoluta. SSID oculto no es barrera de seguridad.
+
+| Generación | Característica típica |
+|---|---|
+| 802.11a | 5 GHz, OFDM |
+| 802.11b | 2,4 GHz, DSSS/CCK |
+| 802.11g | 2,4 GHz, OFDM |
+| 802.11n (Wi-Fi 4) | 2,4/5 GHz, MIMO |
+| 802.11ac (Wi-Fi 5) | 5 GHz, canales anchos, MU-MIMO según fase |
+| 802.11ax (Wi-Fi 6/6E) | OFDMA, eficiencia, 6E extiende a 6 GHz |
+| 802.11be (Wi-Fi 7) | MLO, hasta 320 MHz donde permitido |
+
+Las velocidades teóricas dependen de ancho de canal, modulación/codificación, número de spatial streams, guard interval y capacidades de ambas partes. MIMO usa múltiples antenas/cadenas, multiplexación espacial aumenta tasa en condiciones adecuadas; beamforming orienta energía según técnica. MU-MIMO atiende múltiples usuarios mediante recursos espaciales según soporte; OFDMA distribuye resource units entre estaciones. MLO de Wi-Fi 7 permite operar múltiples enlaces según modo y capacidades. No confundir nombre comercial con estándar ni suponer todos clientes aprovechan prestaciones máximas.
+
+2,4 GHz tiende a mayor alcance bajo condiciones comparables pero menos canales no solapados; plan frecuente 1/6/11 en 20 MHz según entorno regulatorio. 5 GHz ofrece más canales, algunos requieren DFS para proteger radar; 6 GHz añade espectro según país y modalidad de potencia. Confirmar regulación vigente y configuración de país, no aplicar tablas estadounidenses a España sin verificar. Anchos 20/40/80/160/320 MHz según estándar y banda; canal ancho aumenta capacidad potencial pero reduce reutilización y puede sufrir interferencias. En edificio denso, 20/40 MHz pueden rendir mejor agregadamente. RSSI mide señal recibida; SNR diferencia respecto al ruido; utilización canal, retries y airtime revelan carga. Un cliente lento puede consumir mucho tiempo de aire. Elegir ubicación/potencia y canales mediante site survey, no subir potencia indiscriminadamente: enlace es bidireccional.
+
+WPA3-Personal utiliza SAE, WPA2-Personal PSK, Enterprise EAP/802.1X con autenticación individual según arquitectura; PMF protege tramas de gestión específicas. EAP-TLS con validación de servidor y cliente evita depender de contraseña reutilizada. OWE cifra enlace de redes abiertas compatibles sin autenticar identidad del AP; no sustituye validación de servicios. Portal cautivo no cifra por sí mismo el medio. Aislamiento de clientes puede limitar tráfico lateral y debe probarse. AP invitados mapeados a VLAN separada con acceso solo a Internet; dispositivos IoT a zona limitada. Gestión centralizada/controlador aporta configuración y roaming/telemetría según solución, con redundancia y licencias evaluadas. No repetir contraseña corporativa en Wi-Fi invitados.
+
+## 9. Diagnóstico y caso de diseño completo
+
+Centro de 90 puestos, tres plantas y 12 AP. Los usuarios por planta requieren ~30 puertos; añadir impresoras, teléfonos si independientes, uplinks y reserva. Escoger switches por capacidad real de puertos y PoE, no solo cifra comercial. Cuatro AP de 22 W por planta = 88 W; si hay teléfonos, sumar previsión y margen. Un switch PoE alimentado por UPS mantiene AP y teléfonos solo mientras UPS y red superior funcionan; una ONT o firewall fuera de UPS puede interrumpir servicio. Usar fibra backbone entre racks con transceptores compatibles y gestión de cableado. Dos uplinks agregados o en topología redundante según diseño y equipos. Planificar VLAN usuarios, voz, invitados, servidores, gestión; ruta y firewall de cada una. Reservar direccionamiento para crecimiento. Verificar STP y LACP, DHCP por VLAN, DNS, pruebas de acceso y denegación, Wi-Fi con medición por área, failover y rendimiento.
+
+Incidente: una planta funciona a ratos y aparecen cambios MAC frecuentes. Revisar eventos STP, flapping, tormentas, consumo CPU, puertos con errores y cambios recientes. Si se detecta enlace redundante no autorizado, aislar puerto conforme al procedimiento, no desconectar troncal principal al azar. Si solo un puerto tiene CRC creciente, revisar cable y transceptor, negociar velocidad y certificar. Si solo Wi-Fi se degrada a hora de máxima ocupación, medir airtime, retries, canal, dispositivos lentos, cobertura y capacidad cableada. Si clientes invitados alcanzan impresora interna, revisar VLAN/PVID, trunk y ACL; una contraseña diferente en SSID no separa redes automáticamente. Si AP reinicia, revisar presupuesto PoE, clase, logs, cable y fuente.
+
+Práctica de lectura en Linux:
+
+```bash
+ip -br link
+ip -s link show
+bridge vlan show
+ethtool enp1s0
+iw dev
+```
+
+Las interfaces y herramientas dependen del entorno. En switches gestionados, comandos equivalentes de lectura muestran tabla MAC, VLAN, trunk, spanning tree, agregación, estado y PoE. Guardar configuración autorizada, comparar inventario y validar cambios. Una captura Wireshark en laboratorio permite observar ARP broadcast y EtherType; la NIC puede quitar etiqueta o FCS por offload, por lo que ausencia en captura no prueba ausencia en cable. No capturar tráfico de terceros sin autorización.
+
+**Autoevaluación aplicada:** hub comparte dominio de colisión; switch aprende MAC origen; router separa broadcasts; VLAN 802.1Q añade 4 bytes; Ethernet full-duplex no usa CSMA/CD; Wi-Fi usa CSMA/CA; LACP no duplica necesariamente velocidad de un único flujo; STP evita ciclos L2; un enlace access no suele etiquetar en puerto usuario; PoE presupuesto PSE es distinto de potencia PD; SSID no identifica de forma criptográfica; canales anchos no siempre mejoran capacidad total.
+
+**Fuentes:** [IEEE 802.3 Ethernet](https://www.ieee802.org/3/); [IEEE 802.1](https://1.ieee802.org/); [IEEE 802.11](https://www.ieee802.org/11/); [Wi-Fi Alliance](https://www.wi-fi.org/); [IEEE Get Program](https://standards.ieee.org/products-programs/ieee-get-program/). Cálculos, tablas y prácticas originales.

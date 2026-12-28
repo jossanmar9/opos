@@ -29,7 +29,7 @@ class StudyContents(TableOfContents):
         return size
 
 def render(name,title,subtitle,sections):
-    story=[Spacer(1,105),P('OPOSICIONES INFORMÁTICA · CASTELLÓN','cover_label'),P(title,'cover_title'),P(subtitle,'cover_sub'),Table([['']],colWidths=[WIDTH],rowHeights=[5],style=[('BACKGROUND',(0,0),(-1,-1),TEAL)]),Spacer(1,20),P('Bolsa de trabajo de técnico especialista en informática · C1 · Ayuntamiento de Castellón de la Plana. Bases firmadas el 5 de noviembre de 2026.','cover_small'),P('Material de estudio independiente. Ejercicio escrito teórico-práctico de 90 minutos, de 0 a 10 puntos, mínimo de 5. Las bases no fijan la modalidad de preguntas.','cover_small'),P('https://github.com/jossanmar9/opos','cover_small'),PageBreak(),P('Índice','cover_title'),P('Selecciona un tema o apartado para ir a su página.','cover_small')]
+    story=[Spacer(1,105),P('OPOSICIONES INFORMÁTICA · CASTELLÓN','cover_label'),P(title,'cover_title'),P(subtitle,'cover_sub'),Table([['']],colWidths=[WIDTH],rowHeights=[5],style=[('BACKGROUND',(0,0),(-1,-1),TEAL)]),Spacer(1,20),P('Bolsa de trabajo de técnico especialista en informática · C1 · Ayuntamiento de Castellón de la Plana. Bases firmadas el 5 de noviembre de 2026.','cover_small'),P('Material de estudio independiente. Ejercicio escrito teórico-práctico de 90 minutos, de 0 a 10 puntos, mínimo de 5. Las bases no fijan la modalidad de preguntas.','cover_small'),P('https://github.com/jossanmar9/opos/tree/main/castellon-2026','cover_small'),PageBreak(),P('Índice','cover_title'),P('Selecciona un tema o apartado para ir a su página.','cover_small')]
     toc = StudyContents()
     toc.levelStyles = [
         ParagraphStyle('TOC', fontName='Study-Bold', fontSize=11, leading=15,

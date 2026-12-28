@@ -1,0 +1,94 @@
+site_name: TAI Libre
+site_description: Temario abierto para las oposiciones TAI de la AGE
+site_url: https://jossanmar9.github.io/opos/tai-2026/
+repo_url: https://github.com/jossanmar9/opos
+repo_name: jossanmar9/opos
+hooks:
+  - scripts/web_hook.py
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Modo oscuro
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - navigation.top
+    - content.code.copy
+extra_css:
+  - estilos/estudio.css
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - Inicio: index.md
+  - Descargar PDF: descargas.md
+  - Entrenar online: entrenamiento.md
+  - "Bloque 1: Organización del Estado y Administración electrónica":
+      - Índice: bloque-01/index.md
+      - "Tema 1: Constitución, derechos fundamentales y Corona": bloque-01/tema-01.md
+      - "Tema 2: Cortes Generales, Tribunal Constitucional y Defensor del Pueblo": bloque-01/tema-02.md
+      - "Tema 3: Gobierno y relaciones con las Cortes": bloque-01/tema-03.md
+      - "Tema 4: Empleo público, transparencia y Agenda 2030": bloque-01/tema-04.md
+      - "Tema 5: Igualdad, violencia de género, diversidad, discapacidad y dependencia": bloque-01/tema-05.md
+      - "Tema 6: Sociedad de la información, identidad y firma electrónica": bloque-01/tema-06.md
+      - "Tema 7: Protección de datos, derechos digitales y Reglamento europeo de IA": bloque-01/tema-07.md
+      - "Tema 8: Procedimientos electrónicos, ENS, ENI y guías CCN-STIC 800": bloque-01/tema-08.md
+      - "Tema 9: Sedes electrónicas, identificación y servicios comunes": bloque-01/tema-09.md
+  - "Bloque 2: Tecnología básica":
+      - Índice: bloque-02/index.md
+      - "Tema 1: Informática básica y arquitectura de ordenadores": bloque-02/tema-01.md
+      - "Tema 2: Periféricos, impresión, almacenamiento y videoconferencia": bloque-02/tema-02.md
+      - "Tema 3: Estructuras de datos, ficheros, algoritmos y formatos": bloque-02/tema-03.md
+      - "Tema 4: Sistemas operativos: Windows, Unix, Linux y móviles": bloque-02/tema-04.md
+      - "Tema 5: SGBD relacionales, orientados a objetos y NoSQL": bloque-02/tema-05.md
+      - "Tema 6: Inteligencia artificial, inteligencia de negocio, OLTP y OLAP": bloque-02/tema-06.md
+  - "Bloque 3: Desarrollo de sistemas":
+      - Índice: bloque-03/index.md
+      - "Tema 1: Modelado de datos y normalización": bloque-03/tema-01.md
+      - "Tema 2: Lenguajes de programación y estructuras de control": bloque-03/tema-02.md
+      - "Tema 3: SQL, procedimientos, eventos y disparadores": bloque-03/tema-03.md
+      - "Tema 4: Programación orientada a objetos, patrones y UML": bloque-03/tema-04.md
+      - "Tema 5: Java EE, Jakarta EE y .NET": bloque-03/tema-05.md
+      - "Tema 6: Arquitecturas cliente-servidor, multicapas y servicios web": bloque-03/tema-06.md
+      - "Tema 7: Desarrollo web y lenguajes de marcado y script": bloque-03/tema-07.md
+      - "Tema 8: Accesibilidad, usabilidad y desarrollo seguro": bloque-03/tema-08.md
+      - "Tema 9: Repositorios, metodologías, integración continua, pruebas y control de versiones": bloque-03/tema-09.md
+  - "Bloque 4: Sistemas y comunicaciones":
+      - Índice: bloque-04/index.md
+      - "Tema 1: Administración y mantenimiento de sistemas operativos": bloque-04/tema-01.md
+      - "Tema 2: Bases de datos, almacenamiento, copias de seguridad y virtualización": bloque-04/tema-02.md
+      - "Tema 3: Correo electrónico, contenedores, microservicios y nube": bloque-04/tema-03.md
+      - "Tema 4: Administración, usuarios y monitorización de redes locales": bloque-04/tema-04.md
+      - "Tema 5: Seguridad de la información, criptografía, CPD e incidencias": bloque-04/tema-05.md
+      - "Tema 6: Comunicaciones, medios, conmutación y redes móviles": bloque-04/tema-06.md
+      - "Tema 7: Los modelos OSI y TCP/IP. Protocolos TCP/IP": bloque-04/tema-07.md
+      - "Tema 8: Internet, servicios, HTTP, HTTPS y SSL/TLS": bloque-04/tema-08.md
+      - "Tema 9: Seguridad en redes, seguridad perimetral, VPN y puestos de usuario": bloque-04/tema-09.md
+      - "Tema 10: Redes de área local, acceso al medio y dispositivos de interconexión": bloque-04/tema-10.md
+  - Resúmenes y esquemas:
+      - Índice: resumenes/index.md
+      - Fichas: resumenes/fichas.md
+  - Test:
+      - Plan y banco: test/index.md
+      - Análisis de exámenes anteriores: test/referencia-examenes.md
+  - Simulacros de examen: simulacros/index.md
+  - Supuestos prácticos: supuestos-practicos/index.md
+  - Fuentes y licencias: fuentes.md
+
