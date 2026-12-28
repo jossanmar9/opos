@@ -84,15 +84,19 @@ class StudyDoc(SimpleDocTemplate):
         if isinstance(flowable, Paragraph) and flowable.style.name == "Chapter":
             key = "chapter-" + str(getattr(self, "_chapter", 0))
             self._chapter = getattr(self, "_chapter", 0) + 1
-            self.canv.bookmarkPage(key)
+            self.canv.bookmarkHorizontalAbsolute(
+                key, min(A4[1] - 55, self.frame._y + flowable.height + flowable.getSpaceAfter())
+            )
             self.canv.addOutlineEntry(flowable.getPlainText(), key, 0)
-            self.notify("TOCEntry", (0, flowable.getPlainText(), self.page, key))
+            self.notify("TOCEntry", (0, escape(flowable.getPlainText()), self.page, key))
         elif isinstance(flowable, Paragraph) and flowable.style.name == "H2":
             key = "section-" + str(getattr(self, "_section", 0))
             self._section = getattr(self, "_section", 0) + 1
-            self.canv.bookmarkPage(key)
+            self.canv.bookmarkHorizontalAbsolute(
+                key, min(A4[1] - 55, self.frame._y + flowable.height + flowable.getSpaceAfter())
+            )
             self.canv.addOutlineEntry(flowable.getPlainText(), key, 1)
-            # Los apartados se conservan como marcadores PDF.
+            self.notify("TOCEntry", (1, escape(flowable.getPlainText()), self.page, key))
 
     def beforeDocument(self):
         self._chapter = 0

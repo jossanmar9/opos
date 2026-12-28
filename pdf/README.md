@@ -12,4 +12,4 @@
 - [Supuestos: preguntas](Castello_Suposits_Preguntes.pdf) · [soluciones](Castello_Suposits_Solucions.pdf)
 - [Simulacros: preguntas](Castello_Simulacres_Preguntes.pdf) · [soluciones](Castello_Simulacres_Solucions.pdf)
 
-Los nombres de archivo históricos se mantienen para no romper los enlaces. Los documentos se han regenerado en castellano. Para regenerarlos, instala ReportLab y DejaVu Sans y ejecuta `python scripts/build_pdf.py`.
+Los nombres de archivo históricos se mantienen para no romper los enlaces. Los documentos se han regenerado en castellano. El temario completo y los seis bloques incluyen índices navegables de dos niveles (temas y apartados). Para regenerarlos, instala ReportLab y DejaVu Sans y ejecuta `python scripts/build_pdf.py`. Para regenerar solo el temario, añade `--temario`.

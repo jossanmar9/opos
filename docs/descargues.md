@@ -1,6 +1,6 @@
 # Descargas en PDF
 
-Los documentos están maquetados en A4, con portada, índice navegable, numeración y párrafos justificados. Los seis bloques son una agrupación didáctica del anexo I.
+Los documentos están maquetados en A4, con portada, índice navegable, numeración y párrafos justificados. Los seis bloques son una agrupación didáctica del anexo I. Los PDF del temario tienen un índice de dos niveles: temas y apartados, con enlaces directos a sus páginas.
 
 ## Temario
 
