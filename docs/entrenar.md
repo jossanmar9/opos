@@ -1,9 +1,9 @@
-# Entrenament interactiu
+# Entrenamiento interactivo
 
-[**Obrir l'aplicació d'entrenament**](entrenament/index.html)
+[**Abrir la aplicación de entrenamiento**](entrenament/index.html)
 
-Tria test, desenrotllament, supòsit o simulacre. Els tests tenen correcció automàtica i els errors es poden repassar. Les preguntes obertes es redacten i es contrasten amb una resposta orientativa. Cada simulacre té 90 minuts, quatre apartats i una rúbrica didàctica sobre 10 punts. La nota escrita és **autopuntuada**, no automàtica ni oficial.
+Elige test, desarrollo, supuesto práctico o simulacro. Los tests tienen corrección automática y los errores se pueden repasar. Las preguntas abiertas se redactan y se contrastan con respuestas orientativas. Cada simulacro tiene 90 minutos, cuatro apartados y una rúbrica didáctica sobre 10 puntos. La nota escrita se autoevalúa manualmente.
 
-Els resultats i els errors es guarden en el navegador; no hi ha registre ni servidor de dades personals. Una sessió en curs no es conserva després de recarregar.
+Los resultados y los errores se guardan en este navegador. No se requiere registro. Una sesión en curso no se conserva si recargas la página.
 
-[PDF de preguntes i solucions](descargues.md).
+[PDF de preguntas y soluciones](descargues.md).

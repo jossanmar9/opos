@@ -92,7 +92,7 @@ class StudyDoc(SimpleDocTemplate):
             self._section = getattr(self, "_section", 0) + 1
             self.canv.bookmarkPage(key)
             self.canv.addOutlineEntry(flowable.getPlainText(), key, 1)
-            # Els apartats es conserven com a marcadors PDF.
+            # Los apartados se conservan como marcadores PDF.
 
     def beforeDocument(self):
         self._chapter = 0
@@ -107,18 +107,19 @@ def furniture(canvas, doc):
         canvas.line(MARGIN, h - 40, w - MARGIN, h - 40)
         canvas.setFillColor(TEAL)
         canvas.setFont("Study-Bold", 9)
-        canvas.drawString(MARGIN, h - 31, "OPOSICIONS CASTELLÓ · C1")
+        canvas.drawString(MARGIN, h - 31, "OPOSICIONES CASTELLÓN · C1")
         canvas.setFillColor(GRAY)
         canvas.setFont("Study", 8.5)
-        canvas.drawRightString(w - MARGIN, h - 31, "Borsa de treball · Novembre 2026")
+        canvas.drawRightString(w - MARGIN, h - 31, "Bolsa de trabajo · Noviembre 2026")
         canvas.line(MARGIN, 36, w - MARGIN, 36)
-        canvas.drawString(MARGIN, 22, "Material independent · Preparació no oficial")
+        canvas.drawString(MARGIN, 22, "Material independiente · Preparación no oficial")
         canvas.drawRightString(w - MARGIN, 22, str(doc.page))
     canvas.restoreState()
 
 
 def table(rows):
     n = len(rows[0])
+    rows = [row[:n-1]+[" | ".join(row[n-1:])] if len(row)>n else row+[""]*(n-len(row)) for row in rows]
     data = [[para(cell, "th" if k == 0 else "cell") for cell in row] for k, row in enumerate(rows)]
     ratios = ([.32, .68] if n == 2 else [.26, .37, .37] if n == 3 else [1/n]*n)
     tab = Table(data, colWidths=[WIDTH*r for r in ratios], repeatRows=1, hAlign="LEFT", splitByRow=True)
@@ -164,8 +165,8 @@ def body(md):
             out.append(para(m.group(1) if m else "Nota", "h3"))
         elif s.startswith("## "):
             out.append(para(s[3:], "h2"))
-        elif s.startswith("### "):
-            out.append(para(s[4:], "h3"))
+        elif re.match(r"^#{3,6} ", s):
+            out.append(para(s.split(" ",1)[1], "h3"))
         elif re.match(r"^(- |\d+\. )", s):
             out.append(para(("• " + s[2:]) if s.startswith("- ") else s, "list"))
         elif s.startswith(("**Fuentes:**", "**Fuente principal:**")):

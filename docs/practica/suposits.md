@@ -1,5 +1,5 @@
-# Supòsits pràctics
+# Supuestos prácticos
 
-El banc recull 85 situacions amb solució orientativa, principalment a partir dels casos resolts del temari i un nou exercici de maquinari. Estan disponibles per tema i bloc en l'aplicació i en PDF. Els casos són escenaris didàctics ficticis, no informació interna confirmada de l'Ajuntament.
+El banco recoge 85 situaciones con solución orientativa, principalmente a partir de los casos resueltos del temario. Puedes seleccionar el bloque y el tema en la aplicación. Los casos son escenarios ficticios; no describen información interna del Ayuntamiento.
 
-[Resoldre supòsits online](../entrenament/index.html) · [Descargar els PDF de preguntes i solucions](../descargues.md).
+[Resolver supuestos online](../entrenament/index.html) · [PDF de preguntas y soluciones](../descargues.md).

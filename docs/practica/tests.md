@@ -1,996 +1,996 @@
-# Banc de tests per temes
+# Banco de tests por temas
 
-[Practica online amb 467 preguntes](../entrenament/index.html) · [Cuaderns en PDF](../descargues.md).
+[Practica online con 467 preguntas](../entrenament/index.html) · [Cuadernos en PDF](../descargues.md).
 
-La selecció inicial d’esta pàgina es conserva. Quatre opcions i una resposta correcta. Intenta respondre abans de desplegar la solució.
+La selección inicial de la página se conserva. Cuatro opciones y una respuesta correcta. Intenta responder antes de desarrollar la solución.
 
-## Tema 1. Maquinari
+## Tema 1. Componentes básicos de un ordenador personal
 
-[Teoria](../temes/01.md)
+[Teoría](../temes/01.md)
 
-### 1. Quin component executa instruccions?
+### 1. ¿Qué componente ejecuta instrucciones?
 
 - A. CPU
 - B. SSD
 - C. Monitor
-- D. Font d'alimentació
+- D. Fuente de alimentación
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. CPU**
 
-### 2. Quina memòria és volàtil?
+### 2. ¿Qué memoria es volátil?
 
 - A. ROM
 - B. RAM
 - C. SSD
 - D. HDD
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. RAM**
 
-### 3. Quin component reduïx la latència de la CPU?
+### 3. ¿Qué componente reduce la latencia de la CPU?
 
 - A. Monitor
-- B. Font
-- C. Cau
-- D. Teclat
+- B. Fuente
+- C. Caché
+- D. Teclado
 
-??? success "Resposta"
-    **C. Cau**
+??? success "Respuesta"
+    **C. Caché**
 
-### 4. Quina unitat equival a huit bits?
+### 4. ¿Qué unidad equivale a ocho bits?
 
 - A. Hertz
 - B. Volt
 - C. Watt
 - D. Byte
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. Byte**
 
-### 5. Quin dispositiu és d'entrada?
+### 5. ¿Qué dispositivo es de entrada?
 
-- A. Teclat
+- A. Teclado
 - B. Monitor
-- C. Altaveu
-- D. Projector
+- C. Altavoz
+- D. Proyector
 
-??? success "Resposta"
-    **A. Teclat**
+??? success "Respuesta"
+    **A. Teclado**
 
 
-## Tema 2. Windows
+## Tema 2. Sistemas operativos Windows
 
-[Teoria](../temes/02.md)
+[Teoría](../temes/02.md)
 
-### 6. Què centralitza identitats de domini?
+### 6. ¿Qué centraliza identidades de dominio?
 
 - A. NTFS
 - B. Active Directory
 - C. UEFI
 - D. SMTP
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. Active Directory**
 
-### 7. Què controla UAC?
+### 7. ¿Qué controla UAC?
 
-- A. Resolució DNS
-- B. Particions GPT
-- C. Elevació de privilegis
-- D. Còpies diferencials
+- A. Resolución DNS
+- B. Particiones GPT
+- C. Elevación de privilegios
+- D. Copias diferenciales
 
-??? success "Resposta"
-    **C. Elevació de privilegis**
+??? success "Respuesta"
+    **C. Elevación de privilegios**
 
-### 8. Quin protocol compartix carpetes?
+### 8. ¿Qué protocolo comparte carpetas?
 
 - A. SMTP
 - B. DHCP
 - C. NTP
 - D. SMB
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. SMB**
 
-### 9. Quina ferramenta mostra esdeveniments?
+### 9. ¿Qué herraje muestra eventos?
 
-- A. Visor d'esdeveniments
+- A. Visor de eventos
 - B. Paint
 - C. Calculadora
-- D. Bloc de notes
+- D. Bloque de notas
 
-??? success "Resposta"
-    **A. Visor d'esdeveniments**
+??? success "Respuesta"
+    **A. Visor de eventos**
 
-### 10. Què comprova SFC?
+### 10. ¿Qué comprueba SFC?
 
-- A. Ports del switch
-- B. Fitxers del sistema
-- C. Registres SQL
-- D. Certificats TLS
+- A. Puertos del switch
+- B. Archivos del sistema
+- C. Registros SQL
+- D. Certificados TLS
 
-??? success "Resposta"
-    **B. Fitxers del sistema**
+??? success "Respuesta"
+    **B. Archivos del sistema**
 
 
-## Tema 3. Xarxes
+## Tema 3. Redes informáticas básicas
 
-[Teoria](../temes/03.md)
+[Teoría](../temes/03.md)
 
-### 11. Què resol DNS?
+### 11. ¿Qué resuelve DNS?
 
-- A. MAC a voltatge
-- B. Fitxers a carpetes
-- C. Noms a adreces
-- D. Ports a usuaris
+- A. MAC a voltaje
+- B. Archivos a carpetas
+- C. Nombres en direcciones
+- D. Puertos a usuarios
 
-??? success "Resposta"
-    **C. Noms a adreces**
+??? success "Respuesta"
+    **C. Nombres en direcciones**
 
-### 12. Què assigna DHCP?
+### 12. ¿Qué asigna DHCP?
 
 - A. Permisos NTFS
-- B. Certificats de firma
-- C. Claus primàries
-- D. Configuració IP
+- B. Certificados de firma
+- C. Claves primarias
+- D. Configuración IP
 
-??? success "Resposta"
-    **D. Configuració IP**
+??? success "Respuesta"
+    **D. Configuración IP**
 
-### 13. Quants hosts habituals té /27?
+### 13. ¿Cuántos hosts habituales tiene /27?
 
 - A. 30
 - B. 32
 - C. 62
 - D. 126
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. 30**
 
-### 14. Quin port usa HTTPS habitualment?
+### 14. ¿Qué puerto usa HTTPS habitualmente?
 
 - A. 80
 - B. 443
 - C. 25
 - D. 445
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. 443**
 
-### 15. Què encamina paquets entre xarxes?
+### 15. ¿Qué encamina paquetes entre redes?
 
-- A. Teclat
+- A. Teclado
 - B. Hub USB
 - C. Router
 - D. SSD
 
-??? success "Resposta"
+??? success "Respuesta"
     **C. Router**
 
 
-## Tema 4. Manteniment
+## Tema 4. Instalación y mantenimiento de equipos
 
-[Teoria](../temes/04.md)
+[Teoría](../temes/04.md)
 
-### 16. Què és POST?
+### 16. ¿Qué es POST?
 
-- A. Protocol de correu
-- B. Sistema de fitxers
-- C. Còpia incremental
-- D. Comprovació inicial del maquinari
+- A. Protocolo de correo
+- B. Sistema de archivos
+- C. Copia incremental
+- D. Comprobación inicial hardware
 
-??? success "Resposta"
-    **D. Comprovació inicial del maquinari**
+??? success "Respuesta"
+    **D. Comprobación inicial hardware**
 
-### 17. Què és GPT?
+### 17. ¿Qué es GPT?
 
-- A. Esquema de particions
+- A. Esquema de particiones
 - B. Firmware
-- C. Controlador gràfic
-- D. Protocol DNS
+- C. Controlador gráfico
+- D. Protocolo DNS
 
-??? success "Resposta"
-    **A. Esquema de particions**
+??? success "Respuesta"
+    **A. Esquema de particiones**
 
-### 18. Què indica SMART?
+### 18. ¿Qué indica SMART?
 
-- A. Permisos d'usuari
-- B. Indicadors de salut del disc
-- C. Estat del correu
+- A. Permisos de usuario
+- B. Indicadores de salud del disco
+- C. Estado del correo
 - D. Temperatura ambiental exacta
 
-??? success "Resposta"
-    **B. Indicadors de salut del disc**
+??? success "Respuesta"
+    **B. Indicadores de salud del disco**
 
-### 19. Quin manteniment anticipa fallades amb indicadors?
+### 19. ¿Qué mantenimiento anticipa fallos con indicadores?
 
-- A. Correctiu
-- B. Reinstal·lació
-- C. Predictiu
-- D. Desinstal·lació
+- A. Correctivo
+- B. Reinstalación
+- C. Predictivo
+- D. Desinstalación
 
-??? success "Resposta"
-    **C. Predictiu**
+??? success "Respuesta"
+    **C. Predictivo**
 
-### 20. Què cal fer abans d'una reinstal·lació?
+### 20. ¿Qué hay que hacer antes de una reinstalación?
 
-- A. Eliminar totes les còpies
-- B. Desactivar permanentment la seguretat
-- C. Canviar tots els components
-- D. Protegir les dades
+- A. Eliminar todas las copias
+- B. Desactivar permanentemente la seguridad
+- C. Cambiar todos los componentes
+- D. Proteger los datos
 
-??? success "Resposta"
-    **D. Protegir les dades**
+??? success "Respuesta"
+    **D. Proteger los datos**
 
 
-## Tema 5. Ofimàtica
+## Tema 5. Ofimática y herramientas de productividad
 
-[Teoria](../temes/05.md)
+[Teoría](../temes/05.md)
 
-### 21. Què fixa $B$2?
+### 21. ¿Qué fija $B$2?
 
-- A. Fila i columna
-- B. Només fila
-- C. Només columna
-- D. Cap referència
+- A. Fila y columna
+- B. Sólo fila
+- C. Solo columna
+- D. Ninguna referencia
 
-??? success "Resposta"
-    **A. Fila i columna**
+??? success "Respuesta"
+    **A. Fila y columna**
 
-### 22. Quin protocol envia correu?
+### 22. ¿Qué protocolo envía correo?
 
 - A. IMAP
 - B. SMTP
 - C. DNS
 - D. SMB
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. SMTP**
 
-### 23. Què oculta destinataris entre si?
+### 23. ¿Qué oculta destinatarios entre sí?
 
 - A. CC
-- B. Assumpte
+- B. Asunto
 - C. CCO
-- D. Adjunt
+- D. Adjunto
 
-??? success "Resposta"
+??? success "Respuesta"
     **C. CCO**
 
-### 24. Què facilita un índex automàtic?
+### 24. ¿Qué facilita un índice automático?
 
-- A. Espais repetits
-- B. Captures
-- C. Format CSV
-- D. Estils de títol
+- A. Espacios repetidos
+- B. Capturas
+- C. Formato CSV
+- D. Estilos de título
 
-??? success "Resposta"
-    **D. Estils de títol**
+??? success "Respuesta"
+    **D. Estilos de título**
 
-### 25. CSV conserva fórmules i fulls múltiples?
+### 25. ¿CSV conserva fórmulas y hojas múltiples?
 
 - A. No
-- B. Sempre
-- C. Només amb SMTP
-- D. Només amb NTFS
+- B. Siempre
+- C. Sólo con SMTP
+- D. Sólo con NTFS
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. No**
 
 
-## Tema 6. Suport
+## Tema 6. Soporte técnico al usuario
 
-[Teoria](../temes/06.md)
+[Teoría](../temes/06.md)
 
-### 26. Què determina la prioritat?
+### 26. ¿Qué determina la prioridad?
 
-- A. Nom del tècnic
-- B. Impacte i urgència
+- A. Nombre del técnico
+- B. Impacto y urgencia
 - C. Marca del monitor
-- D. Grandària del tiquet
+- D. Tamaño ticket
 
-??? success "Resposta"
-    **B. Impacte i urgència**
+??? success "Respuesta"
+    **B. Impacto y urgencia**
 
-### 27. Què és un workaround?
+### 27. ¿Qué es un workaround?
 
 - A. Causa definitiva
-- B. Contrasenya
-- C. Solució temporal
-- D. Contracte de compra
+- B. Contraseña
+- C. Solución temporal
+- D. Contrato de compra
 
-??? success "Resposta"
-    **C. Solució temporal**
+??? success "Respuesta"
+    **C. Solución temporal**
 
-### 28. Què és un SLA?
+### 28. ¿Qué es un SLA?
 
-- A. Protocol IP
-- B. Tipus de RAM
-- C. Format gràfic
-- D. Acord de nivell de servici
+- A. Protocolo IP
+- B. Tipo de RAM
+- C. Formato gráfico
+- D. Acuerdo de nivel de servicio
 
-??? success "Resposta"
-    **D. Acord de nivell de servici**
+??? success "Respuesta"
+    **D. Acuerdo de nivel de servicio**
 
-### 29. Què és una incidència?
+### 29. ¿Qué es una incidencia?
 
-- A. Interrupció o degradació
-- B. Qualsevol compra
-- C. Una còpia completa
-- D. Un grup AD
+- A. Interrupción o degradación
+- B. Cualquier compra
+- C. Una copia completa
+- D. Un grupo AD
 
-??? success "Resposta"
-    **A. Interrupció o degradació**
+??? success "Respuesta"
+    **A. Interrupción o degradación**
 
-### 30. Què cal abans de restablir MFA?
+### 30. ¿Qué hace falta antes de restablecer MFA?
 
-- A. Demanar el codi secret
-- B. Verificar identitat
-- C. Desactivar tots els comptes
-- D. Publicar credencials
+- A. Pedir código secreto
+- B. Verificar identidad
+- C. Desactivar todas las cuentas
+- D. Publicar credenciales
 
-??? success "Resposta"
-    **B. Verificar identitat**
+??? success "Respuesta"
+    **B. Verificar identidad**
 
 
-## Tema 7. Còpies
+## Tema 7. Copias de seguridad y recuperación de la información
 
-[Teoria](../temes/07.md)
+[Teoría](../temes/07.md)
 
-### 31. Què copia una diferencial?
+### 31. ¿Qué copia una diferencial?
 
-- A. Només l'últim fitxer
-- B. Tots els discos sempre
-- C. Canvis des de l'última completa
-- D. Canvis des de l'última incremental
+- A. Solo el último archivo
+- B. Todos los discos siempre
+- C. Cambios desde la última completa
+- D. Cambios desde la última incremental
 
-??? success "Resposta"
-    **C. Canvis des de l'última completa**
+??? success "Respuesta"
+    **C. Cambios desde la última completa**
 
-### 32. Què mesura RPO?
+### 32. ¿Qué medida RPO?
 
-- A. Temps de recuperació
-- B. Velocitat CPU
-- C. Capacitat RAM
-- D. Pèrdua temporal admissible
+- A. Tiempo de recuperación
+- B. Velocidad CPU
+- C. Capacidad RAM
+- D. Pérdida temporal admisible
 
-??? success "Resposta"
-    **D. Pèrdua temporal admissible**
+??? success "Respuesta"
+    **D. Pérdida temporal admisible**
 
-### 33. Què mesura RTO?
+### 33. ¿Qué medida RTO?
 
-- A. Temps objectiu de recuperació
-- B. Pèrdua temporal admissible
-- C. Nombre de fitxers
-- D. Cost del disc
+- A. Tiempo objetivo de recuperación
+- B. Pérdida temporal admisible
+- C. Número de archivos
+- D. Coste del disco
 
-??? success "Resposta"
-    **A. Temps objectiu de recuperació**
+??? success "Respuesta"
+    **A. Tiempo objetivo de recuperación**
 
-### 34. Què requerix restaurar incrementals?
+### 34. ¿Qué requiere restaurar incrementales?
 
-- A. Només última incremental
-- B. Completa i cadena necessària
-- C. Només DNS
-- D. Només RAID
+- A. Sólo última incremental
+- B. Completa y cadena necesaria
+- C. Sólo DNS
+- D. Sólo RAID
 
-??? success "Resposta"
-    **B. Completa i cadena necessària**
+??? success "Respuesta"
+    **B. Completa y cadena necesaria**
 
-### 35. RAID substituïx backup?
+### 35. ¿RAID substituïx backup?
 
-- A. Sempre
-- B. Si hi ha dos discos
+- A. Siempre
+- B. Si hay dos discos
 - C. No
 - D. Si usa SSD
 
-??? success "Resposta"
+??? success "Respuesta"
     **C. No**
 
 
-## Tema 8. Algorismes
+## Tema 8. Fundamentos de programación
 
-[Teoria](../temes/08.md)
+[Teoría](../temes/08.md)
 
-### 36. Què representa un rombe?
+### 36. ¿Qué representa un rombo?
 
-- A. Inici
-- B. Procés
-- C. Eixida
-- D. Decisió
+- A. Inicio
+- B. Proceso
+- C. Salida
+- D. Decisión
 
-??? success "Resposta"
-    **D. Decisió**
+??? success "Respuesta"
+    **D. Decisión**
 
-### 37. Quin operador compara igualtat en Python?
+### 37. ¿Qué operador compara igualdad en Python?
 
 - A. ==
 - B. =
 - C. %
 - D. //
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. ==**
 
-### 38. Quin tipus representa cert o fals?
+### 38. ¿Qué tipo representa cierto o falso?
 
-- A. Enter
-- B. Booleà
+- A. Entero
+- B. Booleano
 - C. Cadena
-- D. Llista
+- D. Lista
 
-??? success "Resposta"
-    **B. Booleà**
+??? success "Respuesta"
+    **B. Booleano**
 
-### 39. Què significa finitud?
+### 39. ¿Qué significa finitud?
 
-- A. No té variables
-- B. No usa decisions
-- C. Acaba per entrades admeses
-- D. Sempre tarda igual
+- A. No tiene variables
+- B. No usar decisiones
+- C. Terminar por entradas admitidas
+- D. Siempre tarde igual
 
-??? success "Resposta"
-    **C. Acaba per entrades admeses**
+??? success "Respuesta"
+    **C. Terminar por entradas admitidas**
 
-### 40. Què calcula %?
+### 40. ¿Qué calcula %?
 
-- A. Potència
-- B. Quocient real
-- C. Assignació
-- D. Residu
+- A. Potencia
+- B. Cociente real
+- C. Asignación
+- D. Residuo
 
-??? success "Resposta"
-    **D. Residu**
+??? success "Respuesta"
+    **D. Residuo**
 
 
-## Tema 9. Control
+## Tema 9. Estructuras de control
 
-[Teoria](../temes/09.md)
+[Teoría](../temes/09.md)
 
-### 41. Quantes branques executa if-elif-else com a màxim?
+### 41. ¿Cuántas ramas ejecuta if-elif-elif-see como máximo?
 
 - A. Una
-- B. Dues
+- B. Dos
 - C. Tres
-- D. Totes
+- D. Todas
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. Una**
 
-### 42. Què fa break?
+### 42. ¿Qué hace break?
 
-- A. Reinicia el programa
+- A. Reiniciar el programa
 - B. Ix del bucle
-- C. Ignora la condició sempre
-- D. Declara una classe
+- C. Ignorar la condición siempre
+- D. Declarar clase
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. Ix del bucle**
 
-### 43. Què fa continue?
+### 43. ¿Qué haces?
 
-- A. Acaba tot el programa
-- B. Elimina una variable
-- C. Passa a la iteració següent
-- D. Crea una funció
+- A. Terminar todo el programa
+- B. Eliminar variable
+- C. Pasa a la siguiente iteración
+- D. Crear una función
 
-??? success "Resposta"
-    **C. Passa a la iteració següent**
+??? success "Respuesta"
+    **C. Pasa a la siguiente iteración**
 
-### 44. Què genera range(5)?
+### 44. ¿Qué genera rango(5)?
 
 - A. 1 a 5
 - B. 0 a 5
 - C. 5 a 10
 - D. 0 a 4
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. 0 a 4**
 
-### 45. Què fa un acumulador?
+### 45. ¿Qué hace un acumulador?
 
-- A. Suma valors successius
-- B. Només compta caràcters
-- C. Obri fitxers
-- D. Declara classes
+- A. Suma valores sucesivos
+- B. Sólo cuenta caracteres
+- C. Abrir archivos
+- D. Declarar clases
 
-??? success "Resposta"
-    **A. Suma valors successius**
+??? success "Respuesta"
+    **A. Suma valores sucesivos**
 
 
-## Tema 10. POO
+## Tema 10. Programación orientada a objetos
 
-[Teoria](../temes/10.md)
+[Teoría](../temes/10.md)
 
-### 46. Què és un objecte?
+### 46. ¿Qué es un objeto?
 
-- A. Fitxer CSS
-- B. Instància d'una classe
-- C. Clau forana
-- D. Protocol
+- A. Archivo CSS
+- B. Instancia de una clase
+- C. Clave foránea
+- D. Protocolo
 
-??? success "Resposta"
-    **B. Instància d'una classe**
+??? success "Respuesta"
+    **B. Instancia de una clase**
 
-### 47. Què representa self?
+### 47. ¿Qué representa self?
 
-- A. Classe pare sempre
+- A. Clase padre siempre
 - B. Variable global
-- C. Instància actual
-- D. Mòdul extern
+- C. Instancia actual
+- D. Módulo externo
 
-??? success "Resposta"
-    **C. Instància actual**
+??? success "Respuesta"
+    **C. Instancia actual**
 
-### 48. Què és un mètode?
+### 48. ¿Qué es un método?
 
-- A. Només una dada
-- B. Una taula
+- A. Sólo un dato
+- B. Una tabla
 - C. Una IP
-- D. Operació associada a classe o objecte
+- D. Operación asociada a clase u objeto
 
-??? success "Resposta"
-    **D. Operació associada a classe o objecte**
+??? success "Respuesta"
+    **D. Operación asociada a clase u objeto**
 
-### 49. Què facilita l'herència?
+### 49. ¿Qué facilita la herencia?
 
-- A. Especialització i reutilització
-- B. Xifratge
-- C. Encaminament
-- D. Normalització
+- A. Especialización y reutilización
+- B. Cifrado
+- C. Acolamiento
+- D. Normalización
 
-??? success "Resposta"
-    **A. Especialització i reutilització**
+??? success "Respuesta"
+    **A. Especialización y reutilización**
 
-### 50. Què representa composició?
+### 50. ¿Qué representa composición?
 
-- A. És un
-- B. Té un
-- C. És igual sempre
-- D. No té relació
+- A. Es un
+- B. Tiene uno
+- C. Es igual siempre
+- D. No tiene relación
 
-??? success "Resposta"
-    **B. Té un**
+??? success "Respuesta"
+    **B. Tiene uno**
 
 
-## Tema 11. Bases de dades
+## Tema 11. Bases de datos básicas
 
-[Teoria](../temes/11.md)
+[Teoría](../temes/11.md)
 
-### 51. Què és un registre?
+### 51. ¿Qué es un registro?
 
 - A. Columna
-- B. Índex
+- B. Índice
 - C. Fila
 - D. Servidor
 
-??? success "Resposta"
+??? success "Respuesta"
     **C. Fila**
 
-### 52. Què identifica unívocament una fila?
+### 52. ¿Qué identifica unívocamente una fila?
 
-- A. Qualsevol camp
+- A. Cualquier campo
 - B. NULL
-- C. Nom de taula
-- D. Clau primària
+- C. Nombre de tabla
+- D. Clave primaria
 
-??? success "Resposta"
-    **D. Clau primària**
+??? success "Respuesta"
+    **D. Clave primaria**
 
-### 53. Com es modela N:M?
+### 53. ¿Cómo se modela N:M?
 
-- A. Taula intermèdia
-- B. Eliminar claus
-- C. Una sola columna de text
-- D. Duplicar tota la base
+- A. Tabla intermedia
+- B. Eliminar claves
+- C. Una columna de texto única
+- D. Duplicar toda la base
 
-??? success "Resposta"
-    **A. Taula intermèdia**
+??? success "Respuesta"
+    **A. Tabla intermedia**
 
-### 54. Què és NULL?
+### 54. ¿Qué es NULL?
 
-- A. Zero
-- B. Absència de valor conegut o aplicable
-- C. Cadena buida
-- D. Fals sempre
+- A. Cero
+- B. Ausencia de valor conocido o aplicable
+- C. Cadena vacía
+- D. Falso siempre
 
-??? success "Resposta"
-    **B. Absència de valor conegut o aplicable**
+??? success "Respuesta"
+    **B. Ausencia de valor conocido o aplicable**
 
-### 55. Què garantix atomicitat?
+### 55. ¿Qué garantiza atomicidad?
 
-- A. Ordenació alfabètica
-- B. Accés públic
-- C. Tot o res en una transacció
-- D. Compressió
+- A. Ordenación alfabética
+- B. Acceso público
+- C. Todo o nada en una transacción
+- D. Compresión
 
-??? success "Resposta"
-    **C. Tot o res en una transacció**
+??? success "Respuesta"
+    **C. Todo o nada en una transacción**
 
 
-## Tema 12. SQL
+## Tema 12. Lenguaje SQL básico
 
-[Teoria](../temes/12.md)
+[Teoría](../temes/12.md)
 
-### 56. Quina instrucció consulta?
+### 56. ¿Qué instrucción consulta?
 
 - A. INSERT
 - B. UPDATE
 - C. DELETE
 - D. SELECT
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. SELECT**
 
-### 57. Quina clàusula filtra grups?
+### 57. ¿Qué cláusula filtra grupos?
 
 - A. HAVING
 - B. WHERE
 - C. ORDER BY
 - D. FROM
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. HAVING**
 
-### 58. Com es comprova NULL?
+### 58. ¿Cómo se comprueba NULL?
 
 - A. = NULL
 - B. IS NULL
 - C. LIKE NULL
-- D. IN NULL sempre
+- D. IN NULL siempre
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. IS NULL**
 
-### 59. Què fa UPDATE sense WHERE?
+### 59. ¿Qué hace UPDATE sin WHERE?
 
-- A. No modifica res
-- B. Elimina la taula
-- C. Modifica totes les files
-- D. Crea un índex
+- A. No modificar nada
+- B. Eliminar tabla
+- C. Modificar todas las filas
+- D. Crear índice
 
-??? success "Resposta"
-    **C. Modifica totes les files**
+??? success "Respuesta"
+    **C. Modificar todas las filas**
 
-### 60. Quin JOIN conserva totes les files de l'esquerra?
+### 60. ¿Qué JOIN conserva todas las filas de la izquierda?
 
 - A. INNER JOIN
 - B. CROSS JOIN
 - C. RIGHT JOIN
 - D. LEFT JOIN
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. LEFT JOIN**
 
 
-## Tema 13. Web
+## Tema 13. Lenguajes de marcas y desarrollo web básico
 
-[Teoria](../temes/13.md)
+[Teoría](../temes/13.md)
 
-### 61. Quin atribut indica destí d'enllaç?
+### 61. ¿Qué atributo indica destino de enlace?
 
 - A. href
 - B. src
-- C. alt
+- C. alto
 - D. lang
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. href**
 
-### 62. Què definix CSS?
+### 62. ¿Qué define CSS?
 
-- A. Base de dades
-- B. Presentació
-- C. Encaminament IP
+- A. Base de datos
+- B. Presentación
+- C. Acolo IP
 - D. Firma digital
 
-??? success "Resposta"
-    **B. Presentació**
+??? success "Respuesta"
+    **B. Presentación**
 
-### 63. Quin selector identifica un id?
+### 63. ¿Qué selector identifica un id?
 
-- A. .nom
-- B. nom()
-- C. #nom
-- D. @nom
+- A. .nombre
+- B. nombre()
+- C. #nombre
+- D. @nombre
 
-??? success "Resposta"
-    **C. #nom**
+??? success "Respuesta"
+    **C. #nombre**
 
-### 64. Què significa HTTP 404?
+### 64. ¿Qué significa HTTP 404?
 
-- A. Accés prohibit
-- B. Èxit
-- C. Redirecció permanent
-- D. Recurs no trobat
+- A. Acceso prohibido
+- B. Éxito
+- C. Redirección permanente
+- D. Recurso no encontrado
 
-??? success "Resposta"
-    **D. Recurs no trobat**
+??? success "Respuesta"
+    **D. Recurso no encontrado**
 
-### 65. Què aporta alt?
+### 65. ¿Qué aporta alto?
 
 - A. Alternativa textual
 - B. Color
-- C. Port
-- D. Contrasenya
+- C. Puerto
+- D. Contraseña
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. Alternativa textual**
 
 
-## Tema 14. Aplicacions
+## Tema 14. Desarrollo de aplicaciones sencillas
 
-[Teoria](../temes/14.md)
+[Teoría](../temes/14.md)
 
-### 66. Què descriu un requisit funcional?
+### 66. ¿Qué describe un requisito funcional?
 
-- A. Només rendiment
-- B. Comportament del sistema
-- C. Només color
-- D. Només cost
+- A. Sólo rendimiento
+- B. Comportamiento del sistema
+- C. Sólo color
+- D. Sólo coste
 
-??? success "Resposta"
-    **B. Comportament del sistema**
+??? success "Respuesta"
+    **B. Comportamiento del sistema**
 
-### 67. Què prova una prova unitària?
+### 67. ¿Qué prueba una prueba unitaria?
 
-- A. Tota la xarxa mundial
-- B. Contracte laboral
-- C. Unitat de codi
-- D. Maquinari exclusivament
+- A. Toda la red mundial
+- B. Contrato laboral
+- C. Unidad de código
+- D. Hardware exclusivamente
 
-??? success "Resposta"
-    **C. Unitat de codi**
+??? success "Respuesta"
+    **C. Unidad de código**
 
-### 68. Què és refactoritzar?
+### 68. ¿Qué es refactorizar?
 
-- A. Eliminar proves
-- B. Canviar tots els requisits
-- C. Publicar secrets
-- D. Millorar estructura sense canviar comportament observable
+- A. Eliminar pruebas
+- B. Cambiar todos los requisitos
+- C. Publicar secretos
+- D. Mejorar estructura sin cambiar comportamiento observable
 
-??? success "Resposta"
-    **D. Millorar estructura sense canviar comportament observable**
+??? success "Respuesta"
+    **D. Mejorar estructura sin cambiar comportamiento observable**
 
-### 69. Què registra Git?
+### 69. ¿Qué registra Git?
 
-- A. Versions del codi
-- B. Només temperatures
-- C. Adreces MAC
-- D. Sessions SMTP
+- A. Versiones del código
+- B. Sólo temperaturas
+- C. Direcciones MAC
+- D. Sesiones SMTP
 
-??? success "Resposta"
-    **A. Versions del codi**
+??? success "Respuesta"
+    **A. Versiones del código**
 
-### 70. Què verifica una prova d'acceptació?
+### 70. ¿Qué verifica una prueba de aceptación?
 
-- A. Només sintaxi
-- B. Adequació als requisits acordats
-- C. Només RAM
-- D. Només DNS
+- A. Solo sintaxis
+- B. Adecuación a los requisitos acordados
+- C. Sólo RAM
+- D. Sólo DNS
 
-??? success "Resposta"
-    **B. Adequació als requisits acordats**
+??? success "Respuesta"
+    **B. Adecuación a los requisitos acordados**
 
 
-## Tema 15. Seguretat
+## Tema 15. Principios básicos de seguridad de la información
 
-[Teoria](../temes/15.md)
+[Teoría](../temes/15.md)
 
-### 71. Què protegix la confidencialitat?
+### 71. ¿Qué protegía la confidencialidad?
 
-- A. Velocitat
-- B. Capacitat
-- C. Accés autoritzat
-- D. Format
+- A. Velocidad
+- B. Capacidad
+- C. Acceso autorizado
+- D. Formato
 
-??? success "Resposta"
-    **C. Accés autoritzat**
+??? success "Respuesta"
+    **C. Acceso autorizado**
 
-### 72. Què protegix la integritat?
+### 72. ¿Qué protegía la integridad?
 
-- A. Només interrupcions
-- B. Només lectura
-- C. Només còpies
-- D. Davant alteracions indegudes
+- A. Sólo interrupciones
+- B. Solo lectura
+- C. Sólo copias
+- D. Ante alteraciones indebidas
 
-??? success "Resposta"
-    **D. Davant alteracions indegudes**
+??? success "Respuesta"
+    **D. Ante alteraciones indebidas**
 
-### 73. Què és ransomware?
+### 73. ¿Qué es rensomprio?
 
-- A. Malware que bloqueja o xifra per extorsionar
-- B. Protocol web
-- C. Sistema de còpies
+- A. Malware que bloquea o cifra para extorsionar
+- B. Protocolo web
+- C. Sistema de copias
 - D. Controlador
 
-??? success "Resposta"
-    **A. Malware que bloqueja o xifra per extorsionar**
+??? success "Respuesta"
+    **A. Malware que bloquea o cifra para extorsionar**
 
-### 74. Què és MFA?
+### 74. ¿Qué es MFA?
 
-- A. Dues contrasenyes sempre
-- B. Autenticació amb factors de categories diferents
-- C. Dos usuaris
-- D. Dos monitors
+- A. Dos contraseñas siempre
+- B. Autenticación con factores de categorías diferentes
+- C. Dos usuarios
+- D. Dos monitores
 
-??? success "Resposta"
-    **B. Autenticació amb factors de categories diferents**
+??? success "Respuesta"
+    **B. Autenticación con factores de categorías diferentes**
 
-### 75. Què fer davant phishing?
+### 75. ¿Qué hacer ante phishing?
 
-- A. Introduir credencials
-- B. Reenviar a tots
-- C. Verificar per canal independent i comunicar
-- D. Obrir adjunts
+- A. Introducir credenciales
+- B. Reenviar a todos
+- C. Verificar por canal independiente y comunicar
+- D. Abrir adjuntos
 
-??? success "Resposta"
-    **C. Verificar per canal independent i comunicar**
+??? success "Respuesta"
+    **C. Verificar por canal independiente y comunicar**
 
 
-## Tema 16. RGPD
+## Tema 16. Protección de datos personales
 
-[Teoria](../temes/16.md)
+[Teoría](../temes/16.md)
 
-### 76. Quin article regula principis?
+### 76. ¿Qué artículo regula principios?
 
 - A. 6
 - B. 9
 - C. 33
 - D. 5
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. 5**
 
-### 77. Quin article regula categories especials?
+### 77. ¿Qué artículo regula categorías especiales?
 
 - A. 9
 - B. 5
 - C. 15
 - D. 37
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. 9**
 
-### 78. Quin termini general de resposta a drets?
+### 78. ¿Qué plazo general de respuesta a derechos?
 
-- A. 72 hores
+- A. 72 horas
 - B. Un mes
-- C. Deu dies
-- D. Un any
+- C. Diez días
+- D. Un año
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. Un mes**
 
-### 79. Quin termini general de notificació de violació quan procedix?
+### 79. ¿Qué plazo general de notificación de violación cuando proceda?
 
 - A. Un mes
-- B. Dos anys
-- C. 72 hores si és possible
-- D. Deu dies
+- B. Dos años
+- C. 72 horas si es posible
+- D. Diez días
 
-??? success "Resposta"
-    **C. 72 hores si és possible**
+??? success "Respuesta"
+    **C. 72 horas si es posible**
 
-### 80. Qui determina finalitats i mitjans?
+### 80. ¿Quién determina fines y medios?
 
-- A. Encarregat sempre
-- B. Usuari qualsevol
-- C. Autoritat de control
+- A. Encargado siempre
+- B. Usuario cualquiera
+- C. Autoridad de control
 - D. Responsable
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. Responsable**
 
 
-## Tema 17. ENS
+## Tema 17. Introducción al Esquema Nacional de Seguridad (ENS)
 
-[Teoria](../temes/17.md)
+[Teoría](../temes/17.md)
 
-### 81. Quin decret regula ENS?
+### 81. ¿Qué decreto regula ENS?
 
 - A. 311/2022
 - B. 4/2010
 - C. 203/2021
 - D. 3/2018
 
-??? success "Resposta"
+??? success "Respuesta"
     **A. 311/2022**
 
-### 82. Quin annex categoritza?
+### 82. ¿Qué anexo categoriza?
 
 - A. II
 - B. I
 - C. III
 - D. IV
 
-??? success "Resposta"
+??? success "Respuesta"
     **B. I**
 
-### 83. Quin annex conté mesures?
+### 83. ¿Qué anexo contiene medidas?
 
 - A. I
 - B. III
 - C. II
 - D. IV
 
-??? success "Resposta"
+??? success "Respuesta"
     **C. II**
 
-### 84. Una dimensió alta implica categoria?
+### 84. ¿Una dimensión alta implica categoría?
 
-- A. Mitjana
-- B. Bàsica
-- C. Mitjana aritmètica
+- A. Media
+- B. Básica
+- C. Media aritmética
 - D. Alta
 
-??? success "Resposta"
+??? success "Respuesta"
     **D. Alta**
 
-### 85. Cada quant auditoria ordinària mitjana o alta?
+### 85. ¿Todo el tiempo de auditoría ordinaria media o alta?
 
-- A. Almenys cada dos anys
-- B. Cada deu anys
-- C. Mai
+- A. Al menos cada dos años
+- B. Cada diez años
+- C. Nunca
 - D. Cada mes
 
-??? success "Resposta"
-    **A. Almenys cada dos anys**
+??? success "Respuesta"
+    **A. Al menos cada dos años**
 
 
-## Tema 18. SARA
+## Tema 18. La Red SARA y la Administración electrónica
 
-[Teoria](../temes/18.md)
+[Teoría](../temes/18.md)
 
-### 86. Què és SARA?
+### 86. ¿Qué es SARA?
 
-- A. Base de dades universal
-- B. Infraestructura de comunicacions administratives
+- A. Base de datos universal
+- B. Infraestructura de comunicaciones administrativas
 - C. Editor HTML
 - D. Antivirus
 
-??? success "Resposta"
-    **B. Infraestructura de comunicacions administratives**
+??? success "Respuesta"
+    **B. Infraestructura de comunicaciones administrativas**
 
-### 87. Què fa SIR?
+### 87. ¿Qué hace SIR?
 
-- A. Valida firmes
-- B. Assigna IP
-- C. Intercanvi d'assentaments registrals
-- D. Xifra discos
+- A. Valida firmas
+- B. Asignar IP
+- C. Intercambio de asientos registrales
+- D. Cifra discos
 
-??? success "Resposta"
-    **C. Intercanvi d'assentaments registrals**
+??? success "Respuesta"
+    **C. Intercambio de asientos registrales**
 
-### 88. Què fa PID?
+### 88. ¿Qué hace PID?
 
-- A. Control de versions
-- B. Gestió RAM
-- C. Edició CSS
-- D. Intermediació autoritzada de dades
+- A. Control de versiones
+- B. Gestión RAM
+- C. Edición CSS
+- D. Intermediación autorizada de datos
 
-??? success "Resposta"
-    **D. Intermediació autoritzada de dades**
+??? success "Respuesta"
+    **D. Intermediación autorizada de datos**
 
-### 89. Què identifica DIR3?
+### 89. ¿Qué identifica DIR3?
 
-- A. Unitats i oficines
+- A. Unidades y oficinas
 - B. Discos
-- C. Contrasenyes
-- D. Ports TCP
+- C. Contraseñas
+- D. Puertos TCP
 
-??? success "Resposta"
-    **A. Unitats i oficines**
+??? success "Respuesta"
+    **A. Unidades y oficinas**
 
-### 90. Quin termini de rebuig de notificació electrònica obligatòria o triada sense accés?
+### 90. ¿Qué plazo de rechazo de notificación electrónica obligatoria o escogida sin acceso?
 
-- A. Deu dies hàbils
-- B. Deu dies naturals
-- C. 72 hores
+- A. Diez días hábiles
+- B. Diez días naturales
+- C. 72 horas
 - D. Un mes
 
-??? success "Resposta"
-    **B. Deu dies naturals**
+??? success "Respuesta"
+    **B. Diez días naturales**
 
 

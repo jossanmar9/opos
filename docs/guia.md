@@ -1,27 +1,22 @@
-# Guia de preparació
+# Guía de preparación
 
-## Què diuen les bases?
+## Qué dicen las bases
 
-L'annex I conté **18 temes**. La base novena preveu **un exercici escrit teoricopràctic de 90 minuts** sobre el temari, de 0 a 10 punts, i cal obtindre 5 punts com a mínim. No s'indica si es farà amb preguntes tipus test, preguntes obertes o casos pràctics. Per això, cal preparar els tres formats.
+El anexo I contiene 18 temas. La base novena prevé un ejercicio escrito teórico-práctico de 90 minutos sobre el temario, de 0 a 10 puntos, con un mínimo de 5. No indica el tipo exacto de preguntas. Por eso conviene preparar tests, preguntas de desarrollo y ejercicios prácticos.
 
-## Mètode de treball
+## Método de trabajo
 
-1. Llig el tema i identifica conceptes, diferències i procediments.
-2. Fes un esquema propi d'una pàgina amb definicions i exemples.
-3. Practica com explicaries la solució d'una incidència real per escrit.
-4. Repassa els errors que cometes; no memoritzes respostes sense entendre-les.
-5. Contrasta les preguntes normatives amb la versió consolidada de les disposicions vigents.
+1. Lee el tema completo. Distingue los conceptos y procedimientos directamente relacionados con el epígrafe oficial del desarrollo complementario.
+2. Practica los cálculos, las consultas SQL, los fragmentos de código y los ejercicios de diagnóstico sin consultar la solución.
+3. Haz un esquema propio de cada tema, con definiciones, diferencias importantes y ejemplos.
+4. Redacta respuestas escritas: diagnóstico, hipótesis, pruebas, decisión justificada y validación.
+5. Contrasta los temas 16–18 con el texto consolidado de las normas y las fuentes de administración electrónica.
+6. Repite los tests fallados y realiza simulacros de 90 minutos.
 
-## Orientació
+## Prioridades
 
-La part de maquinari, Windows, xarxes i suport té una aplicació molt pràctica. En els temes de programació i SQL practica fragments breus de codi. En els temes 16–18 prioritza la terminologia exacta dels textos oficials.
+Las bases no especifican peso por tema. La preparación debe abarcar los dieciocho. La parte de Windows, redes, mantenimiento y soporte requiere reconocer situaciones y justificar decisiones. Los temas de programación y SQL requieren practicar código y calcular resultados. En seguridad y administración electrónica interesa comprender controles, responsabilidades y normativa exacta.
 
-!!! warning "Material no oficial"
-    Aquesta web no substituïx les bases ni els textos jurídics actualitzats. Els recursos d'entrenament no prediuen la forma exacta de l'examen.
+El contenido complementario profundiza en materias relacionadas con los epígrafes; no todas las tecnologías desarrolladas se mencionan expresamente en las bases oficiales.
 
-
-## Material revisat
-
-El temari recorre els 18 epígrafs de l’annex I, ampliats amb procediments municipals orientatius, casos tècnics i exemples. Els blocs són didàctics. Practica especialment la redacció: diagnòstic, hipòtesis, proves segures, justificació, acció autoritzada i validació.
-
-[Entrenament](entrenar.md) · [PDF](descargues.md).
+[Entrenamiento interactivo](entrenar.md) · [Descargas PDF](descargues.md)

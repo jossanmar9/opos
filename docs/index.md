@@ -1,33 +1,32 @@
-# Oposicions informàtica C1 · Castelló
+# Oposiciones de Informática C1 · Castellón
 
-Preparació independent per a la borsa de treball de tècnic especialista en informàtica de l'Ajuntament de Castelló de la Plana (convocatòria 37/2026).
+Material de preparación independiente para la bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (convocatoria 37/2026).
 
-!!! info "Format de la prova"
-    Un exercici escrit teoricopràctic de **90 minuts**, de 0 a 10 punts, amb mínim de 5. Les bases no concreten que siga tipus test.
+!!! info "Formato de la prueba"
+    Las bases prevén un ejercicio escrito teórico-práctico de **90 minutos**, de 0 a 10 puntos, con un mínimo de 5. No concretan si las preguntas serán tipo test, abiertas o supuestos.
 
-[**Començar l'entrenament online**](entrenament/index.html) · [**Descàrrega de PDF**](descargues.md) · [Guia d'estudi](guia.md)
+## Temario de estudio
 
-## Temari complet
+El programa se divide en 18 temas. Los seis bloques siguientes son agrupaciones didácticas para facilitar el estudio; no modifican el anexo I de las bases. La teoría ampliada incluye funcionamiento, administración, diagnóstico, ejemplos y procedimientos.
 
-18 temes revisats i ampliats, amb més de 63.000 paraules de material, teoria, exemples, exercicis i fonts. Sis blocs d'estudi, no subdivisions oficials de l'annex.
+| Bloque | Temas | Material |
+| --- | --- | --- |
+| 1. Sistemas informáticos | 1–4 | [Consultar temas](temes/01.md) |
+| 2. Productividad y soporte | 5–7 | [Consultar temas](temes/05.md) |
+| 3. Programación | 8–10 | [Consultar temas](temes/08.md) |
+| 4. Bases de datos | 11–12 | [Consultar temas](temes/11.md) |
+| 5. Web y aplicaciones | 13–14 | [Consultar temas](temes/13.md) |
+| 6. Seguridad y Administración | 15–18 | [Consultar temas](temes/15.md) |
 
-| Bloc | Temes |
-| --- | --- |
-| [Sistemes informàtics](temes/01.md) | 1–4 |
-| [Productivitat i suport](temes/05.md) | 5–7 |
-| [Programació](temes/08.md) | 8–10 |
-| [Bases de dades](temes/11.md) | 11–12 |
-| [Web i aplicacions](temes/13.md) | 13–14 |
-| [Seguretat i Administració](temes/15.md) | 15–18 |
+[**Descargar el temario en PDF**](descargues.md) · [Guía de preparación](guia.md)
 
-## Entrenament
+## Entrenamiento
 
-- 467 preguntes tipus test, incloent 130 noves redactades per als temes 6–18, amb filtre per bloc i tema.
-- 402 preguntes de resposta oberta, recuperades dels temes i bancs i amb correcció de fragments mal formats.
-- 85 supòsits pràctics extrets del material i un cas nou; les preguntes obertes i els supòsits compartixen contingut amb el temari.
-- 10 simulacres nous escrits de 90 minuts, amb 40 apartats, respostes orientatives i puntuació d'autoavaluació.
-- Historial local, repàs d'errors dels tests i mode fosc.
+- 467 preguntas tipo test.
+- 402 preguntas de desarrollo con respuestas orientativas.
+- 85 supuestos prácticos.
+- 10 simulacros escritos de 90 minutos, con rúbricas sobre 10 puntos.
 
-[Entrenar ara](entrenament/index.html) · [Fites de revisió i bibliografia](bibliografia.md)
+[**Comenzar el entrenamiento interactivo**](entrenament/index.html) · [Repaso rápido](repas/index.md)
 
-Material no oficial. Consulta les bases publicades a la [seu electrònica de Castelló](https://sede.castello.es/) i la normativa vigent.
+El material está redactado en castellano. Es una preparación independiente; consulta las bases y los textos normativos vigentes. Los casos municipales son simulaciones didácticas y no describen sistemas internos confirmados del Ayuntamiento.

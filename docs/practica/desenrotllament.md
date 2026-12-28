@@ -1,288 +1,288 @@
-# Preguntes de desenrotllament
+# Preguntas desarrollo
 
-[Practica online amb 402 preguntes obertes](../entrenament/index.html) · [PDF](../descargues.md).
+[Practica online con 402 preguntas abiertas](../entrenament/index.html)[PDF](../descargues.md).
 
-Redacta la resposta abans de consultar els criteris orientatius. Amplia'ls amb la teoria.
+Redacta la respuesta antes de consultar los criterios orientativos. Amplímalos con la teoría.
 
-## Tema 1. Maquinari
+## Tema 1. Componentes básicos de un ordenador personal
 
-[Teoria](../temes/01.md)
+[Teoría](../temes/01.md)
 
-### 1. Explica la jerarquia de memòria.
+### 1. Explica la jerarquía de memoria.
 
-??? success "Resposta orientativa"
-    Registres, cau, RAM i emmagatzematge persistent: diferències de velocitat, capacitat i volatilitat.
+??? success "Respuesta orientativa"
+    Registros, caché, RAM y almacenamiento persistente: diferencias de velocidad, capacidad y volatilidad.
 
-### 2. Com seleccionaries components compatibles?
+### 2. ¿Cómo seleccionarías componentes compatibles?
 
-??? success "Resposta orientativa"
-    Comprovar sòcol, chipset, RAM, interfícies, alimentació, refrigeració i necessitats del servici.
+??? success "Respuesta orientativa"
+    Comprobar socket, chipset, RAM, interfaces, alimentación, refrigeración y necesidades del servicio.
 
 
-## Tema 2. Windows
+## Tema 2. Sistemas operativos Windows
 
-[Teoria](../temes/02.md)
+[Teoría](../temes/02.md)
 
-### 3. Explica la gestió de comptes i permisos.
+### 3. Explica la gestión de cuentas y permisos.
 
-??? success "Resposta orientativa"
-    Distingir comptes locals i de domini, grups, autenticació, autorització, UAC i permisos NTFS/SMB.
+??? success "Respuesta orientativa"
+    Distinguir cuentas locales y dominio, grupos, autenticación, autorización, UAC y permisos NTFS/SMB.
 
-### 4. Diagnostica una carpeta inaccessible.
+### 4. Diagnostica una carpeta inaccesible.
 
-??? success "Resposta orientativa"
-    Verificar connectivitat, ruta, identitat, grups i permisos efectius de compartició i NTFS.
+??? success "Respuesta orientativa"
+    Verificar conectividad, ruta, identidad, grupos y permisos efectivos de compartición y NTFS.
 
 
-## Tema 3. Xarxes
+## Tema 3. Redes informáticas básicas
 
-[Teoria](../temes/03.md)
+[Teoría](../temes/03.md)
 
-### 5. Descriu el diagnòstic de connectivitat.
+### 5. Describe el diagnóstico de conectividad.
 
-??? success "Resposta orientativa"
-    Comprovar enllaç, IP, màscara, passarel·la, DNS i servici
-    delimitar l'abast.
+??? success "Respuesta orientativa"
+    Comprobar enlace, IP, máscara, puerta de enlace, DNS y servicio
+    delimitar el alcance.
 
-### 6. Compara TCP i UDP.
+### 6. Compara TCP y UDP.
 
-??? success "Resposta orientativa"
-    TCP oferix transport fiable i ordenat
-    UDP no garantix entrega ni orde i té menys sobrecàrrega.
+??? success "Respuesta orientativa"
+    TCP ofrece transport fiable i ordenat
+    UDP no garantiza entrega ni orden y tiene menos sobrecarga.
 
 
-## Tema 4. Manteniment
+## Tema 4. Instalación y mantenimiento de equipos
 
-[Teoria](../temes/04.md)
+[Teoría](../temes/04.md)
 
-### 7. Descriu la instal·lació d'un equip.
+### 7. Describe la instalación de un equipo.
 
-??? success "Resposta orientativa"
-    Inventari, compatibilitat, còpia, muntatge segur, firmware, instal·lació, drivers, actualitzacions i validació.
+??? success "Respuesta orientativa"
+    Inventario, compatibilidad, copia, montaje seguro, firme software, instalación, diverso, actualizaciones y validación.
 
-### 8. Diagnostica reinicis sota càrrega.
+### 8. Diagnostica reinicios bajo carga.
 
-??? success "Resposta orientativa"
-    Revisar temperatures, refrigeració, alimentació, memòria i registres
-    provar canvis controlats.
+??? success "Respuesta orientativa"
+    Revisar temperaturas, refrigeración, alimentación, memoria y registros
+    probar cambios controlados.
 
 
-## Tema 5. Ofimàtica
+## Tema 5. Ofimática y herramientas de productividad
 
-[Teoria](../temes/05.md)
+[Teoría](../temes/05.md)
 
-### 9. Explica referències de full de càlcul.
+### 9. Explica referencias de hoja de cálculo.
 
-??? success "Resposta orientativa"
-    Relatives canvien en copiar, absolutes fixen fila i columna, mixtes fixen una de les dues.
+??? success "Respuesta orientativa"
+    Relativas cambian al copiar, absolutas fijan fila y columna, mixtas fijan una de las dos.
 
-### 10. Descriu bones pràctiques de col·laboració.
+### 10. Describe buenas prácticas de colaboración.
 
-??? success "Resposta orientativa"
-    Permisos mínims, versions, revisió, compartició autoritzada i protecció de dades.
+??? success "Respuesta orientativa"
+    Permisos mínimos, versiones, revisión, compartición autorizada y protección de datos.
 
 
-## Tema 6. Suport
+## Tema 6. Soporte técnico al usuario
 
-[Teoria](../temes/06.md)
+[Teoría](../temes/06.md)
 
-### 11. Descriu el cicle del tiquet.
+### 11. Describe el ciclo tique.
 
-??? success "Resposta orientativa"
-    Recepció, registre, classificació, prioritat, diagnòstic, resolució o escalat, validació i tancament.
+??? success "Respuesta orientativa"
+    Recepción, registro, clasificación, prioridad, diagnóstico, resolución o escalado, validación y cierre.
 
-### 12. Com gestiones una incidència massiva?
+### 12. ¿Cómo manejas una incidencia masiva?
 
-??? success "Resposta orientativa"
-    Delimitar impacte, agrupar tiquets, escalar, informar i documentar la recuperació.
+??? success "Respuesta orientativa"
+    Delimitar impacto, agrupar tickets, escalar, informar y documentar la recuperación.
 
 
-## Tema 7. Còpies
+## Tema 7. Copias de seguridad y recuperación de la información
 
-[Teoria](../temes/07.md)
+[Teoría](../temes/07.md)
 
-### 13. Compara completa, incremental i diferencial.
+### 13. Compara completa, incremental y diferencial.
 
-??? success "Resposta orientativa"
-    Explicar abast, espai, temps de còpia i dependències de restauració.
+??? success "Respuesta orientativa"
+    Explicar alcance, espacio, tiempo de copia y dependencias de restauración.
 
-### 14. Dissenya una estratègia de còpies.
+### 14. Diseña una estrategia de copias.
 
-??? success "Resposta orientativa"
-    Definir RPO/RTO, abast, regla 3-2-1, retenció, protecció i proves de restauració.
+??? success "Respuesta orientativa"
+    Definir RPO/RTO, alcance, regla 3-2-1, retención, protección y pruebas de restauración.
 
 
-## Tema 8. Algorismes
+## Tema 8. Fundamentos de programación
 
-[Teoria](../temes/08.md)
+[Teoría](../temes/08.md)
 
-### 15. Explica les característiques d'un algorisme.
+### 15. Explica las características de un algoritmo.
 
-??? success "Resposta orientativa"
-    Passos definits, finitud, entrades, procés, eixides i correcció.
+??? success "Respuesta orientativa"
+    Pasos definidos, finitud, entradas, proceso, salidas y corrección.
 
-### 16. Dissenya un algorisme per calcular espai lliure.
+### 16. Diseña un algoritmo para calcular espacio libre.
 
-??? success "Resposta orientativa"
-    Llegir capacitat i ús, validar valors, restar i calcular percentatge si la capacitat és positiva.
+??? success "Respuesta orientativa"
+    Leer capacidad y uso, validar valores, restar y calcular porcentaje si la capacidad es positiva.
 
 
-## Tema 9. Control
+## Tema 9. Estructuras de control
 
-[Teoria](../temes/09.md)
+[Teoría](../temes/09.md)
 
-### 17. Compara for i while.
+### 17. Comparar for y while.
 
-??? success "Resposta orientativa"
-    For recorre elements o rangs
-    while repetix mentre una condició és certa
-    controlar terminació.
+??? success "Respuesta orientativa"
+    For recorre elementos o rangos
+    while repite mientras una condición es cierta
+    controlar terminación.
 
-### 18. Descriu un algorisme que compte incidències urgents.
+### 18. Describe un algoritmo que cuenta incidencias urgentes.
 
-??? success "Resposta orientativa"
-    Inicialitzar comptador, recórrer incidències, incrementar si complix condició i mostrar resultat.
+??? success "Respuesta orientativa"
+    Inicializar contador, recorrer incidencias, incrementar si cumple condición y mostrar resultado.
 
 
-## Tema 10. POO
+## Tema 10. Programación orientada a objetos
 
-[Teoria](../temes/10.md)
+[Teoría](../temes/10.md)
 
-### 19. Explica els quatre principis de POO.
+### 19. Explica los cuatro principios de POO.
 
-??? success "Resposta orientativa"
-    Abstracció, encapsulació, herència i polimorfisme amb exemples.
+??? success "Respuesta orientativa"
+    Abstracción, encapsulación, herencia y polimorfismo con ejemplos.
 
-### 20. Modela una incidència.
+### 20. Modela una incidencia.
 
-??? success "Resposta orientativa"
-    Classe amb identificador, estat i prioritat
-    mètodes per assignar, actualitzar i tancar.
+??? success "Respuesta orientativa"
+    Clase con identificador, estado y prioridad
+    métodos para asignar, actualizar y cerrar.
 
 
-## Tema 11. Bases de dades
+## Tema 11. Bases de datos básicas
 
-[Teoria](../temes/11.md)
+[Teoría](../temes/11.md)
 
-### 21. Explica claus i relacions.
+### 21. Explica llaves y relaciones.
 
-??? success "Resposta orientativa"
-    Primària, candidata, forana
-    relacions 1:1, 1:N i N:M amb exemples.
+??? success "Respuesta orientativa"
+    Primaria, candidata, foránea
+    relaciones 1:1, 1:N y N:M con ejemplos.
 
-### 22. Explica normalització.
+### 22. Explica normalización.
 
-??? success "Resposta orientativa"
-    Reduir redundància i anomalies mitjançant dependències i formes normals.
+??? success "Respuesta orientativa"
+    Reducir redundancia y anomalías a través de dependencias y formas normales.
 
 
-## Tema 12. SQL
+## Tema 12. Lenguaje SQL básico
 
-[Teoria](../temes/12.md)
+[Teoría](../temes/12.md)
 
-### 23. Explica les quatre operacions CRUD.
+### 23. Explica las cuatro operaciones CRUD.
 
-??? success "Resposta orientativa"
-    INSERT, SELECT, UPDATE i DELETE amb exemples i precaucions.
+??? success "Respuesta orientativa"
+    INSERT, SELECT, UPDATE y DELETE con ejemplos y precauciones.
 
-### 24. Com obtindries un recompte per departament?
+### 24. ¿Cómo obtendrías un recuento por departamento?
 
-??? success "Resposta orientativa"
-    SELECT departament, COUNT(*) FROM equips GROUP BY departament
-    adaptar camps a l'esquema.
+??? success "Respuesta orientativa"
+    SELECT departamento, COUNT(*) FROM equipos GROUP BY departamento
+    adaptar campos al esquema.
 
 
-## Tema 13. Web
+## Tema 13. Lenguajes de marcas y desarrollo web básico
 
-[Teoria](../temes/13.md)
+[Teoría](../temes/13.md)
 
-### 25. Explica HTML i CSS.
+### 25. Explica HTML y CSS.
 
-??? success "Resposta orientativa"
-    Estructura semàntica, elements, atributs, selectors, cascada i model de caixa.
+??? success "Respuesta orientativa"
+    Estructura semántica, elementos, atributos, selectores, cascada y modelo de caja.
 
-### 26. Descriu publicació web.
+### 26. Describe publicación web.
 
-??? success "Resposta orientativa"
-    Preparar fitxers, desplegar al servidor, comprovar rutes, HTTP, accessibilitat i seguretat.
+??? success "Respuesta orientativa"
+    Preparar archivos, desarrollar en el servidor, comprobar rutas, HTTP, accesibilidad y seguridad.
 
 
-## Tema 14. Aplicacions
+## Tema 14. Desarrollo de aplicaciones sencillas
 
-[Teoria](../temes/14.md)
+[Teoría](../temes/14.md)
 
-### 27. Descriu el cicle de vida.
+### 27. Describe el ciclo de vida.
 
-??? success "Resposta orientativa"
-    Requisits, planificació, disseny, implementació, proves, desplegament i manteniment.
+??? success "Respuesta orientativa"
+    Requisitos, planificación, diseño, implementación, pruebas, despliegue y mantenimiento.
 
-### 28. Dissenya proves per a un llindar del 90%.
+### 28. Diseña pruebas para un umbral del 90%.
 
-??? success "Resposta orientativa"
-    Provar valors inferiors, iguals i superiors, entrades invàlides i resultat esperat.
+??? success "Respuesta orientativa"
+    Probar valores inferiores, iguales y superiores, entradas no válidas y resultado esperado.
 
 
-## Tema 15. Seguretat
+## Tema 15. Principios básicos de seguridad de la información
 
-[Teoria](../temes/15.md)
+[Teoría](../temes/15.md)
 
 ### 29. Explica la tríada CIA.
 
-??? success "Resposta orientativa"
-    Confidencialitat, integritat i disponibilitat amb controls i exemples.
+??? success "Respuesta orientativa"
+    Confidencialidad, integridad y disponibilidad con controles y ejemplos.
 
-### 30. Descriu resposta davant malware.
+### 30. Describe respuesta ante malware.
 
-??? success "Resposta orientativa"
-    Comunicar, contindre segons procediment, preservar evidències, recuperar i revisar.
-
-
-## Tema 16. RGPD
-
-[Teoria](../temes/16.md)
-
-### 31. Explica principis i bases jurídiques.
-
-??? success "Resposta orientativa"
-    Article 5 i sis bases de l'article 6
-    destacar obligació legal i missió pública.
-
-### 32. Descriu gestió d'una violació.
-
-??? success "Resposta orientativa"
-    Comunicar internament, documentar, valorar risc
-    notificació a autoritat i afectats quan procedisca.
+??? success "Respuesta orientativa"
+    Comunicar, contener según procedimiento, preservar evidencias, recuperar y revisar.
 
 
-## Tema 17. ENS
+## Tema 16. Protección de datos personales
 
-[Teoria](../temes/17.md)
+[Teoría](../temes/16.md)
 
-### 33. Explica els set principis ENS.
+### 31. Explica principios y bases jurídicas.
 
-??? success "Resposta orientativa"
-    Procés integral, riscos, prevenció/detecció/resposta/conservació, línies de defensa, vigilància, reavaluació i responsabilitats.
+??? success "Respuesta orientativa"
+    Artículo 5 y seis bases del artículo 6
+    destacar obligación legal y misión pública.
 
-### 34. Explica dimensions i categories.
+### 32. Describe gestión de una violación.
 
-??? success "Resposta orientativa"
+??? success "Respuesta orientativa"
+    Comunicar internamente, documentar, valorar riesgo
+    notificación a autoridad y afectados cuando proceda.
+
+
+## Tema 17. Introducción al Esquema Nacional de Seguridad (ENS)
+
+[Teoría](../temes/17.md)
+
+### 33. Explica los siete principios ENS.
+
+??? success "Respuesta orientativa"
+    Proceso integral, riesgos, prevención/detección/responsta/conservación, líneas de defensa, vigilancia, reevaluación y responsabilidades.
+
+### 34. Explica dimensiones y categorías.
+
+??? success "Respuesta orientativa"
     D-A-I-C-T
-    nivell màxim determina categoria
-    mesures segons annex II.
+    nivel máximo determina categoría
+    medidas según anexo II .
 
 
-## Tema 18. SARA
+## Tema 18. La Red SARA y la Administración electrónica
 
-[Teoria](../temes/18.md)
+[Teoría](../temes/18.md)
 
-### 35. Explica SARA i interoperabilitat.
+### 35. Explica SARA e interoperabilidad.
 
-??? success "Resposta orientativa"
-    Connectivitat entre administracions, dimensions organitzativa, semàntica i tècnica, autorització i seguretat.
+??? success "Respuesta orientativa"
+    Conectividad entre administraciones, dimensiones organizativa, semántica y técnica, autorización y seguridad.
 
-### 36. Diferencia PID, SIR, DIR3, Cl@ve i @firma.
+### 36. Diferencia PID, SIR, DIR3, Cl@ve y @firma.
 
-??? success "Resposta orientativa"
-    Intermediació de dades, registres, identificadors d'unitats, identificació ciutadana i validació de firmes.
+??? success "Respuesta orientativa"
+    Intermediación de datos, registros, identificadores de unidades, identificación ciudadana y validación de firmas.
 
 

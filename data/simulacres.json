@@ -1,12 +1,262 @@
 [
-{"title":"1. Renovació d'un lloc de registre","context":"Una oficina ha rebut un ordinador de substitució amb SSD i 16 GB de RAM. L'antic té HDD, 4 GB i errors de lectura. Cal conservar documents, recuperar l'accés al domini i validar la impressora i l'escàner. El servei no pot interrompre's més del necessari.","tasks":[{"q":"Explica la diferència entre RAM, SSD i HDD i justifica una decisió de renovació basada en evidències.","a":"RAM volàtil; SSD/HDD persistents; SSD menor latència habitual. Comprovar càrrega, paginació, estat del disc i compatibilitat. No atribuir el problema sols a la CPU.","points":2},{"q":"Redacta el procediment de substitució, de la preparació a la recuperació.","a":"Inventari i autorització; còpia recuperable, protecció de dades i claus si aplica; instal·lació autoritzada amb UEFI i drivers; actualitzacions, xifrat i polítiques; restauració verificada; documentar baixa del disc antic.","points":3},{"q":"Planifica el diagnòstic si l'usuària pot obrir sessió però no el recurs compartit.","a":"Determinar abast; IP/DNS/ruta i port SMB; identitat, grups i permisos efectius; escalar al responsable; no donar administrador ni compartir credencials.","points":3},{"q":"Indica proves d'acceptació i informació del tiquet.","a":"Validar aplicacions, documents, impressió de prova, escàner, xarxa i accés amb compte ordinari. Registrar actiu, proves, resultat, incidències i acceptació, sense secrets.","points":2}]},
-{"title":"2. Incidència de connectivitat en una biblioteca","context":"La xarxa d'usuaris és 192.168.22.64/26 i el pla documenta la passarel·la .65. Un ordinador té 192.168.22.78/26, passarel·la .1 i DNS 10.1.1.5. Altres ordinadors funcionen. També arriba un tiquet d'impressió d'un altre lloc.","tasks":[{"q":"Calcula xarxa, broadcast, rang convencional i nombre d'hosts. Detecta l'error.","a":"Xarxa .64, broadcast .127, hosts .65–.126, 62. La passarel·la .1 no pertany a la subxarxa; la documentada .65 sí.","points":3},{"q":"Explica el paper de DHCP, DNS, passarel·la i switch i proposa proves en orde.","a":"DHCP configura IP; DNS resol noms; passarel·la encamina a altres xarxes; switch reenvia trames. ipconfig /all, enllaç, IP, passarel·la, resolució i Test-NetConnection al port del servici.","points":3},{"q":"Com solucionaries i validaries sense causar conflictes d'IP?","a":"Comprovar origen de configuració i pla; restaurar DHCP o valor autoritzat, no inventar IP; provar LAN, passarel·la, DNS i aplicació, registrar resultat.","points":2},{"q":"Com prioritzes i documentes els dos tiquets?","a":"Valorar impacte i urgència, confirmar abast de cada fallada, agrupar si relació demostrada, informar i validar abans de tancar. No inventar SLA.","points":2}]},
-{"title":"3. Recuperació d'un directori de documents","context":"Còpia completa diumenge 22 h; incrementals dilluns i dimarts 22 h. Dimecres a les 10 h es perd el directori. RPO 4 h, RTO 3 h. Es recupera dimarts a les 22 h en 2 h després de la incidència. El servei tracta dades personals.","tasks":[{"q":"Diferencia completa, incremental i diferencial, i indica la cadena de restauració.","a":"Completa tot; incremental canvis des de còpia anterior necessària; diferencial des de completa. Restaurar completa i incrementals dilluns/dimarts en orde, si són vàlides.","points":3},{"q":"Calcula pèrdua temporal i verifica RPO i RTO.","a":"Dimecres 10 − dimarts 22 = 12 h: supera RPO de 4. Recuperació 2 h: compleix RTO 3, si inclou retorn funcional.","points":2},{"q":"Proposa una millora de la política i verificació.","a":"Punts recuperables almenys cada 4 h, monitorització i alertes, còpies independents i protegides, retenció, prova funcional de restauració; considerar temps total.","points":3},{"q":"Descriu controls de dades durant la recuperació.","a":"Autorització, recuperació temporal, limitar accés i còpia de secrets, preservar registres i validar permisos; informar canal intern si exposició.","points":2}]},
-{"title":"4. Inventari de material i full de càlcul","context":"Una unitat inventaria 4 pantalles a 150 €, 8 teclats a 22 € i 2 escàners a 260 €. Vol un informe accessible, un descompte general del 5 % guardat en H1 i un document compartit amb diferents permisos.","tasks":[{"q":"Explica una fórmula per a import per fila i descompte amb referència absoluta; calcula imports totals.","a":"Si C quantitat i D preu: =C2*D2 i =C2*D2*(1-$H$1), copiar files. Brut 600+176+520=1296; net 1231,20.","points":3},{"q":"Dissenya controls sobre el full i un resum per categoria.","a":"Tipus i formats, validació de quantitat no negativa, diferenciar recompte de files i suma d'unitats, encapçalament i filtres, verificar totals.","points":2},{"q":"Explica com elaborar un document accessible i exportar-lo.","a":"Estils, títols, taules amb encapçalament, text alternatiu, ordre de lectura i revisió d'accessibilitat; comprovar PDF i metadades.","points":3},{"q":"Com configures col·laboració i enviament segur?","a":"Una font de veritat, permisos mínims lectura/edició, evitar enllaç públic, comprovar destinataris i adjunts, historial de versions no substituïx backup.","points":2}]},
-{"title":"5. Algorisme de classificació de tiquets","context":"Es reben temps de resolució en hores [2, 6, 0, 5, 3]. Es considera resolt dins de termini si el valor és entre 0 i 4 inclosos. Un valor negatiu s'ha de rebutjar. El programa ha de mostrar recompte i percentatge.","tasks":[{"q":"Descriu entrades, eixides, variables, condició i esquema del diagrama de flux.","a":"Llista numèrica, total vàlid, comptador dins, percentatge; inici, inicialitzar, bucle, validar no negatiu, condició <=4, incrementar i mostrar, fi; si total zero evitar divisió.","points":3},{"q":"Escriu pseudocodi o Python amb validació i tractament de llista buida.","a":"total=0; dins=0; per cada h: si h<0, rebutjar/registrar i continuar; total+=1; si h<=4: dins+=1; si total>0: 100*dins/total; altrament missatge sense dades.","points":3},{"q":"Fes seguiment dels valors i calcula resultat.","a":"2,0,3 compleixen; 6,5 no. Total 5, dins 3, percentatge 60 %. Zero és vàlid segons enunciat.","points":2},{"q":"Proposa proves de límit i documentació.","a":"Llista buida, -1, 0, 4, 5, tots dins i cap dins. Resultat esperat i política de valors no vàlids; explicar unitats.","points":2}]},
-{"title":"6. Model d'assignació de portàtils","context":"Cal una aplicació de préstecs. Cada equip té identificador, sèrie i estat. Una persona autoritzada pot prestar i retornar. Només s'admet un préstec actiu per equip, i cal conservar l'historial.","tasks":[{"q":"Modela classes, atributs, mètodes i relacions.","a":"Equip, Prestec, Usuari o Unitat; id, estat, dates. Equip disponible/prestar/retornar; préstec té dates i referències; associació, no herència injustificada; validar transicions.","points":3},{"q":"Dibuixa model relacional amb claus i cardinalitats.","a":"Equip(id PK, serie UNIQUE,...), Usuari(id PK,...), Prestec(id PK,equip_id FK,usuari_id FK,alta,baixa). Un equip molts préstecs històrics; una persona molts préstecs.","points":3},{"q":"Com garantixes coherència quan dos empleats intenten el mateix equip?","a":"Autoritzar, comprovar disponibilitat dins transacció i fer restricció adequada o bloqueig/serialització; revertir si falla; no confiar en botó deshabilitat.","points":2},{"q":"Defineix proves i criteris d'acceptació.","a":"Préstec correcte, equip ocupat, id inexistent, accés no autoritzat, devolució, concurrència; verificar estat i absència de duplicats.","points":2}]},
-{"title":"7. Consultes SQL de l'inventari","context":"Departament(id, nom): (1,'Registre'),(2,'Cultura'),(3,'Suport'). Equip(id,dept_id,estat): (1,1,'actiu'),(2,1,'baixa'),(3,3,'actiu'),(4,3,'actiu'). Utilitza SQL estàndard quan siga possible.","tasks":[{"q":"Escriu SELECT d'identificadors actius ordenats descendentment i resultat.","a":"SELECT id FROM Equip WHERE estat='actiu' ORDER BY id DESC; resultat 4,3,1.","points":2},{"q":"Compta equips actius per departament, inclosos sense equips; resultat.","a":"SELECT d.nom, COUNT(e.id) FROM Departament d LEFT JOIN Equip e ON d.id=e.dept_id AND e.estat='actiu' GROUP BY d.id,d.nom ORDER BY d.id; Registre 1, Cultura 0, Suport 2.","points":3},{"q":"Escriu INSERT per a equip 5 de Cultura i UPDATE per donar de baixa equip 4. Precaucions.","a":"INSERT INTO Equip(id,dept_id,estat) VALUES(5,2,'actiu'); UPDATE Equip SET estat='baixa' WHERE id=4; verificar claus, filtre i files afectades; transacció si conjunt atòmic.","points":3},{"q":"Explica diferència DELETE amb/sense WHERE i prevenció d'injecció.","a":"Amb WHERE limita files; sense afecta totes les elegibles. SELECT prèvia, autorització, transacció i còpia segons risc; paràmetres en aplicació.","points":2}]},
-{"title":"8. Web de consulta de tràmits","context":"Una pàgina municipal estàtica mostra tràmits i un formulari de cerca. En mòbil apareix desplaçament horitzontal i el CSS dona 404 després de publicar en una subcarpeta. Alguns controls no tenen etiqueta.","tasks":[{"q":"Esbossa HTML semàntic amb formulari accessible.","a":"html lang, head title, main h1, form action i GET, label for=... coincident id, input name, button; títols jeràrquics i enllaços descriptius.","points":3},{"q":"Explica model de caixa. Un content-box de 180 px, padding de 12 a cada costat i bord 2 a cada costat: ample?","a":"180+24+4=208 px sense margin. border-box inclou padding i bord en width. Distingir margin extern.","points":2},{"q":"Diagnostica CSS 404 i problema mòbil.","a":"Comprovar ruta i majúscules, href relatiu respecte del projecte, resposta HTTP; layout flexible, max-width, media queries, prova zoom i teclat.","points":3},{"q":"Indica validació i desplegament segur.","a":"Validar HTML/accessibilitat, proves de rutes i navegadors, HTTPS, servidor valida entrades, no dades sensibles en URL, control versions i reversió.","points":2}]},
-{"title":"9. Phishing i dades personals","context":"Una treballadora rep correu que imita l'accés corporatiu, introduïx credencials i aprova una petició MFA. Posteriorment es detecta un accés anòmal a una carpeta amb documents d'atenció social.","tasks":[{"q":"Identifica amenaça, vulnerabilitat i dimensions afectades.","a":"Phishing i possible compromís de credencials; engany/autorització inadequada; confidencialitat, integritat potencial, traçabilitat i disponibilitat segons abast. No pressupostar fuita confirmada.","points":2},{"q":"Redacta resposta inicial del suport i mesures de recuperació.","a":"Comunicar canal seguretat, preservar missatge i registres, contenció segons procediment, restabliment credencial i revocació sessions autoritzats, revisar abast, validar recuperació.","points":3},{"q":"Aplica RGPD a possible violació i competències de notificació.","a":"Minimització, confidencialitat; possible violació. Responsable valora risc i art. 33 (sense dilació, si possible 72h quan procedisca), art.34 alt risc i excepcions; empleat avisa immediatament al canal/DPD.","points":3},{"q":"Relaciona amb ENS i prevenció futura.","a":"Gestió risc, línies defensa, vigilància i resposta; mínim privilegi, MFA, formació, monitorització, registre i revisió de mesures.","points":2}]},
-{"title":"10. Interoperabilitat i incidència de registre","context":"Dos edificis municipals poden accedir a Internet, però un servei d'intercanvi de registres amb una altra administració falla. Una altra consulta a PID retorna denegació d'accés; el codi de destinació d'un assentament pot ser incorrecte.","tasks":[{"q":"Definix Xarxa SARA i diferencia SIR, PID, DIR3, Cl@ve i @firma.","a":"SARA connecta administracions i servicis comuns; SIR intercanvia assentaments; PID consulta dades autoritzades; DIR3 identifica oficines/unitats; Cl@ve identificació; @firma validació de certificats/signatures.","points":3},{"q":"Dissenya diagnòstic per capes per a fallada de servei i denegació.","a":"Abast, ruta/connectivitat autoritzada, DNS/port, TLS/credencial, autorització, format i regla de negoci. Denegació pot ser autorització malgrat connectivitat.","points":3},{"q":"Explica dimensions d'interoperabilitat i comprovació de destí.","a":"Tècnica protocols/formats, semàntica significat comú, organitzativa acords/processos; comprovar identificació DIR3 i circuit SIR si transport correcte.","points":2},{"q":"Descriu registre, escalat i protecció de dades.","a":"Identificador tècnic i hora, abast, proves i resultats, canal responsable; minimitzar dades, no consultar sense finalitat ni ampliar permisos; validar recuperació.","points":2}]}
+  {
+    "title": "1. Renovación de un puesto de registro",
+    "context": "Una oficina ha recibido un equipo de sustitución con SSD y 16 GB de RAM. El antiguo tiene HDD, 4 GB y errores de lectura. Hay que conservar documentos, recuperar el acceso al dominio y validar la impresora y el escáner. El servicio no puede interrumpirse más de lo necesario.",
+    "tasks": [
+      {
+        "q": "Explica la diferencia entre RAM, SSD y HDD y justifica una decisión de renovación basada en evidencias.",
+        "a": "RAM volátil; SSD/HDD persistentes; SSD menor latencia habitual. Comprobar carga, paginación, estado del disco y compatibilidad. No atribuir el problema solo a la CPU.",
+        "points": 2
+      },
+      {
+        "q": "Redacta el procedimiento de sustitución, de la preparación a la recuperación.",
+        "a": "Inventario y autorización; copia recuperable, protección de datos y claves si aplica; instalación autorizada con UEFI y drivers; actualizaciones, cifrado y políticas; restauración verificada; documentar baja del disco antiguo.",
+        "points": 3
+      },
+      {
+        "q": "Planifica el diagnóstico si la usuaria puede abrir sesión pero no el recurso compartido.",
+        "a": "Determinar alcance; IP/DNS/ruta y puerto SMB; identidad, grupos y permisos efectivos; escalar al responsable; no dar administrador ni compartir credenciales.",
+        "points": 3
+      },
+      {
+        "q": "Indica pruebas de aceptación e información de tique.",
+        "a": "Validar aplicaciones, documentos, impresión de prueba, escáner, red y acceso con cuenta ordinaria. Registrar activo, pruebas, resultado, incidencias y aceptación, sin secretos.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "2. Incidencia de conectividad en una biblioteca",
+    "context": "La red de usuarios es 192.168.22.64/26 y el plan documenta la puerta de enlace .65. Un ordenador tiene 192.168.22.78/26, puerta de enlace .1 y DNS 10.1.1.5. Otros ordenadores funcionan. También llega un ticket de impresión de otro sitio.",
+    "tasks": [
+      {
+        "q": "Calcula red, broadcast, rango convencional y número de hosts. Detecta el error.",
+        "a": "Red 192.168.22.64; broadcast 192.168.22.127; hosts utilizables .65–.126, 62 en total. La puerta de enlace .1 no pertenece a la subred; la documentada .65 sí.",
+        "points": 3
+      },
+      {
+        "q": "Explica el papel de DHCP, DNS, puerta de enlace y switch y propone pruebas en orden.",
+        "a": "DHCP configura IP; DNS resuelve nombres; puerta de enlace encamina a otras redes; switch reenvía tramas. ipconfig/all, enlace, IP, puerta de enlace, resolución y Test-NetConnection en el puerto del servicio.",
+        "points": 3
+      },
+      {
+        "q": "¿Cómo solucionarías y validarías sin causar conflictos de IP?",
+        "a": "Comprobar origen de configuración y plano; restaurar DHCP o valor autorizado, no inventar IP; probar LAN, puerta de enlace, DNS y aplicación, registrar resultado.",
+        "points": 2
+      },
+      {
+        "q": "¿Cómo priorizas y documentas los dos tickets?",
+        "a": "Valorar impacto y urgencia, confirmar alcance de cada fallo, agrupar si relación demostrada, informar y validar antes de cerrar. No inventar SLA.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "3. Recuperación de un directorio de documentos",
+    "context": "Copia completa domingo 22 h; incrementales lunes y martes 22 h. Miércoles a las 10 h se pierde el directorio. RPO 4 h, RTO 3 h. Se recupera martes a las 22 h en 2 h después de la incidencia. El servicio trata datos personales.",
+    "tasks": [
+      {
+        "q": "Diferencia completa, incremental y diferencial, e indica la cadena de restauración.",
+        "a": "Completa todo; incrementa los cambios desde la copia anterior necesaria; diferencial desde completa. Restaurar completa e incrementales lunes/martes en orden, si son válidos.",
+        "points": 3
+      },
+      {
+        "q": "Calcula pérdida temporal y verifica RPO y RTO.",
+        "a": "Miércoles 10:00 − martes 22:00 = 12 horas: supera el RPO de 4 horas. La recuperación de 2 horas cumple el RTO de 3 horas si incluye el retorno funcional del servicio.",
+        "points": 2
+      },
+      {
+        "q": "Propone una mejora de la política y verificación.",
+        "a": "Puntos recuperables al menos cada 4 h, monitorización y alertas, copias independientes y protegidas, retención, prueba funcional de restauración; considerar tiempo total.",
+        "points": 3
+      },
+      {
+        "q": "Describe controles de datos durante la recuperación.",
+        "a": "Autorización, recuperación temporal, limitar acceso y copia de secretos, preservar registros y validar permisos; informar canal interno si exposición.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "4. Inventario de material y hoja de cálculo",
+    "context": "Una unidad inventaria 4 pantallas a 150 €, 8 teclados a 22 € y 2 escáneres a 260 €. Quiere un informe accesible, un descuento general del 5 % guardado en H1 y un documento compartido con diferentes permisos.",
+    "tasks": [
+      {
+        "q": "Explica una fórmula para el importe de la fila y descuento con referencia absoluta; calcula importes totales.",
+        "a": "Si C cantidad y D precio: =C2*D2 y =C2*D2*(1-$H$1), copiar filas. Bruto 600+176+520=1296; neto 1231,20.",
+        "points": 3
+      },
+      {
+        "q": "Diseña controles sobre la hoja y un resumen por categoría.",
+        "a": "Tipos y formatos, validación de cantidad no negativa, diferenciar recuento de filas y suma de unidades, encabezamiento y filtros, verificar totales.",
+        "points": 2
+      },
+      {
+        "q": "Explica cómo elaborar un documento accesible y exportarlo.",
+        "a": "Estilos, títulos, tablas con encabezamiento, texto alternativo, orden de lectura y revisión de accesibilidad; comprobar PDF y metadatos.",
+        "points": 3
+      },
+      {
+        "q": "¿Cómo configuran colaboración y envío seguro?",
+        "a": "Una fuente de verdad, permisos mínimos lectura/ edición, evitar enlace público, comprobar destinatarios y adjuntos, historial de versiones no substituya backup.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "5. Algoritmo de clasificación de tickets",
+    "context": "Se reciben tiempos de resolución en horas [2, 6, 0, 5, 3]. Se considera resuelto dentro de plazo si el valor es entre 0 y 4 incluidos. Un valor negativo se debe rechazar. El programa debe mostrar recuento y porcentaje.",
+    "tasks": [
+      {
+        "q": "Describe entradas, salidas, variables, condición y esquema del diagrama de flujo.",
+        "a": "Lista numérica, total válido, contador dentro de plazo y porcentaje. Inicio → inicializar → bucle → validar valor no negativo → condición h <= 4 → incrementar contadores → mostrar → fin. Si total es cero, evitar la división.",
+        "points": 3
+      },
+      {
+        "q": "Escribe pseudocódigo o Python con validación y tratamiento de lista vacía.",
+        "a": "total=0; dentro=0. Por cada h: si h<0, rechazar y continuar; total+=1; si h<=4: dentro+=1. Si total>0: porcentaje=100*dentro/total; si no, mostrar mensaje sin datos.",
+        "points": 3
+      },
+      {
+        "q": "Hacer seguimiento de los valores y calcular resultado.",
+        "a": "2,0,3 cumplen; 6,5 no. Total 5, dentro 3, porcentaje 60 %. Cero es válido según enunciado.",
+        "points": 2
+      },
+      {
+        "q": "Propone pruebas de límite y documentación.",
+        "a": "Lista vacía, -1, 0, 4, 5, todos dentro de plazo y ninguno dentro de plazo. Indicar resultado esperado, unidades y política de valores no válidos.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "6. Modelo de asignación de portátiles",
+    "context": "Es necesaria una aplicación de préstamos. Cada equipo tiene identificador, serie y estado. Una persona autorizada puede prestar y devolver. Sólo se admite un préstamo activo por equipo, y hay que conservar el historial.",
+    "tasks": [
+      {
+        "q": "Modela clases, atributos, métodos y relaciones.",
+        "a": "Clases Equipo, Prestamo y Usuario o Unidad; atributos id, estado y fechas. Equipo permite comprobar disponibilidad; Prestamo registra préstamo y devolución y mantiene referencias. Asociación, no herencia injustificada; validar transiciones.",
+        "points": 3
+      },
+      {
+        "q": "Dibuja modelo relacional con llaves y cardinalidades.",
+        "a": "Equipo(id PK, serie UNIQUE,...), Usuario(id PK,...), Prestamo(id PK,equipo_id FK,usuario_id FK,alta,baja). Un equipo puede tener muchos préstamos históricos; una persona puede tener muchos préstamos.",
+        "points": 3
+      },
+      {
+        "q": "¿Cómo garantizas coherencia cuando dos empleados intentan el mismo equipo?",
+        "a": "Autorizar, comprobar disponibilidad dentro de transacción y hacer restricción adecuada o bloqueo/serialización; revertir si falla; no confiar en botón desactivado.",
+        "points": 2
+      },
+      {
+        "q": "Define pruebas y criterios de aceptación.",
+        "a": "Préstamo correcto, equipo ocupado, id inexistente, acceso no autorizado, devolución, concurrencia; verificar estado y ausencia de duplicados.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "7. Consultas SQL del inventario",
+    "context": "Departamento(id,nombre): (1,'Registro'),(2,'Cultura'),(3,'Soporte'). Equipo(id,dept_id,estado): (1,1,'activo'),(2,1,'baja'),(3,3,'activo'),(4,3,'activo'). Utiliza SQL estándar cuando sea posible.",
+    "tasks": [
+      {
+        "q": "Escribe SELECT de identificadores activos ordenados descendentemente y el resultado.",
+        "a": "SELECT id FROM Equipo WHERE estado='activo' ORDER BY id DESC; resultado: 4, 3, 1.",
+        "points": 2
+      },
+      {
+        "q": "Cuenta equipos activos por departamento, incluidos sin equipos; resultado.",
+        "a": "SELECT d.nombre, COUNT(e.id) FROM Departamento d LEFT JOIN Equipo e ON d.id=e.dept_id AND e.estado='activo' GROUP BY d.id,d.nombre ORDER BY d.id; Registro 1, Cultura 0, Soporte 2.",
+        "points": 3
+      },
+      {
+        "q": "Escribe INSERT para equipo 5 de Cultura y UPDATE para dar de baja equipo 4. Precauciones.",
+        "a": "INSERT INTO Equipo(id,dept_id,estado) VALUES(5,2,'activo'); UPDATE Equipo SET estado='baja' WHERE id=4; verificar claves, filtro, filas afectadas y usar transacción si ambas operaciones deben ser atómicas.",
+        "points": 3
+      },
+      {
+        "q": "Explica la diferencia entre DELETE con y sin WHERE, y cómo prevenir la inyección SQL.",
+        "a": "Con WHERE se limitan las filas; sin WHERE se afectan todas las filas elegibles. SELECT previo, autorización, transacción y copia según riesgo; usar consultas parametrizadas en la aplicación.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "8. Web de consulta de trámites",
+    "context": "Una página municipal estática muestra trámites y un formulario de búsqueda. En móvil aparece desplazamiento horizontal y CSS da 404 después de publicar en una subcarpeta. Algunos controles no tienen etiqueta.",
+    "tasks": [
+      {
+        "q": "Esboza HTML semántico con formulario accesible.",
+        "a": "html lang, head title, main h1, form action i GET, label for=... coincidente id, input name, button; títulos jerárquicos y enlaces descriptivos.",
+        "points": 3
+      },
+      {
+        "q": "Explica el modelo de caja. Una caja content-box de 180 px, padding de 12 px a cada lado y borde de 2 px a cada lado: ¿qué ancho tiene sin margen?",
+        "a": "180+24+4=208 px sin margin. border-box incluye padding y borde dentro de width; el margen es externo.",
+        "points": 2
+      },
+      {
+        "q": "Diagnostica CSS 404 y problema móvil.",
+        "a": "Comprobar ruta y mayúsculas, href relativo respecto al proyecto, respuesta HTTP; layout flexible, max-width, media queries, prueba zoom y teclado.",
+        "points": 3
+      },
+      {
+        "q": "Indica validación y despliegue seguro.",
+        "a": "Validar HTML/accesibilidad, pruebas de rutas y navegadores, HTTPS, servidor valida entradas, no datos sensibles en URL, control versiones y reversión.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "9. Phishing y datos personales",
+    "context": "Una trabajadora recibe correo que imita el acceso corporativo, introduciendo credenciales y aprobó una petición MFA. Posteriormente se detecta un acceso anómalo a una carpeta con documentos de atención social.",
+    "tasks": [
+      {
+        "q": "Identifica amenaza, vulnerabilidad y dimensiones afectadas.",
+        "a": "Phishing y posible compromiso de credenciales; engaño/autorización inadecuada; confidencialidad, integridad potencial, trazabilidad y disponibilidad según alcance. No dar por confirmada una fuga.",
+        "points": 2
+      },
+      {
+        "q": "Redacta la respuesta inicial del soporte y las medidas de recuperación.",
+        "a": "Comunicar canal seguridad, preservar mensaje y registros, contención según procedimiento, restablecimiento credencial y revocación sesiones autorizadas, revisar alcance, validar recuperación.",
+        "points": 3
+      },
+      {
+        "q": "Aplica RGPD a posible violación y competencias de notificación.",
+        "a": "Minimización y confidencialidad; evaluar la posible violación. El responsable valora el riesgo y las obligaciones del art. 33 (sin dilación indebida y, de ser posible, dentro de 72 h cuando proceda) y art. 34 (alto riesgo y excepciones). El empleado avisa inmediatamente al canal establecido y al DPD según el procedimiento.",
+        "points": 3
+      },
+      {
+        "q": "Relaciona con ENS y prevención futura.",
+        "a": "Gestión de riesgo, líneas de defensa, vigilancia y respuesta; mínimo privilegio, MFA, formación, monitorización, registro y revisión de medidas.",
+        "points": 2
+      }
+    ]
+  },
+  {
+    "title": "10. Interoperabilidad e incidencia de registro",
+    "context": "Dos edificios municipales pueden acceder a Internet, pero un servicio de intercambio de registros con otra administración falla. Otra consulta a PID devuelve denegación de acceso; el código de destino de un asiento puede ser incorrecto.",
+    "tasks": [
+      {
+        "q": "Definido Red SARA y diferencia SIR, PID, DIR3, Cl@ve y @firma.",
+        "a": "SARA conecta administraciones y servicios comunes; SIR intercambia asientos; PID consulta datos autorizados; DIR3 identifica oficinas/ unidades; Cl@ve identificación; @firma validación de certificados/signaturas.",
+        "points": 3
+      },
+      {
+        "q": "Diseña diagnóstico por capas para fallo de servicio y denegación.",
+        "a": "Alcance, ruta/conectividad autorizada, DNS/port, TLS/credencial, autorización, formato y regla de negocio. Denegación puede ser autorización a pesar de conectividad.",
+        "points": 3
+      },
+      {
+        "q": "Explica dimensiones de interoperabilidad y comprobación de destino.",
+        "a": "Técnica protocolos/formados, semántica significado común, organizativa acuerdos/procesos; comprobar identificación DIR3 y circuito SIR si transporte correcto.",
+        "points": 2
+      },
+      {
+        "q": "Describe registro, escalado y protección de datos.",
+        "a": "Identificador técnico y hora, alcance, pruebas y resultados, canal responsable; minimizar datos, no consultar sin finalidad ni ampliar permisos; validar recuperación.",
+        "points": 2
+      }
+    ]
+  }
 ]

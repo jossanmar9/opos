@@ -1,28 +1,28 @@
-# Oposicions informàtica C1 · Castelló
+# Oposiciones Informática C1 · Castellón
 
-Preparació independent per a la borsa de treball de tècnic especialista en informàtica de l'Ajuntament de Castelló de la Plana (37/2026).
+Material independiente en castellano para preparar la bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (37/2026).
 
-**[Web d'estudi](https://jossanmar9.github.io/opos/)** · [Entrenament online](https://jossanmar9.github.io/opos/entrenament/) · [PDF](pdf/README.md).
+**[Web de estudio](https://jossanmar9.github.io/opos/)** · [Entrenamiento online](https://jossanmar9.github.io/opos/entrenament/) · [PDF](pdf/README.md).
 
-## Temari i prova
+## Contenido
 
-Bases signades el 5 de novembre de 2026, annex I (18 temes), base novena (un exercici escrit teoricopràctic de 90 minuts, 0–10 punts i mínim 5). No s'especifica que siga tipus test.
+- 18 temas desarrollados, con teoría, casos técnicos, procedimientos, código y referencias oficiales. Navegación lateral izquierda.
+- Seis bloques didácticos y un volumen unificado con índice, numeración y párrafos justificados.
+- 467 tests, 402 preguntas abiertas, 85 supuestos, 10 simulacros escritos.
+- Corrección automática de tests; respuestas escritas y autoevaluación manual; historial local.
 
-- 18 temes ampliats (més de 63.000 paraules), amb exemples i fonts.
-- Sis blocs didàctics i un volum unificat, en PDF amb índex navegable, paginació i text justificat.
-- 467 tests: 130 de redacció nova als temes 6–18, resta provinent del material anterior (algunes preguntes generades per associacions).
-- 402 preguntes de desenrotllament recuperades del contingut i bancs; 85 supòsits, principalment reutilitzats del temari; 10 simulacres escrits nous, amb 40 apartats i rúbriques orientatives.
-- Correcció automàtica dels tests, respostes escrites amb autoavaluació manual, repàs d'errors i historial local.
+Las bases firmadas el 5 de noviembre de 2026 establecen un ejercicio escrito teórico-práctico de 90 minutos, 0–10 puntos, mínimo 5. No especifican que sea tipo test. Los bloques son organizativos y el contenido complementario amplía el programa como apoyo al estudio.
 
-## Construcció
+La versión castellana se ha preparado a partir de los materiales previos, con revisión terminológica y ampliaciones originales, reutilizando secciones pertinentes del repositorio de TAI. No es un manual oficial y la revisión lingüística y técnica completa puede continuar.
+
+## Generación
 
 ```bash
 pip install -r requirements.txt
 mkdocs serve
 mkdocs build --strict
-# Per regenerar els PDF (cal ReportLab i DejaVu Sans):
 pip install reportlab
 python scripts/build_pdf.py
 ```
 
-La web es publica amb GitHub Pages. No inclou dades personals ni sistemes interns de l'Ajuntament. Les bases i normativa oficial prevalen sobre qualsevol material didàctic. Consulta [fonts](docs/bibliografia.md).
+GitHub Pages publica automáticamente la web. Consulta [fuentes](docs/bibliografia.md).

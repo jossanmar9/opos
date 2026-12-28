@@ -1,9 +1,9 @@
-"""Construeix les dades de pràctica des del Markdown del repositori."""
+"""Construye los datos de práctica desde el Markdown del repositorio."""
 from pathlib import Path
 import re, json, random
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
-GROUPS=[('Sistemes informàtics',[1,2,3,4]),('Productivitat i suport',[5,6,7]),('Programació',[8,9,10]),('Bases de dades',[11,12]),('Web i aplicacions',[13,14]),('Seguretat i Administració',[15,16,17,18])]
+GROUPS=[('Sistemas informáticos',[1,2,3,4]),('Productividad y soporte',[5,6,7]),('Programación',[8,9,10]),('Bases de datos',[11,12]),('Web y aplicaciones',[13,14]),('Seguridad y Administración',[15,16,17,18])]
 def plain(s):return re.sub(r'\n[ \t]+','\n',s.strip())
 def get_sections(p,topic=None):
     text=p.read_text()
@@ -33,7 +33,7 @@ def load():
             key=re.search(r'^(?:\*\*)?([ABCD])\.',a)
             if len(opts)!=4 or not key or len(set(v for _,v in opts))!=4:raise ValueError((p,no,q,opts,a))
             correct=key.group(1);o=[v for _,v in opts];keytext=o['ABCD'.index(correct)]
-            add(dict(id=f'{prefix}-{t}-{no}',topic=t,q=q,options=o,correct='ABCD'.index(correct),a=f'Resposta: {keytext}. Consulta la teoria del tema per a la justificació.',source=path.relative_to(DOCS).as_posix(),edition='existent'))
+            add(dict(id=f'{prefix}-{t}-{no}',topic=t,q=q,options=o,correct='ABCD'.index(correct),a=f'Respuesta: {keytext}. Consulta la teoría del tema para la justificación.',source=path.relative_to(DOCS).as_posix(),edition='existente'))
     for t,no,q,rest,path in get_sections(DOCS/'practica/desenrotllament.md'):
         a=answer(rest);assert a and a!='undefined',(q,a)
         opens.append(dict(id=f'D-{t}-{no}',topic=t,q=q,a=a,source=path.relative_to(DOCS).as_posix()))
@@ -41,20 +41,20 @@ def load():
         if line.startswith('# '): t=int(line[2:]);i=0
         elif line.strip():
             i+=1;q,c,w1,w2,w3,a=line.split('|');o=[c,w1,w2,w3];rng.shuffle(o)
-            add(dict(id=f'N-{t}-{i}',topic=t,q=q,options=o,correct=o.index(c),a=a,source=f'temes/{t:02}.md',edition='nova'))
+            add(dict(id=f'N-{t}-{i}',topic=t,q=q,options=o,correct=o.index(c),a=a,source=f'temes/{t:02}.md',edition='nueva'))
     for t in range(1,19):
         p=DOCS/'temes'/f'{t:02}.md';s=p.read_text()
         for i,m in enumerate(re.finditer(r'^\?\?\? question "([^"]+)"\s*\n((?:[ \t]+[^\n]*\n?)+)',s,re.M),1):
             q=re.sub(r'^\d+\.\s*','',m.group(1));a=plain(m.group(2))
             opens.append(dict(id=f'A-{t}-{i}',topic=t,q=q,a=a,source=p.relative_to(DOCS).as_posix()))
-        for i,m in enumerate(re.finditer(r'^### (Cas \d+\.[^\n]+)\n(.*?)(?=^#{1,3} |\Z)',s,re.M|re.S),1):
+        for i,m in enumerate(re.finditer(r'^### ((?:Caso|Cas) \d+\.[^\n]+)\n(.*?)(?=^#{1,3} |\Z)',s,re.M|re.S),1):
             title,rest=m.groups();a=answer(rest)
             if a:
                 q=title+'. '+rest.split('??? success',1)[0].strip()
-                if not rest.split('??? success',1)[0].strip(): q += ' Descriu el diagnòstic, procediment i comprovació de la resolució.'
+                if not rest.split('??? success',1)[0].strip(): q += ' Describe el diagnóstico, el procedimiento y la comprobación de la resolución.'
                 cases.append(dict(id=f'C-{t}-{i}',topic=t,title=title,q=q,a=a,source=p.relative_to(DOCS).as_posix()))
-    # Tema 1: un nou cas de diagnòstic, separat de la teoria.
-    cases.append(dict(id='C-1-1',topic=1,title='Lentitud i paginació',q='Un ordinador té 4 GB RAM, HDD, CPU al 20 %, memòria disponible mínima i disc molt ocupat. Un altre té CPU al 95 %, 6 GB lliures i disc inactiu. Proposa diagnòstic i decisions diferents.',a='En el primer, identificar paginació, processos i compatibilitat de RAM/SSD; en el segon, càrrega de CPU, aplicació i temperatura. Comprovar amb tasques representatives, protegir dades i verificar després de canvis.',source='temes/01.md'))
+    # Tema 1: caso adicional de diagnóstico, separado de la teoría.
+    cases.append(dict(id='C-1-1',topic=1,title='Lentitud y paginación',q='Un ordenador tiene 4 GB de RAM, HDD, CPU al 20 %, memoria disponible mínima y disco muy ocupado. Otro tiene CPU al 95 %, 6 GB libres y disco inactivo. Propón un diagnóstico y decisiones diferentes.',a='En el primero, identificar paginación, procesos y compatibilidad de RAM/SSD; en el segundo, carga de CPU, aplicación y temperatura. Comprobar con tareas representativas, proteger los datos y verificar después de los cambios.',source='temes/01.md'))
     assert len({q['id'] for q in bank})==len(bank)
     assert all(len(q['options'])==4 and 0<=q['correct']<=3 for q in bank)
     assert {q['topic'] for q in bank}==set(topics)
