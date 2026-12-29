@@ -47,6 +47,7 @@ watch:
 - castellon-2026/pdf
 nav:
 - Inicio: index.md
+- Guía de estudio: guia-estudio.md
 - TAI 2026:
   - Inicio: tai-2026/index.md
   - Descargar PDF: tai-2026/descargas.md

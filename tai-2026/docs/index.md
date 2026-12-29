@@ -5,6 +5,8 @@ Material abierto para preparar las oposiciones de Técnicos Auxiliares de Inform
 !!! info "Material de estudio"
     La edición ampliada del 29 de diciembre contiene los 34 temas desarrollados, con más de 253.000 palabras, 650 páginas en los PDF independientes y 643 páginas en el volumen completo. Es material de preparación independiente, no oficial.
 
+[Guía de estudio y planificación](https://jossanmar9.github.io/opos/guia-estudio/)
+
 ## Temario de estudio
 
 | Bloque | Temas | Material |

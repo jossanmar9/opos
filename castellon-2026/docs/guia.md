@@ -1,5 +1,7 @@
 # Guía de preparación
 
+[Guía general de estudio, memorización y planificación conjunta](https://jossanmar9.github.io/opos/guia-estudio/).
+
 ## Qué dicen las bases
 
 El anexo I contiene 18 temas. La base novena prevé un ejercicio escrito teórico-práctico de 90 minutos sobre el temario, de 0 a 10 puntos, con un mínimo de 5. No indica el tipo exacto de preguntas. Por eso conviene preparar tests, preguntas de desarrollo y ejercicios prácticos.

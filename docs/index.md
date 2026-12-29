@@ -2,6 +2,8 @@
 
 Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo. Elige la oposición que estás preparando.
 
+[Guía de estudio y memorización](guia-estudio.md){ .md-button }
+
 <div class="portal-grid" markdown="1">
 
 <div class="portal-card" markdown="1">
