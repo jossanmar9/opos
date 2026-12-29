@@ -24,6 +24,9 @@ theme:
       name: Modo claro
 extra_css:
 - estilos/estudio.css
+- estilos/herramientas.css
+extra_javascript:
+- javascripts/herramientas.js
 markdown_extensions:
 - admonition
 - pymdownx.details
@@ -48,6 +51,7 @@ watch:
 nav:
 - Inicio: index.md
 - Guía de estudio: guia-estudio.md
+- Herramientas de estudio: herramientas-estudio.md
 - TAI 2026:
   - Inicio: tai-2026/index.md
   - Descargar PDF: tai-2026/descargas.md

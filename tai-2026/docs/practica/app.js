@@ -77,6 +77,7 @@ function finish(auto=false){
  const breaks={};
  s.items.forEach((x,i)=>{
  const a=s.answers[i],ok=a==='ABCD'.indexOf(x.q.correcta),b=breaks[x.part]??=( {correct:0,wrong:0,blank:0});
+ if(!x.reserve&&x.q.bloque&&x.q.tema){const key='tai-'+x.q.bloque+'-'+x.q.tema;const stat=(state.topicStats??={})[key]??={total:0,correct:0};stat.total++;if(ok)stat.correct++}
  if(x.reserve){reserveTotal++;if(ok)reserveCorrect++}else if(ok){correct++;b.correct++}else if(a===null){blank++;b.blank++}else{wrong++;b.wrong++}
  if(ok)delete state.missed[x.q.id];else if(a!==null)state.missed[x.q.id]=x;
  });
@@ -96,4 +97,4 @@ function review(){
 }
 $('filter').onchange=review;$('back').onclick=()=>{session=null;show('result',false);show('home');configure();window.scrollTo(0,0)};
 history();
-fetch('data/bank.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;txt('total',d.reviewed.length);txt('load-status','Banco cargado');topicChoices();configure()}).catch(e=>{txt('load-status','No se pudo cargar el banco. Recarga la página.');console.error(e)});
+fetch('data/bank.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;txt('total',d.reviewed.length);txt('load-status','Banco cargado');topicChoices();configure();if(location.hash==='#errores')document.querySelector('[data-mode=errors]').click()}).catch(e=>{txt('load-status','No se pudo cargar el banco. Recarga la página.');console.error(e)});

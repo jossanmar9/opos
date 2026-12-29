@@ -2,7 +2,7 @@
 
 Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo. Elige la oposición que estás preparando.
 
-[Guía de estudio y memorización](guia-estudio.md){ .md-button }
+[Guía de estudio y memorización](guia-estudio.md){ .md-button } · [Herramientas de estudio](herramientas-estudio.md){ .md-button .md-button--primary }
 
 <div class="portal-grid" markdown="1">
 

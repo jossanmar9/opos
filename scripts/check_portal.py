@@ -28,3 +28,15 @@ assert len(tai['reviewed']) == 170 and len(tai['exams']) == 20
 assert {k:len(cas[k]) for k in ('bank','open','cases','exams')} == {'bank':467,'open':402,'cases':85,'exams':10}
 assert 'location.replace' in (SITE / 'entrenament/index.html').read_text()
 print('Bancos independientes y redirecciones comprobados.')
+tools = SITE / 'herramientas-estudio/index.html'
+assert tools.is_file() and 'UCQdb8SIyJadEbzgrVyjQJ0w' in tools.read_text()
+assert 'Herramientas de estudio' in (SITE / 'index.html').read_text()
+assert (SITE / 'javascripts/herramientas.js').is_file()
+assert (SITE / 'estilos/herramientas.css').is_file()
+assert (SITE / 'herramientas/plantillas.html').is_file()
+topics = json.loads((SITE / 'herramientas/temas.json').read_text())
+assert len(topics) == len({x['id'] for x in topics}) == 52
+assert {k:sum(t['exam']==k for t in topics) for k in ('tai','cas')} == {'tai':34,'cas':18}
+for t in topics:
+    assert (SITE / t['path'] / 'index.html').is_file(), t['path']
+print('Herramientas de estudio: 52 enlaces a temas y recursos comprobados.')
