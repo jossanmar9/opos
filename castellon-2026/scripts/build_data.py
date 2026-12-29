@@ -33,7 +33,8 @@ def load():
             key=re.search(r'^(?:\*\*)?([ABCD])\.',a)
             if len(opts)!=4 or not key or len(set(v for _,v in opts))!=4:raise ValueError((p,no,q,opts,a))
             correct=key.group(1);o=[v for _,v in opts];keytext=o['ABCD'.index(correct)]
-            add(dict(id=f'{prefix}-{t}-{no}',topic=t,q=q,options=o,correct='ABCD'.index(correct),a=f'Respuesta: {keytext}. Consulta la teoría del tema para la justificación.',source=path.relative_to(DOCS).as_posix(),edition='existente'))
+            explanation = re.sub(r'^\*\*[ABCD]\. .+?\*\*\s*', '', a, count=1).strip()
+            add(dict(id=f'{prefix}-{t}-{no}',topic=t,q=q,options=o,correct='ABCD'.index(correct),a=explanation or f'Respuesta: {keytext}. Consulta la teoría del tema para la justificación.',source=path.relative_to(DOCS).as_posix(),edition='existente'))
     for t,no,q,rest,path in get_sections(DOCS/'practica/desenrotllament.md'):
         a=answer(rest);assert a and a!='undefined',(q,a)
         opens.append(dict(id=f'D-{t}-{no}',topic=t,q=q,a=a,source=path.relative_to(DOCS).as_posix()))

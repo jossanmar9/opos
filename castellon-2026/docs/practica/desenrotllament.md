@@ -58,7 +58,7 @@ Redacta la respuesta antes de consultar los criterios orientativos. Amplíalos c
 ### 7. Describe la instalación de un equipo.
 
 ??? success "Respuesta orientativa"
-    Inventario, compatibilidad, copia, montaje seguro, firme software, instalación, diverso, actualizaciones y validación.
+    Inventario, compatibilidad, copia, montaje seguro, firmware, instalación, controladores, actualizaciones y validación.
 
 ### 8. Diagnostica reinicios bajo carga.
 

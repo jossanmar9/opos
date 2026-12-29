@@ -60,13 +60,17 @@ def questions(items,answers):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--temario', action='store_true', help='Regenera únicamente los seis bloques y el temario completo')
+    parser.add_argument('--practica', action='store_true', help='Regenera únicamente los cuadernos de práctica')
     args = parser.parse_args()
-    allsections=[]
-    for i,(label,topics) in enumerate(GROUPS,1):
-        ss=[body((ROOT/'docs/temes'/f'{t:02}.md').read_text()) for t in topics]
-        allsections.extend(body((ROOT/'docs/temes'/f'{t:02}.md').read_text()) for t in topics)
-        render(f'Castello_Bloc_{i:02}.pdf',f'Bloque {i} · {label}',f'Temas {topics[0]}–{topics[-1]} · Teoría, procedimientos y ejemplos',ss)
-    render('Castello_Temari_Complet.pdf','Temario completo','18 temas · Seis bloques didácticos',allsections)
+    if args.temario and args.practica:
+        parser.error('Selecciona solo un modo de generación')
+    if not args.practica:
+        allsections=[]
+        for i,(label,topics) in enumerate(GROUPS,1):
+            ss=[body((ROOT/'docs/temes'/f'{t:02}.md').read_text()) for t in topics]
+            allsections.extend(body((ROOT/'docs/temes'/f'{t:02}.md').read_text()) for t in topics)
+            render(f'Castello_Bloc_{i:02}.pdf',f'Bloque {i} · {label}',f'Temas {topics[0]}–{topics[-1]} · Teoría, procedimientos y ejemplos',ss)
+        render('Castello_Temari_Complet.pdf','Temario completo','18 temas · Seis bloques didácticos',allsections)
     if args.temario:
         return
     data=load()

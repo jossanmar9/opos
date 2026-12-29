@@ -36,7 +36,7 @@
       },
       {
         "q": "Explica el papel de DHCP, DNS, puerta de enlace y switch y propone pruebas en orden.",
-        "a": "DHCP configura IP; DNS resuelve nombres; puerta de enlace encamina a otras redes; switch reenvía tramas. ipconfig/all, enlace, IP, puerta de enlace, resolución y Test-NetConnection en el puerto del servicio.",
+        "a": "DHCP configura IP; DNS resuelve nombres; puerta de enlace encamina a otras redes; switch reenvía tramas. ipconfig /all, enlace, IP, puerta de enlace, resolución y Test-NetConnection en el puerto del servicio.",
         "points": 3
       },
       {
@@ -57,7 +57,7 @@
     "tasks": [
       {
         "q": "Diferencia completa, incremental y diferencial, e indica la cadena de restauración.",
-        "a": "Completa todo; incrementa los cambios desde la copia anterior necesaria; diferencial desde completa. Restaurar completa e incrementales lunes/martes en orden, si son válidos.",
+        "a": "Completa todo; incremental: cambios desde la copia anterior necesaria; diferencial desde completa. Restaurar completa e incrementales lunes/martes en orden, si son válidos.",
         "points": 3
       },
       {
@@ -97,8 +97,8 @@
         "points": 3
       },
       {
-        "q": "¿Cómo configuran colaboración y envío seguro?",
-        "a": "Una fuente de verdad, permisos mínimos lectura/ edición, evitar enlace público, comprobar destinatarios y adjuntos, historial de versiones no substituya backup.",
+        "q": "¿Cómo configurarías la colaboración y el envío seguro?",
+        "a": "Una fuente de verdad, permisos mínimos lectura o edición, evitar enlace público, comprobar destinatarios y adjuntos, historial de versiones no sustituye la copia de seguridad.",
         "points": 2
       }
     ]
@@ -187,12 +187,12 @@
     "tasks": [
       {
         "q": "Esboza HTML semántico con formulario accesible.",
-        "a": "html lang, head title, main h1, form action i GET, label for=... coincidente id, input name, button; títulos jerárquicos y enlaces descriptivos.",
+        "a": "html lang, head title, main h1, form con action y method=\"GET\", label for=... coincidente id, input name, button; títulos jerárquicos y enlaces descriptivos.",
         "points": 3
       },
       {
         "q": "Explica el modelo de caja. Una caja content-box de 180 px, padding de 12 px a cada lado y borde de 2 px a cada lado: ¿qué ancho tiene sin margen?",
-        "a": "180+24+4=208 px sin margin. border-box incluye padding y borde dentro de width; el margen es externo.",
+        "a": "180+24+4=208 px sin margen. border-box incluye padding y borde dentro de width; el margen es externo.",
         "points": 2
       },
       {
@@ -238,18 +238,18 @@
     "context": "Dos edificios municipales pueden acceder a Internet, pero un servicio de intercambio de registros con otra administración falla. Otra consulta a PID devuelve denegación de acceso; el código de destino de un asiento puede ser incorrecto.",
     "tasks": [
       {
-        "q": "Definido Red SARA y diferencia SIR, PID, DIR3, Cl@ve y @firma.",
-        "a": "SARA conecta administraciones y servicios comunes; SIR intercambia asientos; PID consulta datos autorizados; DIR3 identifica oficinas/ unidades; Cl@ve identificación; @firma validación de certificados/signaturas.",
+        "q": "Define la Red SARA y diferencia SIR, PID, DIR3, Cl@ve y @firma.",
+        "a": "SARA conecta administraciones y servicios comunes; SIR intercambia asientos; PID consulta datos autorizados; DIR3 identifica unidades orgánicas y oficinas; Cl@ve identificación; @firma validación de certificados y firmas.",
         "points": 3
       },
       {
         "q": "Diseña diagnóstico por capas para fallo de servicio y denegación.",
-        "a": "Alcance, ruta/conectividad autorizada, DNS/port, TLS/credencial, autorización, formato y regla de negocio. Denegación puede ser autorización a pesar de conectividad.",
+        "a": "Alcance, ruta/conectividad autorizada, DNS/puerto, TLS/credencial, autorización, formato y regla de negocio. Denegación puede ser autorización a pesar de conectividad.",
         "points": 3
       },
       {
         "q": "Explica dimensiones de interoperabilidad y comprobación de destino.",
-        "a": "Técnica protocolos/formados, semántica significado común, organizativa acuerdos/procesos; comprobar identificación DIR3 y circuito SIR si transporte correcto.",
+        "a": "Técnica protocolos y formatos, semántica significado común, organizativa acuerdos/procesos; comprobar identificación DIR3 y circuito SIR si transporte correcto.",
         "points": 2
       },
       {
