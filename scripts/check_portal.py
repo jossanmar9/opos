@@ -59,3 +59,12 @@ for t in topics:
         pdf = print_cards / (t['id'] + '-' + fmt + '.pdf')
         assert pdf.is_file() and pdf.read_bytes().startswith(b'%PDF-'), pdf
 print('Tarjetas imprimibles: 52 temas en A6 individual y A4 recortable.')
+
+prep=json.loads((SITE/'repaso/preparacion.json').read_text())
+assert len(prep['summaries']) == len(prep['practice']) == len(prep['inventory']) == 52
+assert len({q['topic'] for q in prep['diagnostic']}) == 52
+for page in ('mi-preparacion','laboratorios','recta-final','biblioteca-recursos','control-calidad'):
+    assert (SITE/page/'index.html').is_file(),page
+for p in ('Resumenes_52_Temas.pdf','Cuaderno_Opositor.pdf','Mapas_Mentales_A4.pdf','Mapas_Mentales_A3.pdf'):
+    assert (SITE/'recursos/preparacion'/p).read_bytes().startswith(b'%PDF-')
+print('Preparación: diagnóstico, planificador, laboratorios, matriz de cobertura y cuatro nuevos PDF comprobados.')

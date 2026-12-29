@@ -27,10 +27,14 @@ extra_css:
 - estilos/herramientas.css
 - estilos/repaso.css
 - estilos/portal-plus.css
+- estilos/preparacion.css
 extra_javascript:
 - javascripts/herramientas.js
 - javascripts/repaso.js
 - javascripts/portal-plus.js
+- javascripts/preparacion.js
+- javascripts/laboratorios.js
+- javascripts/calidad.js
 markdown_extensions:
 - admonition
 - pymdownx.details
@@ -59,6 +63,11 @@ nav:
 - Repaso y práctica: repaso-inteligente.md
 - Material complementario: recursos-estudio.md
 - Tarjetas imprimibles: tarjetas-imprimibles.md
+- Mi preparación: mi-preparacion.md
+- Laboratorios: laboratorios.md
+- Cuaderno y recta final: recta-final.md
+- Recursos externos: biblioteca-recursos.md
+- Control de calidad: control-calidad.md
 - Mi biblioteca: biblioteca.md
 - TAI 2026:
   - Inicio: tai-2026/index.md

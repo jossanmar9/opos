@@ -12,6 +12,9 @@ Los documentos complementan los temarios completos. Utiliza las fichas para recu
 | [Esquemas de los 52 temas](recursos/Esquemas_52_Temas.pdf) | Epígrafes organizados y preguntas |
 | [Tarjetas imprimibles A6 y A4](tarjetas-imprimibles.md) | 30 por tema; pregunta y respuesta a dos caras, PDF por tema |
 | [Tarjetas plegables (versión anterior)](recursos/Tarjetas_Recortables.pdf) | 1.560 preguntas y respuestas para recortar y doblar |
+| [52 fichas rápidas de una página](recursos/preparacion/Resumenes_52_Temas.pdf) | Conceptos, mapas y mnemotecnia |
+| Mapas mentales: [A4](recursos/preparacion/Mapas_Mentales_A4.pdf) y [A3](recursos/preparacion/Mapas_Mentales_A3.pdf) | 52 mapas de conceptos por formato |
+| [Cuaderno del opositor](recursos/preparacion/Cuaderno_Opositor.pdf) | 12 plantillas imprimibles |
 | [Repaso final y preguntas trampa](recursos/Repaso_Final.pdf) | Plan de 7 días, contrastes y 20 preguntas |
 
 [Centro de repaso interactivo](repaso-inteligente.md){ .md-button .md-button--primary } [Herramientas de estudio](herramientas-estudio.md){ .md-button }

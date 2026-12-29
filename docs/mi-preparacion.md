@@ -1,0 +1,28 @@
+# Mi preparación
+
+Un panel para convertir los resultados de estudio en acciones. Los datos se guardan en este navegador; no se calcula una probabilidad de aprobar. 
+
+<div id="prep-app">
+<div class="prep-toolbar"><label>Convocatoria <select id="pp-exam"><option value="all">Ambas</option><option value="tai">TAI 2026</option><option value="cas">Ayuntamiento de Castellón 2026</option></select></label></div>
+<div class="prep-tabs" role="navigation" aria-label="Preparación"><button data-prep="dashboard" aria-pressed="true">Panel</button><button data-prep="plan">Plan automático</button><button data-prep="diagnostic">Diagnóstico inicial</button><button data-prep="summaries">Fichas y mapas</button><button data-prep="practice">Desarrollo y huecos</button></div>
+<p id="pp-status" role="status"></p>
+<section data-prep-panel="dashboard">
+<h2>Tu progreso real</h2><div class="prep-metrics" id="pp-metrics"></div><h3>Dominio por bloques (autoevaluación)</h3><div id="pp-blocks"></div><h3>Resultados de tests por semana</h3><div id="pp-history"></div><h3>Próximos pasos</h3><div id="pp-next"></div><p><a href="../herramientas-estudio/">Registrar sesiones y estados de temas</a> · <a href="../repaso-inteligente/">Repasar errores y tarjetas</a></p>
+</section>
+<section data-prep-panel="plan" hidden>
+<h2>Planificador automático</h2><p>Elige una fecha objetivo realista y los días disponibles. Se da prioridad a los temas que no dominas o que fallaste en el diagnóstico y se reserva tiempo de repaso. No presupone ninguna fecha oficial.</p>
+<form id="pp-plan-form" class="prep-form"><label>Fecha objetivo / examen<input type="date" id="pp-end" required></label><label>Minutos por día de lunes a viernes<input type="number" id="pp-weekday" min="0" max="480" step="5" value="60" required></label><label>Minutos por día de fin de semana<input type="number" id="pp-weekend" min="0" max="480" step="5" value="90" required></label><fieldset><legend>Días disponibles</legend><div class="prep-days" id="pp-days"><label><input type="checkbox" value="1" checked>L</label><label><input type="checkbox" value="2" checked>M</label><label><input type="checkbox" value="3" checked>X</label><label><input type="checkbox" value="4" checked>J</label><label><input type="checkbox" value="5" checked>V</label><label><input type="checkbox" value="6" checked>S</label><label><input type="checkbox" value="0">D</label></div></fieldset><button type="submit">Generar mi plan</button></form>
+<p id="pp-plan-info" role="status"></p><div class="prep-toolbar"><button id="pp-plan-csv" type="button">Exportar calendario CSV</button><button id="pp-plan-send" type="button">Añadir tareas al plan semanal</button><label>Mostrar <select id="pp-plan-filter"><option value="pending">Pendientes</option><option value="all">Todas</option></select></label></div><div id="pp-plan-list"></div><button id="pp-more" type="button">Ver más días</button>
+</section>
+<section data-prep-panel="diagnostic" hidden>
+<h2>Examen de diagnóstico</h2><p>Una pregunta por tema (34, 18 o 52). No consultes el temario durante la prueba. Las respuestas y la seguridad que declares se muestran al terminar. Una pregunta por tema es una señal inicial, no una evaluación exhaustiva.</p><button id="pp-diag-start" type="button">Iniciar diagnóstico</button><div id="pp-diag-live" class="prep-card" hidden><p id="pp-diag-counter"></p><h3 id="pp-diag-q"></h3><div id="pp-diag-options" class="prep-options"></div><label>Seguridad <select id="pp-diag-confidence"><option value="sure">Segura</option><option value="doubt">Dudosa</option><option value="guess">Al azar</option></select></label><div class="prep-toolbar"><button id="pp-diag-next" type="button" disabled>Confirmar y seguir</button><button id="pp-diag-skip" type="button">Dejar en blanco</button></div></div><div id="pp-diag-result"></div>
+</section>
+<section data-prep-panel="summaries" hidden>
+<h2>Fichas de una página y mapas de relaciones</h2><p>Repaso concentrado: conceptos esenciales, comparación, mnemotecnia y conexiones. Consulta la teoría original para las excepciones y detalles.</p><p><a class="md-button" href="../recursos/preparacion/Resumenes_52_Temas.pdf">Descargar las 52 fichas en PDF</a> · <a href="../recursos/preparacion/Mapas_Mentales_A4.pdf">Mapas A4</a> · <a href="../recursos/preparacion/Mapas_Mentales_A3.pdf">Mapas A3</a></p><label>Tema <select id="pp-summary-topic"></select></label><div id="pp-summary"></div>
+</section>
+<section data-prep-panel="practice" hidden>
+<h2>Preguntas abiertas y huecos</h2><p>Escribe tu respuesta sin consultar. Las preguntas abiertas se corrigen por autoevaluación frente a la solución; no se usa un evaluador automático de redacciones.</p><label>Tema <select id="pp-practice-topic"></select></label><label>Modalidad <select id="pp-practice-mode"><option value="open">Desarrollo / respuesta breve</option><option value="blank">Completar hueco</option></select></label><div class="prep-card"><p id="pp-practice-num"></p><h3 id="pp-practice-q"></h3><label>Tu respuesta<textarea id="pp-practice-answer" rows="4"></textarea></label><div class="prep-toolbar"><button id="pp-practice-show" type="button">Comprobar / mostrar solución</button><button id="pp-practice-next" type="button">Otra pregunta</button></div><div id="pp-practice-feedback" role="status"></div><div id="pp-practice-rate" hidden><button id="pp-practice-good" type="button">La sabía</button><button id="pp-practice-bad" type="button">Necesito repasar</button></div></div>
+</section>
+</div>
+
+[Cuaderno del opositor y guía de recta final](recta-final.md) · [Laboratorios](laboratorios.md) · [Control de calidad](control-calidad.md)

@@ -1,0 +1,11 @@
+# Laboratorios de informática
+
+Practica en un entorno didáctico, sin acceder a equipos reales. Las consolas Linux y PowerShell simulan comandos concretos; no ejecutan procesos del sistema. El laboratorio SQL interpreta un subconjunto de SELECT sobre datos ficticios. El editor web muestra HTML, CSS y JavaScript en un marco aislado sin acceso a almacenamiento del portal ni recursos de red.
+
+<div id="lab-app">
+<div class="prep-toolbar"><label>Área <select id="lab-kind"><option value="linux">Terminal Linux</option><option value="powershell">PowerShell</option><option value="sql">Consultas SQL</option><option value="bases">Conversiones de bases</option><option value="normal">Normalización de bases de datos</option><option value="structures">Pilas y colas</option><option value="flow">Algoritmos y diagramas de flujo</option><option value="ntfs">Permisos y NTFS</option><option value="osi">OSI y TCP/IP</option><option value="regex">Expresiones regulares</option><option value="network">Redes y subnetting</option><option value="support">Resolución de incidencias</option><option value="web">HTML, CSS y JavaScript</option></select></label><button id="lab-new" type="button">Otro ejercicio</button></div>
+<div class="prep-card"><p id="lab-count"></p><h3 id="lab-question"></h3><div id="lab-context"></div>
+<form id="lab-form"><label>Tu respuesta<textarea id="lab-answer" rows="3" required></textarea></label><div class="prep-toolbar"><button type="submit">Comprobar</button><button type="button" id="lab-solution">Ver solución</button></div></form><div id="lab-feedback" role="status"></div><div id="lab-web" hidden><label>HTML, CSS y JavaScript<textarea id="lab-code" rows="10" spellcheck="false"></textarea></label><button type="button" id="lab-preview">Actualizar vista previa</button><iframe id="lab-frame" sandbox="allow-scripts" title="Vista previa aislada de la práctica web" referrerpolicy="no-referrer" style="width:100%;height:230px;border:1px solid #8797a0;background:white"></iframe><p>Compara visualmente el resultado con la meta del ejercicio. No se califica automáticamente.</p></div>
+</div></div>
+
+Para practicar RAID, permisos octales, subnetting y trazado Python con números aleatorios, también tienes el [centro de repaso](repaso-inteligente.md).

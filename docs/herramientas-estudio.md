@@ -2,6 +2,8 @@
 
 Organiza tu preparación de TAI y Ayuntamiento de Castellón. Tu progreso se guarda en este navegador, sin cuentas ni conexión con un servidor.
 
+[Plan automático y diagnóstico](mi-preparacion.md){ .md-button .md-button--primary } [Cuaderno del opositor](recta-final.md){ .md-button }
+
 <div id="study-tools">
 
 <div class="st-hero">

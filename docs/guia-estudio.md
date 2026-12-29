@@ -6,6 +6,8 @@ Método de preparación conjunta, compatible con trabajo y estudios. El objetivo
 
 [Descargar guía en PDF](archivos/Guia_Estudio_Oposiciones_2026.pdf) · [Temario TAI](tai-2026/index.md) · [Temario Castellón](castellon-2026/index.md)
 
+[Plan personalizado y diagnóstico](mi-preparacion.md){ .md-button .md-button--primary } [Guía para estudiar trabajando y recta final](recta-final.md){ .md-button }
+
 ## 1. Antes de empezar
 
 - Lee el programa oficial de cada convocatoria y comprueba la fecha y el formato de examen vigentes.

@@ -89,6 +89,7 @@ def on_pre_build(config, **kwargs):
         stage_project(Path(config.docs_dir), slug, settings)
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_learning.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_print_cards.py')], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'scripts/build_prep.py')], check=True)
 
 
 def on_post_build(config, **kwargs):

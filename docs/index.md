@@ -12,6 +12,10 @@ Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo
 
 [Mi biblioteca y estudio sin conexión](biblioteca.md){ .md-button }
 
+[Mi preparación: diagnóstico y plan automático](mi-preparacion.md){ .md-button .md-button--primary }
+
+[Laboratorios](laboratorios.md){ .md-button } [Cuaderno y recta final](recta-final.md){ .md-button }
+
 </div>
 
 <div class="portal-grid" markdown="1">
