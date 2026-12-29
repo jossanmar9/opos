@@ -68,3 +68,8 @@ for page in ('mi-preparacion','laboratorios','recta-final','biblioteca-recursos'
 for p in ('Resumenes_52_Temas.pdf','Cuaderno_Opositor.pdf','Mapas_Mentales_A4.pdf','Mapas_Mentales_A3.pdf'):
     assert (SITE/'recursos/preparacion'/p).read_bytes().startswith(b'%PDF-')
 print('Preparación: diagnóstico, planificador, laboratorios, matriz de cobertura y cuatro nuevos PDF comprobados.')
+
+cas_inventory=[x for x in prep['inventory'] if x['topic'].startswith('cas-')]
+assert len(cas_inventory)==18 and all(x.get('official_reference',{}).get('sections') for x in cas_inventory)
+assert 'Cotejo de las bases de Castellón' in (SITE/'control-calidad/index.html').read_text()
+print('Castellón: 18 referencias de páginas y apartados del manual comprobadas.')

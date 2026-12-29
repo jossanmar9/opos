@@ -4,7 +4,11 @@
 
 ## Qué dicen las bases
 
-El anexo I contiene 18 temas. La base novena prevé un ejercicio escrito teórico-práctico de 90 minutos sobre el temario, de 0 a 10 puntos, con un mínimo de 5. No indica el tipo exacto de preguntas. Por eso conviene preparar tests, preguntas de desarrollo y ejercicios prácticos.
+Las bases firmadas el 05/11/2026, cotejadas directamente, contienen 18 temas en el anexo I (pp. 13–15). La base novena (pp. 8–9) prevé un ejercicio escrito teórico-práctico de 90 minutos sobre el temario, de 0 a 10 puntos, con un mínimo de 5. No especifica el tipo exacto de preguntas, el reparto de puntos ni una penalización de test. Por eso conviene preparar tests, preguntas de desarrollo y ejercicios prácticos.
+
+La misma base prohíbe teléfonos móviles y otros dispositivos que puedan almacenar o transmitir información durante la prueba. La corrección debe preservar el anonimato: no hagas marcas o signos identificativos. Comprueba las instrucciones del tribunal y los anuncios posteriores en la [sede municipal](https://sede.castello.es/).
+
+[Consultar el cotejo de los 18 temas](https://jossanmar9.github.io/opos/control-calidad/#cotejo-de-las-bases-de-castellon).
 
 ## Método de trabajo
 

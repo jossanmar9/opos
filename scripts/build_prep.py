@@ -13,6 +13,9 @@ DATA=DOCS/'repaso'; TOPICS=json.loads((DOCS/'herramientas/temas.json').read_text
 CARDS=json.loads((DATA/'tarjetas.json').read_text())
 TAI=json.loads((DOCS/'tai-2026/practica/data/bank.json').read_text())
 CAS=json.loads((DOCS/'castellon-2026/entrenament/data/bank.json').read_text())
+CAS_AUDIT=json.loads((ROOT/'recursos-src/cotejo-castellon.json').read_text())
+CAS_MAP={x['number']:x for x in CAS_AUDIT['topics']}
+assert set(CAS_MAP)==set(range(1,19))
 N=colors.HexColor('#19364a'); T=colors.HexColor('#166d64'); G=colors.HexColor('#5b6872'); L=colors.HexColor('#c2cdd2')
 W,H=A4
 def label(t):return f"TAI B{t['block']}.T{t['number']}" if t['exam']=='tai' else f"Castellón T{t['number']}"
@@ -80,7 +83,15 @@ for t in TOPICS:
   }
   q,a=fixed[tid];blank={'q':q,'a':a}
  practice.append({'topic':tid,'open':opens,'blank':blank})
- inventory.append({'topic':tid,'program':program.group(1) if program else 'Consultar la convocatoria y el encabezado del tema.','headings':headings,'words':words,'questions':len(qs),'sources':len(set(re.findall(r'https?://[^\s)>]+',src))), 'status':'Correspondencia temática; revisar exactitud y profundidad' if t['exam']=='tai' else 'Índice del repositorio; cotejo municipal pendiente'})
+ inventory.append({'topic':tid,'program':program.group(1) if program else 'Consultar la convocatoria y el encabezado del tema.','headings':headings,'words':words,'questions':len(qs),'sources':len(set(re.findall(r'https?://[^\s)>]+',src))), 'status':'Correspondencia temática; revisar exactitud y profundidad' if t['exam']=='tai' else 'Anexo I cotejado con las bases aportadas; contenido temático presente, exactitud de detalle pendiente de revisión independiente'})
+# The mapping is a manual review of the user-provided signed bases (Spanish column).
+# Recheck that the numbered sections cited in the review still exist after source changes.
+for inv in inventory:
+ if inv['topic'].startswith('cas-'):
+  item=CAS_MAP[int(inv['topic'].split('-')[1])]
+  available={int(m.group(1)) for h in inv['headings'] if (m:=re.match(r'^(\d+)\.',h))}
+  assert set(item['sections']) <= available,(inv['topic'],item['sections'],available)
+  inv['official_reference']={'pages':item['pages'],'scope':item['scope'],'sections':item['sections'],'signed':CAS_AUDIT['source']['signed']}
 (DATA/'preparacion.json').write_text(json.dumps({'summaries':entries,'diagnostic':diagnostic,'practice':practice,'inventory':inventory,'audit':{'total':len(bank),'valid':len(valid),'issues':issues,'duplicates':dup}},ensure_ascii=False,separators=(',',':')))
 # Paginated A4 quick reference.
 file=OUT/'Resumenes_52_Temas.pdf';c=canvas.Canvas(str(file),pagesize=A4,pageCompression=1,invariant=1)
@@ -170,7 +181,7 @@ lines=[
  '## Estado de revisión', '',
  '**29/12/2026.** El índice de los 34 temas de TAI se ha contrastado con el [anexo V, apartado 3, del BOE-A-2026-24839](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839). Coincidencia de los cuatro bloques y del orden temático; el inventario no certifica que cada detalle técnico o artículo legal sea correcto.',
  '',
- 'Para los 18 temas de Castellón, la matriz reproduce los epígrafes de las bases tal como figuran en el material existente. No se ha conseguido consultar íntegramente el documento municipal original en esta revisión; queda pendiente el cotejo independiente en la [sede electrónica](https://sede.castello.es/).',
+ 'Los 18 temas de Castellón se han cotejado con el documento de bases firmado el 05/11/2026, aportado por el usuario (15 páginas). El anexo I, columna castellana de las páginas 13–15, coincide con el orden y alcance de los 18 capítulos existentes. Se han identificado los apartados que desarrollan cada epígrafe. La base novena (pp. 8–9) confirma un ejercicio escrito teórico-práctico de 90 minutos, de 0 a 10 puntos, mínimo de 5, sin distribución de preguntas ni penalización test especificadas. La firma electrónica no se ha verificado en línea; la fuente puede contrastarse en la [sede electrónica](https://sede.castello.es/).',
  '',
  f'**Validación automática del banco:** {len(valid)} de {len(bank)} preguntas con cuatro opciones distintas (la diferencia entre mayúsculas y minúsculas puede ser intencionada), índice de respuesta válido y explicación no vacía. {len(dup)} identificadores repetidos; {len(issues)} incidencias estructurales. La comprobación no valida semánticamente cada respuesta.', '',
  'Las preguntas con incidencias estructurales se omiten del diagnóstico. Incidencias: '+(', '.join(issues) if issues else 'ninguna detectada por estas reglas')+'.',
@@ -186,13 +197,24 @@ for exam,title in [('tai','TAI: ingreso libre'),('cas','Ayuntamiento de Castell�
   path=t['path'].rstrip('/')+'.md'
   lines.append(f"| [{label(t)}: {t['title'].replace('|','/')} ]({path}) — {x['program'].replace('|','/')} | {x['words']} | {len(x['headings'])} | {x['questions']} | {x['sources']} |")
  lines += ['']
+# Mapa específico de evidencia, con referencia al PDF original y epígrafes del manual.
+lines += ['## Cotejo de las bases de Castellón','',
+          'Para cada tema se indica la página de las bases y los apartados numerados del capítulo que contienen el núcleo exigido. Las ampliaciones técnicas siguen siendo recursos complementarios; esta revisión comprueba presencia y correspondencia temática, no la exactitud de cada frase.',
+          '', '| Tema | Página de las bases | Alcance del anexo I (síntesis) | Apartados del manual |', '|---|---:|---|---|']
+for t in TOPICS:
+ if t['exam']!='cas':continue
+ item=CAS_MAP[t['number']]; path=t['path'].rstrip('/')+'.md'
+ nums=', '.join(str(n) for n in item['sections'])
+ lines.append(f"| [{t['number']}. {t['title']}]({path}) | {item['pages']} | {item['scope']} | {nums} |")
+lines += ['','**Fuente:** documento de bases firmado el 05/11/2026, aportado por el usuario, 15 páginas. SHA-256: `'+CAS_AUDIT['source']['sha256']+'`. El fichero original no se republica; la [sede municipal](https://sede.castello.es/) es la referencia para anuncios y modificaciones.','',
+          'Nota: el tema 8 de las bases dice «Tipos de datos variables»; el manual desarrolla tipos de datos y variables, conforme al contenido de programación. Los seis bloques son una agrupación didáctica, no bloques oficiales.','']
 lines += ['## Prioridades de comprobación manual','','- TAI I.4–I.8: reformas de empleo público, igualdad, identidad, protección de datos, IA, ENS/ENI y procedimiento; comprobar textos consolidados.',
  '- TAI II.2 y II.6: equipamiento de videoconferencia, IA, riesgos y BI; contrastar terminología y ejemplos.',
  '- TAI III.5, III.8–III.9: versiones tecnológicas, accesibilidad, pruebas e integración continua.',
  '- TAI IV.2–IV.3 y IV.5: restauración, virtualización, responsabilidades cloud, controles criptográficos y casos de soporte.',
- '- Castellón: obtener bases originales y verificar alcance y formato de prueba, especialmente ofimática y administración electrónica.',
+ '- Castellón: mantener el cotejo de las bases del 05/11/2026 y verificar posibles anuncios posteriores, la exactitud de las referencias normativas y las respuestas del banco.',
  '',
- '## Historial y avisos normativos','','- 29/12/2026: inventario de 52 capítulos, comprobación del índice TAI y validación estructural de preguntas. Corrección semántica y cotejo municipal siguen pendientes.',
+ '## Historial y avisos normativos','','- 29/12/2026: inventario de 52 capítulos, cotejo del índice TAI y de los 18 temas de Castellón con los documentos de bases, y validación estructural de preguntas. La revisión semántica de cada pregunta y de detalles normativos sigue pendiente.',
  '- Consulta el [historial de cambios del repositorio](https://github.com/jossanmar9/opos/commits/main/) y los [avisos de BOE consolidado](https://www.boe.es/buscar/act.php). Para recibir notificaciones oficiales configura [Mi BOE](https://www.boe.es/mi_boe/). El portal no vigila automáticamente todas las reformas ni garantiza actualización en tiempo real.',
  '',
  '## Comunicar un error','','Utiliza la plantilla para indicar convocatoria, tema, página o identificador, texto incorrecto, propuesta de corrección y fuente. Revisa los datos antes de enviar la incidencia en GitHub. No introduzcas datos personales.',

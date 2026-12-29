@@ -3,11 +3,11 @@
 Material de preparación independiente para la bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (convocatoria 37/2026).
 
 !!! info "Formato de la prueba"
-    Las bases prevén un ejercicio escrito teórico-práctico de **90 minutos**, de 0 a 10 puntos, con un mínimo de 5. No concretan si las preguntas serán tipo test, abiertas o supuestos.
+    La base novena del documento firmado el 05/11/2026 (pp. 8–9), cotejado directamente, prevé un ejercicio escrito teórico-práctico de **90 minutos**, de 0 a 10 puntos, con un mínimo de 5. No concretan si las preguntas serán tipo test, abiertas o supuestos.
 
 ## Temario de estudio
 
-El programa se divide en 18 temas. Los seis bloques siguientes son agrupaciones didácticas para facilitar el estudio; no modifican el anexo I de las bases. La teoría ampliada incluye funcionamiento, administración, diagnóstico, ejemplos y procedimientos.
+El anexo I de las bases (pp. 13–15) contiene 18 temas y ha sido cotejado con el manual. [Ver matriz de cobertura](https://jossanmar9.github.io/opos/control-calidad/#cotejo-de-las-bases-de-castellon). Los seis bloques siguientes son agrupaciones didácticas para facilitar el estudio; no modifican el anexo I de las bases. La teoría ampliada incluye funcionamiento, administración, diagnóstico, ejemplos y procedimientos.
 
 | Bloque | Temas | Material |
 | --- | --- | --- |

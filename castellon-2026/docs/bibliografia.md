@@ -1,6 +1,8 @@
 # Bibliografía y fuentes
 
-Las bases específicas del Ayuntamiento de Castellón de la Plana, firmadas el 5 de noviembre de 2026, son la fuente del índice de los 18 temas y del formato de la prueba. Consulta el anuncio y los documentos en la [sede electrónica municipal](https://sede.castello.es/).
+Las bases específicas del Ayuntamiento de Castellón de la Plana, firmadas el 5 de noviembre de 2026 (documento de 15 páginas aportado por el usuario), se han cotejado directamente el 29 de diciembre de 2026. El anexo I, páginas 13–15, contiene los 18 temas; la base novena, páginas 8–9, describe la prueba. Consulta el anuncio y posibles modificaciones en la [sede electrónica municipal](https://sede.castello.es/).
+
+La [matriz de cobertura](https://jossanmar9.github.io/opos/control-calidad/#cotejo-de-las-bases-de-castellon) relaciona cada epígrafe con los apartados del temario. El documento original no se republica y su firma no se ha verificado en línea.
 
 ## Documentación técnica
 

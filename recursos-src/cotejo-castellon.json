@@ -1,0 +1,32 @@
+{
+  "source": {
+    "title": "Bases específicas rectoras para la constitución de una bolsa de trabajo de técnico especialista en informática, mediante oposición",
+    "signed": "2026-11-05",
+    "pages": 15,
+    "sha256": "e8fe95a00287de923d65e7bc386253f3320d89770f2ba0d54f1c0f468cae9317",
+    "programme_pages": "13–15",
+    "exam_pages": "8–9",
+    "verification": "https://sede.castello.es/",
+    "reviewed": "2026-12-29"
+  },
+  "topics": [
+    {"number":1,"pages":"13","sections":[1,2,3,4,5,6],"scope":"Hardware y software; CPU, memoria, almacenamiento y periféricos; tipos de equipos."},
+    {"number":2,"pages":"13","sections":[1,2,3,4],"scope":"Windows: fundamentos, usuarios, ficheros y carpetas, herramientas administrativas."},
+    {"number":3,"pages":"13","sections":[3,4,5,7,8],"scope":"LAN, direccionamiento IP, conexión y recursos compartidos, Internet e intranet."},
+    {"number":4,"pages":"14","sections":[2,4,5,6],"scope":"Montaje, instalación de sistemas operativos, controladores, actualizaciones y diagnóstico sencillo."},
+    {"number":5,"pages":"14","sections":[2,3,4,5],"scope":"Procesador de textos, hoja de cálculo, correo y colaboración."},
+    {"number":6,"pages":"14","sections":[2,3,5,6],"scope":"Atención, gestión de incidencias y buenas prácticas."},
+    {"number":7,"pages":"14","sections":[1,2,4,7],"scope":"Finalidad y clases de copias, almacenamiento, conservación y recuperación."},
+    {"number":8,"pages":"14","sections":[2,3,4,5],"scope":"Algoritmos, diagramas de flujo, tipos de datos y variables."},
+    {"number":9,"pages":"14","sections":[2,3,4],"scope":"Secuencia, selección y repetición."},
+    {"number":10,"pages":"14","sections":[2,3,4,5,6],"scope":"Clases, objetos, atributos, métodos y reutilización."},
+    {"number":11,"pages":"14","sections":[3,4,8],"scope":"Tablas, registros, campos, claves primarias y consultas sencillas."},
+    {"number":12,"pages":"14","sections":[2,5,6,7],"scope":"SELECT, INSERT, UPDATE y DELETE."},
+    {"number":13,"pages":"14","sections":[2,3,5,6],"scope":"Estructura HTML, etiquetas y CSS; publicación y visualización."},
+    {"number":14,"pages":"14","sections":[2,5,6],"scope":"Ciclo de vida del software, pruebas básicas y documentación."},
+    {"number":15,"pages":"14–15","sections":[2,4,5,6,7],"scope":"Confidencialidad, integridad, disponibilidad, contraseñas, malware, phishing y copias."},
+    {"number":16,"pages":"15","sections":[1,2,3,5,6,7],"scope":"RGPD y LOPDGDD, datos y categorías especiales, derechos y obligaciones de empleados públicos."},
+    {"number":17,"pages":"15","sections":[1,2,3,6,7,8],"scope":"ENS: finalidad, ámbito, principios, responsabilidades y medidas del puesto."},
+    {"number":18,"pages":"15","sections":[3,4,6],"scope":"Red SARA: finalidad, conexión entre Administraciones y administración electrónica."}
+  ]
+}
