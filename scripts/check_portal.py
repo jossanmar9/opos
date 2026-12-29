@@ -50,3 +50,12 @@ assert len(json.loads((SITE/'repaso/glosario.json').read_text()))>=659
 assert len(list((SITE/'recursos').glob('*.pdf')))==8
 assert (SITE/'sw.js').is_file() and (SITE/'manifest.webmanifest').is_file()
 print('Centro de repaso: 1.560 tarjetas, 52 esquemas, 8 PDF y PWA comprobados.')
+
+print_cards = SITE / 'recursos' / 'tarjetas'
+assert (SITE / 'tarjetas-imprimibles/index.html').is_file()
+assert len(list(print_cards.glob('*.pdf'))) == 104
+for t in topics:
+    for fmt in ('a6','a4'):
+        pdf = print_cards / (t['id'] + '-' + fmt + '.pdf')
+        assert pdf.is_file() and pdf.read_bytes().startswith(b'%PDF-'), pdf
+print('Tarjetas imprimibles: 52 temas en A6 individual y A4 recortable.')

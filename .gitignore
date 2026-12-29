@@ -10,3 +10,6 @@ __pycache__/
 /castellon-2026/site/
 
 /docs/repaso/*.json
+
+/docs/recursos/tarjetas/
+/docs/tarjetas-imprimibles.md
