@@ -8,3 +8,5 @@ __pycache__/
 /castellon-2026/docs/entrenament/data/
 /tai-2026/site/
 /castellon-2026/site/
+
+/docs/repaso/*.json

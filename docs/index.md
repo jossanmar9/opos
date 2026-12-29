@@ -4,6 +4,16 @@ Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo
 
 [Guía de estudio y memorización](guia-estudio.md){ .md-button } · [Herramientas de estudio](herramientas-estudio.md){ .md-button .md-button--primary }
 
+<div class="portal-shortcuts" markdown="1">
+
+[Repaso y práctica — tarjetas, glosario y ejercicios](repaso-inteligente.md){ .md-button }
+
+[Material complementario en PDF](recursos-estudio.md){ .md-button }
+
+[Mi biblioteca y estudio sin conexión](biblioteca.md){ .md-button }
+
+</div>
+
 <div class="portal-grid" markdown="1">
 
 <div class="portal-card" markdown="1">

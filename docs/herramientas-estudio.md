@@ -46,7 +46,7 @@ Organiza tu preparación de TAI y Ayuntamiento de Castellón. Tu progreso se gua
  <div id="st-review-list" class="st-list"></div>
 </section>
 <section data-section="cards" hidden>
- <h2>Tarjetas de memorización</h2><p>Intenta responder antes de revelar la solución. Las tarjetas iniciales son ejemplos; añade las tuyas según los errores que detectes.</p>
+ <h2>Tarjetas de memorización</h2><p><a class="md-button" href="../repaso-inteligente/">Banco de 1.560 tarjetas por tema</a></p><p>Intenta responder antes de revelar la solución. Las tarjetas iniciales son ejemplos; añade las tuyas según los errores que detectes.</p>
  <div class="st-card st-flash"><div id="st-card-count"></div><div id="st-card-question"></div><div id="st-card-answer" hidden></div><div class="st-controls"><button type="button" id="st-reveal">Mostrar respuesta</button><button type="button" id="st-card-fail" hidden>No lo recordaba</button><button type="button" id="st-card-pass" hidden>Lo recordaba</button><button type="button" id="st-card-skip">Saltar</button></div></div>
  <div class="st-grid">
  <div class="st-card"><h3>Crear tarjeta</h3><form class="st-form" id="st-card-form"><label>Tema<select id="st-card-topic" required></select></label><label>Pregunta<textarea id="st-card-front" rows="2" maxlength="300" required></textarea></label><label>Respuesta<textarea id="st-card-back" rows="3" maxlength="900" required></textarea></label><button type="submit">Guardar tarjeta</button></form></div>
@@ -64,7 +64,7 @@ Organiza tu preparación de TAI y Ayuntamiento de Castellón. Tu progreso se gua
  <div class="st-controls"><a class="md-button" href="../herramientas/plantillas.html" target="_blank" rel="noopener">Plantillas Cornell y plan semanal</a><a class="md-button" href="../guia-estudio/">Guía de estudio completa</a></div>
  <h3>Lista de comprobación diaria</h3><div id="st-checklist" class="st-list"></div>
  <h3>Antes y durante el examen</h3><ul><li>Comprueba las bases de la convocatoria, el tipo de prueba y la penalización vigente.</li><li>Lee el enunciado entero; señala palabras como «excepto», «incorrecta» o «siempre».</li><li>Descarta opciones por motivos concretos, no por intuiciones sobre la longitud de las respuestas.</li><li>Marca las dudas, distribuye el tiempo y reserva unos minutos para revisar.</li><li>En desarrollo, estructura la respuesta en concepto, explicación, ejemplo y conclusión.</li></ul>
- <h3>Guardar una copia de tu organización</h3><p>Exporta o importa el progreso de estas herramientas (temas, sesiones, tareas, tarjetas y notas). Los historiales de los dos entrenamientos no se incluyen en esta copia. Importar sustituye los datos de estas herramientas tras confirmación.</p>
+ <h3>Guardar una copia de tu organización</h3><p>Exporta o importa el progreso de estas herramientas (temas, sesiones, tareas, tarjetas y notas). Los historiales de los dos entrenamientos no se incluyen en esta copia. Para realizar una copia integral, utiliza <a href="../biblioteca/">Mi biblioteca</a>. Importar sustituye los datos de estas herramientas tras confirmación.</p>
  <div class="st-controls"><button type="button" id="st-export">Exportar JSON</button><label class="st-upload">Importar JSON<input type="file" id="st-import" accept=".json,application/json"></label><button type="button" id="st-reset">Restablecer herramientas</button></div>
 </section>
 </div>

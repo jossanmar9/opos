@@ -87,6 +87,7 @@ def stage_project(docs_dir, slug, settings):
 def on_pre_build(config, **kwargs):
     for slug, settings in PROJECTS.items():
         stage_project(Path(config.docs_dir), slug, settings)
+    subprocess.run([sys.executable, str(ROOT / 'scripts/build_learning.py')], check=True)
 
 
 def on_post_build(config, **kwargs):

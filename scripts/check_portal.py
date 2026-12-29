@@ -40,3 +40,13 @@ assert {k:sum(t['exam']==k for t in topics) for k in ('tai','cas')} == {'tai':34
 for t in topics:
     assert (SITE / t['path'] / 'index.html').is_file(), t['path']
 print('Herramientas de estudio: 52 enlaces a temas y recursos comprobados.')
+for page in ('repaso-inteligente','recursos-estudio','biblioteca'):
+    assert (SITE / page / 'index.html').is_file(),page
+cards=json.loads((SITE/'repaso/tarjetas.json').read_text())
+from collections import Counter
+assert len(cards)==1560 and set(Counter(c['topic'] for c in cards).values())=={30}
+assert len(json.loads((SITE/'repaso/esquemas.json').read_text()))==52
+assert len(json.loads((SITE/'repaso/glosario.json').read_text()))>=659
+assert len(list((SITE/'recursos').glob('*.pdf')))==8
+assert (SITE/'sw.js').is_file() and (SITE/'manifest.webmanifest').is_file()
+print('Centro de repaso: 1.560 tarjetas, 52 esquemas, 8 PDF y PWA comprobados.')

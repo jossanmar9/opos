@@ -25,8 +25,12 @@ theme:
 extra_css:
 - estilos/estudio.css
 - estilos/herramientas.css
+- estilos/repaso.css
+- estilos/portal-plus.css
 extra_javascript:
 - javascripts/herramientas.js
+- javascripts/repaso.js
+- javascripts/portal-plus.js
 markdown_extensions:
 - admonition
 - pymdownx.details
@@ -52,6 +56,9 @@ nav:
 - Inicio: index.md
 - Guía de estudio: guia-estudio.md
 - Herramientas de estudio: herramientas-estudio.md
+- Repaso y práctica: repaso-inteligente.md
+- Material complementario: recursos-estudio.md
+- Mi biblioteca: biblioteca.md
 - TAI 2026:
   - Inicio: tai-2026/index.md
   - Descargar PDF: tai-2026/descargas.md
