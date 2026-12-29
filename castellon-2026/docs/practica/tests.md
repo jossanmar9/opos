@@ -10,57 +10,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 1. ¿Qué componente ejecuta instrucciones?
 
-- A. CPU
-- B. SSD
-- C. Monitor
-- D. Fuente de alimentación
+- A. Fuente de alimentación
+- B. CPU
+- C. SSD
+- D. Monitor
 
 ??? success "Respuesta"
-    **A. CPU**
+    **B. CPU**
     La CPU interpreta y ejecuta instrucciones máquina; la memoria y el almacenamiento proporcionan datos e instrucciones.
 
 ### 2. ¿Qué memoria es volátil?
 
-- A. ROM
-- B. RAM
+- A. RAM
+- B. HDD
 - C. SSD
-- D. HDD
+- D. ROM
 
 ??? success "Respuesta"
-    **B. RAM**
+    **A. RAM**
     La RAM pierde su contenido al dejar de recibir alimentación; los discos mantienen los datos.
 
 ### 3. ¿Qué componente reduce la latencia de la CPU?
 
-- A. Monitor
-- B. Fuente
-- C. Caché
-- D. Teclado
+- A. Caché
+- B. Monitor
+- C. Teclado
+- D. Fuente
 
 ??? success "Respuesta"
-    **C. Caché**
+    **A. Caché**
     La caché mantiene cerca de la CPU datos e instrucciones de uso frecuente, reduciendo accesos a memoria principal.
 
 ### 4. ¿Qué unidad equivale a ocho bits?
 
 - A. Hertz
-- B. Volt
-- C. Watt
-- D. Byte
+- B. Watt
+- C. Byte
+- D. Volt
 
 ??? success "Respuesta"
-    **D. Byte**
+    **C. Byte**
     Un byte agrupa ocho bits; un bit representa un valor binario.
 
 ### 5. ¿Qué dispositivo es de entrada?
 
-- A. Teclado
-- B. Monitor
-- C. Altavoz
-- D. Proyector
+- A. Proyector
+- B. Teclado
+- C. Monitor
+- D. Altavoz
 
 ??? success "Respuesta"
-    **A. Teclado**
+    **B. Teclado**
     El teclado introduce información; los otros dispositivos citados presentan o reproducen resultados.
 
 
@@ -70,9 +70,9 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 6. ¿Qué centraliza identidades de dominio?
 
-- A. NTFS
+- A. UEFI
 - B. Active Directory
-- C. UEFI
+- C. NTFS
 - D. SMTP
 
 ??? success "Respuesta"
@@ -81,46 +81,46 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 7. ¿Qué controla UAC?
 
-- A. Resolución DNS
-- B. Particiones GPT
-- C. Elevación de privilegios
-- D. Copias diferenciales
+- A. Particiones GPT
+- B. Elevación de privilegios
+- C. Copias diferenciales
+- D. Resolución DNS
 
 ??? success "Respuesta"
-    **C. Elevación de privilegios**
+    **B. Elevación de privilegios**
     UAC solicita o controla la elevación para ejecutar operaciones administrativas.
 
 ### 8. ¿Qué protocolo comparte carpetas?
 
-- A. SMTP
+- A. SMB
 - B. DHCP
 - C. NTP
-- D. SMB
+- D. SMTP
 
 ??? success "Respuesta"
-    **D. SMB**
+    **A. SMB**
     SMB permite compartir archivos, impresoras y otros recursos en red.
 
 ### 9. ¿Qué herramienta muestra eventos?
 
-- A. Visor de eventos
-- B. Paint
-- C. Calculadora
-- D. Bloque de notas
+- A. Calculadora
+- B. Visor de eventos
+- C. Bloque de notas
+- D. Paint
 
 ??? success "Respuesta"
-    **A. Visor de eventos**
+    **B. Visor de eventos**
     El Visor de eventos permite consultar registros de sistema, aplicación y seguridad.
 
 ### 10. ¿Qué comprueba SFC?
 
 - A. Puertos del switch
-- B. Archivos del sistema
-- C. Registros SQL
-- D. Certificados TLS
+- B. Certificados TLS
+- C. Archivos del sistema
+- D. Registros SQL
 
 ??? success "Respuesta"
-    **B. Archivos del sistema**
+    **C. Archivos del sistema**
     SFC comprueba la integridad de archivos protegidos de Windows y puede reparar los dañados.
 
 
@@ -131,9 +131,9 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ### 11. ¿Qué resuelve DNS?
 
 - A. MAC a voltaje
-- B. Archivos a carpetas
+- B. Puertos a usuarios
 - C. Nombres en direcciones
-- D. Puertos a usuarios
+- D. Archivos a carpetas
 
 ??? success "Respuesta"
     **C. Nombres en direcciones**
@@ -142,31 +142,31 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ### 12. ¿Qué asigna DHCP?
 
 - A. Permisos NTFS
-- B. Certificados de firma
-- C. Claves primarias
-- D. Configuración IP
+- B. Claves primarias
+- C. Configuración IP
+- D. Certificados de firma
 
 ??? success "Respuesta"
-    **D. Configuración IP**
+    **C. Configuración IP**
     DHCP distribuye automáticamente parámetros como IP, máscara, puerta de enlace y DNS.
 
 ### 13. ¿Cuántos hosts habituales tiene /27?
 
-- A. 30
+- A. 126
 - B. 32
 - C. 62
-- D. 126
+- D. 30
 
 ??? success "Respuesta"
-    **A. 30**
+    **D. 30**
     Una subred IPv4 /27 deja cinco bits de host: 2⁵−2 = 30 direcciones convencionales utilizables.
 
 ### 14. ¿Qué puerto usa HTTPS habitualmente?
 
-- A. 80
+- A. 25
 - B. 443
-- C. 25
-- D. 445
+- C. 445
+- D. 80
 
 ??? success "Respuesta"
     **B. 443**
@@ -174,13 +174,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 15. ¿Qué encamina paquetes entre redes?
 
-- A. Teclado
+- A. Router
 - B. Hub USB
-- C. Router
-- D. SSD
+- C. SSD
+- D. Teclado
 
 ??? success "Respuesta"
-    **C. Router**
+    **A. Router**
     El router selecciona rutas y reenvía paquetes IP entre redes distintas.
 
 
@@ -201,42 +201,42 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 17. ¿Qué es GPT?
 
-- A. Esquema de particiones
-- B. Firmware
-- C. Controlador gráfico
-- D. Protocolo DNS
+- A. Firmware
+- B. Controlador gráfico
+- C. Protocolo DNS
+- D. Esquema de particiones
 
 ??? success "Respuesta"
-    **A. Esquema de particiones**
+    **D. Esquema de particiones**
     GPT describe la organización de las particiones en un dispositivo de almacenamiento.
 
 ### 18. ¿Qué indica SMART?
 
-- A. Permisos de usuario
-- B. Indicadores de salud del disco
-- C. Estado del correo
-- D. Temperatura ambiental exacta
+- A. Indicadores de salud del disco
+- B. Estado del correo
+- C. Temperatura ambiental exacta
+- D. Permisos de usuario
 
 ??? success "Respuesta"
-    **B. Indicadores de salud del disco**
+    **A. Indicadores de salud del disco**
     SMART registra indicadores de fiabilidad; no predice todos los fallos.
 
 ### 19. ¿Qué mantenimiento anticipa fallos con indicadores?
 
-- A. Correctivo
-- B. Reinstalación
-- C. Predictivo
-- D. Desinstalación
+- A. Desinstalación
+- B. Correctivo
+- C. Reinstalación
+- D. Predictivo
 
 ??? success "Respuesta"
-    **C. Predictivo**
+    **D. Predictivo**
     El mantenimiento predictivo usa medidas y tendencias para anticipar averías.
 
 ### 20. ¿Qué hay que hacer antes de una reinstalación?
 
 - A. Eliminar todas las copias
-- B. Desactivar permanentemente la seguridad
-- C. Cambiar todos los componentes
+- B. Cambiar todos los componentes
+- C. Desactivar permanentemente la seguridad
 - D. Proteger los datos
 
 ??? success "Respuesta"
@@ -250,35 +250,35 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 21. ¿Qué fija $B$2?
 
-- A. Fila y columna
-- B. Sólo fila
-- C. Solo columna
-- D. Ninguna referencia
+- A. Sólo fila
+- B. Fila y columna
+- C. Ninguna referencia
+- D. Solo columna
 
 ??? success "Respuesta"
-    **A. Fila y columna**
+    **B. Fila y columna**
     Los dos signos de dólar mantienen fija tanto la columna B como la fila 2 al copiar una fórmula.
 
 ### 22. ¿Qué protocolo envía correo?
 
 - A. IMAP
-- B. SMTP
-- C. DNS
-- D. SMB
+- B. DNS
+- C. SMB
+- D. SMTP
 
 ??? success "Respuesta"
-    **B. SMTP**
+    **D. SMTP**
     SMTP transporta y presenta mensajes de correo; IMAP y POP se utilizan para acceder a ellos.
 
 ### 23. ¿Qué oculta destinatarios entre sí?
 
-- A. CC
-- B. Asunto
-- C. CCO
+- A. Asunto
+- B. CCO
+- C. CC
 - D. Adjunto
 
 ??? success "Respuesta"
-    **C. CCO**
+    **B. CCO**
     CCO evita que los destinatarios visibles conozcan las direcciones añadidas en ese campo.
 
 ### 24. ¿Qué facilita un índice automático?
@@ -294,13 +294,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 25. ¿CSV conserva fórmulas y hojas múltiples?
 
-- A. No
+- A. Sólo con SMTP
 - B. Siempre
-- C. Sólo con SMTP
+- C. No
 - D. Sólo con NTFS
 
 ??? success "Respuesta"
-    **A. No**
+    **C. No**
     CSV almacena datos tabulares como texto; no representa un libro con varias hojas ni conserva fórmulas como tales.
 
 
@@ -310,21 +310,21 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 26. ¿Qué determina la prioridad?
 
-- A. Nombre del técnico
-- B. Impacto y urgencia
+- A. Impacto y urgencia
+- B. Nombre del técnico
 - C. Marca del monitor
 - D. Tamaño ticket
 
 ??? success "Respuesta"
-    **B. Impacto y urgencia**
+    **A. Impacto y urgencia**
     La prioridad combina la gravedad del impacto y la urgencia de restaurar el servicio.
 
 ### 27. ¿Qué es un workaround?
 
-- A. Causa definitiva
-- B. Contraseña
+- A. Contrato de compra
+- B. Causa definitiva
 - C. Solución temporal
-- D. Contrato de compra
+- D. Contraseña
 
 ??? success "Respuesta"
     **C. Solución temporal**
@@ -332,9 +332,9 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 28. ¿Qué es un SLA?
 
-- A. Protocolo IP
-- B. Tipo de RAM
-- C. Formato gráfico
+- A. Formato gráfico
+- B. Protocolo IP
+- C. Tipo de RAM
 - D. Acuerdo de nivel de servicio
 
 ??? success "Respuesta"
@@ -343,24 +343,24 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 29. ¿Qué es una incidencia?
 
-- A. Interrupción o degradación
+- A. Un grupo AD
 - B. Cualquier compra
 - C. Una copia completa
-- D. Un grupo AD
+- D. Interrupción o degradación
 
 ??? success "Respuesta"
-    **A. Interrupción o degradación**
+    **D. Interrupción o degradación**
     Una incidencia es una interrupción no planificada o reducción de la calidad del servicio.
 
 ### 30. ¿Qué hace falta antes de restablecer MFA?
 
-- A. Pedir código secreto
-- B. Verificar identidad
-- C. Desactivar todas las cuentas
-- D. Publicar credenciales
+- A. Publicar credenciales
+- B. Pedir código secreto
+- C. Verificar identidad
+- D. Desactivar todas las cuentas
 
 ??? success "Respuesta"
-    **B. Verificar identidad**
+    **C. Verificar identidad**
     Debe verificarse la identidad por un procedimiento autorizado para evitar la toma de control de una cuenta.
 
 
@@ -370,57 +370,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 31. ¿Qué copia una diferencial?
 
-- A. Solo el último archivo
+- A. Cambios desde la última completa
 - B. Todos los discos siempre
-- C. Cambios desde la última completa
+- C. Solo el último archivo
 - D. Cambios desde la última incremental
 
 ??? success "Respuesta"
-    **C. Cambios desde la última completa**
+    **A. Cambios desde la última completa**
     Una diferencial incluye los cambios acumulados desde la última copia completa de referencia.
 
 ### 32. ¿Qué mide el RPO?
 
-- A. Tiempo de recuperación
-- B. Velocidad CPU
-- C. Capacidad RAM
-- D. Pérdida temporal admisible
+- A. Velocidad CPU
+- B. Capacidad RAM
+- C. Pérdida temporal admisible
+- D. Tiempo de recuperación
 
 ??? success "Respuesta"
-    **D. Pérdida temporal admisible**
+    **C. Pérdida temporal admisible**
     RPO fija cuánta pérdida de datos, expresada como intervalo de tiempo, resulta aceptable.
 
 ### 33. ¿Qué mide el RTO?
 
-- A. Tiempo objetivo de recuperación
-- B. Pérdida temporal admisible
-- C. Número de archivos
-- D. Coste del disco
+- A. Pérdida temporal admisible
+- B. Número de archivos
+- C. Coste del disco
+- D. Tiempo objetivo de recuperación
 
 ??? success "Respuesta"
-    **A. Tiempo objetivo de recuperación**
+    **D. Tiempo objetivo de recuperación**
     RTO fija el objetivo temporal de restauración del servicio tras una interrupción.
 
 ### 34. ¿Qué requiere restaurar incrementales?
 
-- A. Sólo última incremental
-- B. Completa y cadena necesaria
-- C. Sólo DNS
+- A. Completa y cadena necesaria
+- B. Sólo DNS
+- C. Sólo última incremental
 - D. Sólo RAID
 
 ??? success "Respuesta"
-    **B. Completa y cadena necesaria**
+    **A. Completa y cadena necesaria**
     En una cadena incremental convencional son necesarias la copia completa y las incrementales posteriores pertinentes.
 
 ### 35. ¿RAID sustituye backup?
 
-- A. Siempre
+- A. No
 - B. Si hay dos discos
-- C. No
+- C. Siempre
 - D. Si usa SSD
 
 ??? success "Respuesta"
-    **C. No**
+    **A. No**
     RAID mejora disponibilidad o rendimiento según el nivel, pero no protege por sí solo de borrados, corrupción o pérdida del equipo.
 
 
@@ -432,55 +432,55 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 - A. Inicio
 - B. Proceso
-- C. Salida
-- D. Decisión
+- C. Decisión
+- D. Salida
 
 ??? success "Respuesta"
-    **D. Decisión**
+    **C. Decisión**
     El rombo indica una decisión y las salidas representan sus posibles resultados.
 
 ### 37. ¿Qué operador compara igualdad en Python?
 
-- A. ==
-- B. =
-- C. %
-- D. //
+- A. //
+- B. %
+- C. =
+- D. ==
 
 ??? success "Respuesta"
-    **A. ==**
+    **D. ==**
     Python usa == para comparar igualdad y = para asignar valores.
 
 ### 38. ¿Qué tipo representa cierto o falso?
 
-- A. Entero
-- B. Booleano
-- C. Cadena
+- A. Cadena
+- B. Entero
+- C. Booleano
 - D. Lista
 
 ??? success "Respuesta"
-    **B. Booleano**
+    **C. Booleano**
     El tipo booleano representa los valores lógicos True y False.
 
 ### 39. ¿Qué significa finitud?
 
-- A. No tiene variables
-- B. No usar decisiones
-- C. Terminar por entradas admitidas
-- D. Siempre tarde igual
+- A. Terminar por entradas admitidas
+- B. Siempre tarde igual
+- C. No usar decisiones
+- D. No tiene variables
 
 ??? success "Respuesta"
-    **C. Terminar por entradas admitidas**
+    **A. Terminar por entradas admitidas**
     Un algoritmo debe terminar tras un número finito de pasos para las entradas admitidas.
 
 ### 40. ¿Qué calcula %?
 
-- A. Potencia
-- B. Cociente real
+- A. Residuo
+- B. Potencia
 - C. Asignación
-- D. Residuo
+- D. Cociente real
 
 ??? success "Respuesta"
-    **D. Residuo**
+    **A. Residuo**
     El operador módulo devuelve el resto de la división, con las reglas de signo del lenguaje.
 
 
@@ -490,20 +490,20 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 41. ¿Cuántas ramas ejecuta if-elif-else como máximo?
 
-- A. Una
-- B. Dos
-- C. Tres
-- D. Todas
+- A. Dos
+- B. Tres
+- C. Todas
+- D. Una
 
 ??? success "Respuesta"
-    **A. Una**
+    **D. Una**
     En una estructura if-elif-else se ejecuta la primera rama cuya condición se cumple o la alternativa else.
 
 ### 42. ¿Qué hace break?
 
-- A. Reiniciar el programa
+- A. Ignorar la condición siempre
 - B. Sale del bucle más interno
-- C. Ignorar la condición siempre
+- C. Reiniciar el programa
 - D. Declarar clase
 
 ??? success "Respuesta"
@@ -512,20 +512,20 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 43. ¿Qué hace continue dentro de un bucle?
 
-- A. Terminar todo el programa
-- B. Eliminar variable
-- C. Pasa a la siguiente iteración
-- D. Crear una función
+- A. Eliminar variable
+- B. Crear una función
+- C. Terminar todo el programa
+- D. Pasa a la siguiente iteración
 
 ??? success "Respuesta"
-    **C. Pasa a la siguiente iteración**
+    **D. Pasa a la siguiente iteración**
     continue omite el resto del cuerpo de la iteración actual y pasa al siguiente paso del bucle.
 
 ### 44. ¿Qué genera range(5)?
 
-- A. 1 a 5
-- B. 0 a 5
-- C. 5 a 10
+- A. 5 a 10
+- B. 1 a 5
+- C. 0 a 5
 - D. 0 a 4
 
 ??? success "Respuesta"
@@ -534,13 +534,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 45. ¿Qué hace un acumulador?
 
-- A. Suma valores sucesivos
-- B. Sólo cuenta caracteres
-- C. Abrir archivos
+- A. Sólo cuenta caracteres
+- B. Abrir archivos
+- C. Suma valores sucesivos
 - D. Declarar clases
 
 ??? success "Respuesta"
-    **A. Suma valores sucesivos**
+    **C. Suma valores sucesivos**
     Un acumulador conserva un resultado parcial, por ejemplo una suma que se actualiza en cada iteración.
 
 
@@ -550,57 +550,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 46. ¿Qué es un objeto?
 
-- A. Archivo CSS
-- B. Instancia de una clase
-- C. Clave foránea
-- D. Protocolo
+- A. Instancia de una clase
+- B. Clave foránea
+- C. Protocolo
+- D. Archivo CSS
 
 ??? success "Respuesta"
-    **B. Instancia de una clase**
+    **A. Instancia de una clase**
     Una clase define un tipo y sus operaciones; un objeto es una instancia de esa clase.
 
 ### 47. ¿Qué representa self?
 
 - A. Clase padre siempre
-- B. Variable global
-- C. Instancia actual
-- D. Módulo externo
+- B. Módulo externo
+- C. Variable global
+- D. Instancia actual
 
 ??? success "Respuesta"
-    **C. Instancia actual**
+    **D. Instancia actual**
     self es el parámetro convencional que recibe la instancia en los métodos de instancia de Python.
 
 ### 48. ¿Qué es un método?
 
 - A. Sólo un dato
-- B. Una tabla
-- C. Una IP
-- D. Operación asociada a clase u objeto
+- B. Operación asociada a clase u objeto
+- C. Una tabla
+- D. Una IP
 
 ??? success "Respuesta"
-    **D. Operación asociada a clase u objeto**
+    **B. Operación asociada a clase u objeto**
     Un método define una operación asociada al objeto o a la clase, según su definición.
 
 ### 49. ¿Qué facilita la herencia?
 
-- A. Especialización y reutilización
-- B. Cifrado
-- C. Encaminamiento
-- D. Normalización
+- A. Normalización
+- B. Especialización y reutilización
+- C. Cifrado
+- D. Encaminamiento
 
 ??? success "Respuesta"
-    **A. Especialización y reutilización**
+    **B. Especialización y reutilización**
     La herencia permite especializar comportamientos y reutilizar código cuando existe una relación de tipo adecuada.
 
 ### 50. ¿Qué representa composición?
 
 - A. Es un
-- B. Tiene uno
-- C. Es igual siempre
-- D. No tiene relación
+- B. Es igual siempre
+- C. No tiene relación
+- D. Tiene uno
 
 ??? success "Respuesta"
-    **B. Tiene uno**
+    **D. Tiene uno**
     La composición expresa una relación todo-parte; el componente pertenece al objeto compuesto según su ciclo de vida.
 
 
@@ -610,57 +610,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 51. ¿Qué es un registro?
 
-- A. Columna
+- A. Fila
 - B. Índice
-- C. Fila
-- D. Servidor
+- C. Servidor
+- D. Columna
 
 ??? success "Respuesta"
-    **C. Fila**
+    **A. Fila**
     Una fila representa un registro; las columnas describen sus atributos.
 
 ### 52. ¿Qué identifica unívocamente una fila?
 
-- A. Cualquier campo
-- B. NULL
-- C. Nombre de tabla
-- D. Clave primaria
+- A. NULL
+- B. Cualquier campo
+- C. Clave primaria
+- D. Nombre de tabla
 
 ??? success "Respuesta"
-    **D. Clave primaria**
+    **C. Clave primaria**
     La clave primaria identifica cada fila de forma única y no admite valores nulos.
 
 ### 53. ¿Cómo se modela N:M?
 
-- A. Tabla intermedia
-- B. Eliminar claves
+- A. Eliminar claves
+- B. Duplicar toda la base
 - C. Una columna de texto única
-- D. Duplicar toda la base
+- D. Tabla intermedia
 
 ??? success "Respuesta"
-    **A. Tabla intermedia**
+    **D. Tabla intermedia**
     Una relación muchos a muchos requiere una tabla intermedia con claves foráneas hacia las entidades relacionadas.
 
 ### 54. ¿Qué es NULL?
 
-- A. Cero
-- B. Ausencia de valor conocido o aplicable
+- A. Ausencia de valor conocido o aplicable
+- B. Falso siempre
 - C. Cadena vacía
-- D. Falso siempre
+- D. Cero
 
 ??? success "Respuesta"
-    **B. Ausencia de valor conocido o aplicable**
+    **A. Ausencia de valor conocido o aplicable**
     NULL representa ausencia de valor conocido o aplicable; no equivale a cero ni a cadena vacía.
 
 ### 55. ¿Qué garantiza atomicidad?
 
-- A. Ordenación alfabética
-- B. Acceso público
-- C. Todo o nada en una transacción
-- D. Compresión
+- A. Compresión
+- B. Todo o nada en una transacción
+- C. Acceso público
+- D. Ordenación alfabética
 
 ??? success "Respuesta"
-    **C. Todo o nada en una transacción**
+    **B. Todo o nada en una transacción**
     La atomicidad hace que una transacción se aplique en su totalidad o no se aplique.
 
 
@@ -670,57 +670,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 56. ¿Qué instrucción consulta?
 
-- A. INSERT
-- B. UPDATE
-- C. DELETE
-- D. SELECT
+- A. SELECT
+- B. DELETE
+- C. INSERT
+- D. UPDATE
 
 ??? success "Respuesta"
-    **D. SELECT**
+    **A. SELECT**
     SELECT recupera datos de una o varias tablas, sin modificar por sí mismo las filas.
 
 ### 57. ¿Qué cláusula filtra grupos?
 
-- A. HAVING
-- B. WHERE
-- C. ORDER BY
-- D. FROM
+- A. ORDER BY
+- B. FROM
+- C. HAVING
+- D. WHERE
 
 ??? success "Respuesta"
-    **A. HAVING**
+    **C. HAVING**
     HAVING filtra grupos después de la agregación; WHERE limita filas antes de agrupar.
 
 ### 58. ¿Cómo se comprueba NULL?
 
-- A. = NULL
-- B. IS NULL
-- C. LIKE NULL
-- D. IN NULL siempre
+- A. IS NULL
+- B. IN NULL siempre
+- C. = NULL
+- D. LIKE NULL
 
 ??? success "Respuesta"
-    **B. IS NULL**
+    **A. IS NULL**
     IS NULL comprueba si un valor es nulo; la comparación mediante = NULL no es equivalente.
 
 ### 59. ¿Qué hace UPDATE sin WHERE?
 
-- A. No modificar nada
-- B. Eliminar tabla
-- C. Modificar todas las filas
-- D. Crear índice
+- A. Modificar todas las filas
+- B. Crear índice
+- C. No modificar nada
+- D. Eliminar tabla
 
 ??? success "Respuesta"
-    **C. Modificar todas las filas**
+    **A. Modificar todas las filas**
     Sin WHERE, UPDATE afecta a todas las filas de la tabla seleccionada, salvo restricciones o condiciones adicionales.
 
 ### 60. ¿Qué JOIN conserva todas las filas de la izquierda?
 
-- A. INNER JOIN
-- B. CROSS JOIN
-- C. RIGHT JOIN
-- D. LEFT JOIN
+- A. LEFT JOIN
+- B. INNER JOIN
+- C. CROSS JOIN
+- D. RIGHT JOIN
 
 ??? success "Respuesta"
-    **D. LEFT JOIN**
+    **A. LEFT JOIN**
     LEFT JOIN conserva las filas de la tabla izquierda y añade NULL en columnas derechas sin coincidencia.
 
 
@@ -731,9 +731,9 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ### 61. ¿Qué atributo indica destino de enlace?
 
 - A. href
-- B. src
+- B. lang
 - C. alt
-- D. lang
+- D. src
 
 ??? success "Respuesta"
     **A. href**
@@ -741,19 +741,19 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 62. ¿Qué define CSS?
 
-- A. Base de datos
-- B. Presentación
-- C. Acolo IP
+- A. Presentación
+- B. Acolo IP
+- C. Base de datos
 - D. Firma digital
 
 ??? success "Respuesta"
-    **B. Presentación**
+    **A. Presentación**
     CSS define la presentación visual, disposición y adaptación de los elementos.
 
 ### 63. ¿Qué selector identifica un id?
 
-- A. .nombre
-- B. nombre()
+- A. nombre()
+- B. .nombre
 - C. #nombre
 - D. @nombre
 
@@ -763,9 +763,9 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 64. ¿Qué significa HTTP 404?
 
-- A. Acceso prohibido
-- B. Éxito
-- C. Redirección permanente
+- A. Éxito
+- B. Redirección permanente
+- C. Acceso prohibido
 - D. Recurso no encontrado
 
 ??? success "Respuesta"
@@ -774,13 +774,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 65. ¿Qué aporta el atributo alt de HTML?
 
-- A. Alternativa textual
-- B. Color
-- C. Puerto
+- A. Puerto
+- B. Alternativa textual
+- C. Color
 - D. Contraseña
 
 ??? success "Respuesta"
-    **A. Alternativa textual**
+    **B. Alternativa textual**
     alt proporciona un equivalente textual de las imágenes informativas; las decorativas suelen usar alt vacío.
 
 
@@ -790,43 +790,43 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 66. ¿Qué describe un requisito funcional?
 
-- A. Sólo rendimiento
-- B. Comportamiento del sistema
-- C. Sólo color
-- D. Sólo coste
+- A. Sólo color
+- B. Sólo coste
+- C. Sólo rendimiento
+- D. Comportamiento del sistema
 
 ??? success "Respuesta"
-    **B. Comportamiento del sistema**
+    **D. Comportamiento del sistema**
     Un requisito funcional describe las operaciones o resultados que debe ofrecer el sistema.
 
 ### 67. ¿Qué prueba una prueba unitaria?
 
-- A. Toda la red mundial
-- B. Contrato laboral
-- C. Unidad de código
-- D. Hardware exclusivamente
+- A. Contrato laboral
+- B. Unidad de código
+- C. Hardware exclusivamente
+- D. Toda la red mundial
 
 ??? success "Respuesta"
-    **C. Unidad de código**
+    **B. Unidad de código**
     Una prueba unitaria verifica una unidad delimitada del programa.
 
 ### 68. ¿Qué es refactorizar?
 
 - A. Eliminar pruebas
-- B. Cambiar todos los requisitos
-- C. Publicar secretos
-- D. Mejorar estructura sin cambiar comportamiento observable
+- B. Publicar secretos
+- C. Mejorar estructura sin cambiar comportamiento observable
+- D. Cambiar todos los requisitos
 
 ??? success "Respuesta"
-    **D. Mejorar estructura sin cambiar comportamiento observable**
+    **C. Mejorar estructura sin cambiar comportamiento observable**
     Refactorizar modifica la estructura interna para mejorar mantenibilidad sin cambiar el comportamiento observable.
 
 ### 69. ¿Qué registra Git?
 
 - A. Versiones del código
 - B. Sólo temperaturas
-- C. Direcciones MAC
-- D. Sesiones SMTP
+- C. Sesiones SMTP
+- D. Direcciones MAC
 
 ??? success "Respuesta"
     **A. Versiones del código**
@@ -834,10 +834,10 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 70. ¿Qué verifica una prueba de aceptación?
 
-- A. Solo sintaxis
+- A. Sólo RAM
 - B. Adecuación a los requisitos acordados
-- C. Sólo RAM
-- D. Sólo DNS
+- C. Sólo DNS
+- D. Solo sintaxis
 
 ??? success "Respuesta"
     **B. Adecuación a los requisitos acordados**
@@ -850,13 +850,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 71. ¿Qué garantiza la confidencialidad?
 
-- A. Velocidad
-- B. Capacidad
-- C. Acceso autorizado
-- D. Formato
+- A. Acceso autorizado
+- B. Formato
+- C. Velocidad
+- D. Capacidad
 
 ??? success "Respuesta"
-    **C. Acceso autorizado**
+    **A. Acceso autorizado**
     La confidencialidad limita el acceso a entidades autorizadas.
 
 ### 72. ¿Qué garantiza la integridad?
@@ -872,20 +872,20 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 73. ¿Qué es ransomware?
 
-- A. Malware que bloquea o cifra para extorsionar
-- B. Protocolo web
-- C. Sistema de copias
+- A. Sistema de copias
+- B. Malware que bloquea o cifra para extorsionar
+- C. Protocolo web
 - D. Controlador
 
 ??? success "Respuesta"
-    **A. Malware que bloquea o cifra para extorsionar**
+    **B. Malware que bloquea o cifra para extorsionar**
     El ransomware busca extorsionar mediante bloqueo, cifrado, amenaza de divulgación u otras técnicas.
 
 ### 74. ¿Qué es MFA?
 
-- A. Dos contraseñas siempre
+- A. Dos usuarios
 - B. Autenticación con factores de categorías diferentes
-- C. Dos usuarios
+- C. Dos contraseñas siempre
 - D. Dos monitores
 
 ??? success "Respuesta"
@@ -894,13 +894,13 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 75. ¿Qué hacer ante phishing?
 
-- A. Introducir credenciales
-- B. Reenviar a todos
-- C. Verificar por canal independiente y comunicar
+- A. Reenviar a todos
+- B. Verificar por canal independiente y comunicar
+- C. Introducir credenciales
 - D. Abrir adjuntos
 
 ??? success "Respuesta"
-    **C. Verificar por canal independiente y comunicar**
+    **B. Verificar por canal independiente y comunicar**
     Un canal independiente y conocido permite comprobar la autenticidad sin utilizar los enlaces sospechosos.
 
 
@@ -910,57 +910,57 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 76. ¿Qué artículo regula principios?
 
-- A. 6
-- B. 9
-- C. 33
-- D. 5
+- A. 33
+- B. 5
+- C. 6
+- D. 9
 
 ??? success "Respuesta"
-    **D. 5**
+    **B. 5**
     El artículo 5 del RGPD enumera los principios aplicables al tratamiento de datos personales.
 
 ### 77. ¿Qué artículo regula categorías especiales?
 
-- A. 9
-- B. 5
-- C. 15
-- D. 37
+- A. 5
+- B. 9
+- C. 37
+- D. 15
 
 ??? success "Respuesta"
-    **A. 9**
+    **B. 9**
     El artículo 9 del RGPD establece las categorías especiales y las condiciones de su tratamiento.
 
 ### 78. ¿Cuál es el plazo general para responder al ejercicio de derechos del RGPD?
 
 - A. 72 horas
-- B. Un mes
+- B. Un año
 - C. Diez días
-- D. Un año
+- D. Un mes
 
 ??? success "Respuesta"
-    **B. Un mes**
+    **D. Un mes**
     El artículo 12.3 del RGPD establece un mes desde la recepción; puede ampliarse dos meses en condiciones justificadas avisando dentro del primer mes.
 
 ### 79. ¿Cuál es el plazo general para notificar a la autoridad una brecha de datos personales, cuando es obligatorio?
 
-- A. Un mes
-- B. Dos años
-- C. 72 horas si es posible
-- D. Diez días
+- A. Diez días
+- B. 72 horas si es posible
+- C. Dos años
+- D. Un mes
 
 ??? success "Respuesta"
-    **C. 72 horas si es posible**
+    **B. 72 horas si es posible**
     El artículo 33 exige notificación sin dilación indebida y, si es posible, dentro de 72 horas desde que se conoce la brecha cuando existe obligación de notificar.
 
 ### 80. ¿Quién determina fines y medios?
 
-- A. Encargado siempre
-- B. Usuario cualquiera
-- C. Autoridad de control
-- D. Responsable
+- A. Responsable
+- B. Autoridad de control
+- C. Usuario cualquiera
+- D. Encargado siempre
 
 ??? success "Respuesta"
-    **D. Responsable**
+    **A. Responsable**
     El responsable del tratamiento determina los fines y los medios del tratamiento.
 
 
@@ -970,27 +970,16 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 81. ¿Qué decreto regula ENS?
 
-- A. 311/2022
-- B. 4/2010
-- C. 203/2021
-- D. 3/2018
+- A. 3/2018
+- B. 311/2022
+- C. 4/2010
+- D. 203/2021
 
 ??? success "Respuesta"
-    **A. 311/2022**
+    **B. 311/2022**
     El Real Decreto 311/2022 regula el Esquema Nacional de Seguridad.
 
 ### 82. ¿Qué anexo categoriza?
-
-- A. II
-- B. I
-- C. III
-- D. IV
-
-??? success "Respuesta"
-    **B. I**
-    El anexo I define las categorías de los sistemas según las dimensiones de seguridad.
-
-### 83. ¿Qué anexo contiene medidas?
 
 - A. I
 - B. III
@@ -998,29 +987,40 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 - D. IV
 
 ??? success "Respuesta"
-    **C. II**
+    **A. I**
+    El anexo I define las categorías de los sistemas según las dimensiones de seguridad.
+
+### 83. ¿Qué anexo contiene medidas?
+
+- A. II
+- B. III
+- C. I
+- D. IV
+
+??? success "Respuesta"
+    **A. II**
     El anexo II contiene las medidas de seguridad del ENS.
 
 ### 84. ¿Una dimensión alta implica categoría?
 
-- A. Media
-- B. Básica
-- C. Media aritmética
-- D. Alta
+- A. Media aritmética
+- B. Media
+- C. Alta
+- D. Básica
 
 ??? success "Respuesta"
-    **D. Alta**
+    **C. Alta**
     Una dimensión de seguridad de nivel alto determina categoría alta del sistema.
 
 ### 85. ¿Con qué frecuencia ordinaria se auditan los sistemas ENS de categoría media o alta?
 
-- A. Al menos cada dos años
-- B. Cada diez años
-- C. Nunca
-- D. Cada mes
+- A. Nunca
+- B. Al menos cada dos años
+- C. Cada mes
+- D. Cada diez años
 
 ??? success "Respuesta"
-    **A. Al menos cada dos años**
+    **B. Al menos cada dos años**
     El artículo 31 y el anexo III prevén auditoría ordinaria al menos cada dos años para sistemas de categoría media y alta, con matices legales en casos de fuerza mayor.
 
 
@@ -1030,10 +1030,10 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 86. ¿Qué es SARA?
 
-- A. Base de datos universal
+- A. Editor HTML
 - B. Infraestructura de comunicaciones administrativas
-- C. Editor HTML
-- D. Antivirus
+- C. Antivirus
+- D. Base de datos universal
 
 ??? success "Respuesta"
     **B. Infraestructura de comunicaciones administrativas**
@@ -1041,10 +1041,10 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 87. ¿Qué hace SIR?
 
-- A. Valida firmas
-- B. Asignar IP
+- A. Asignar IP
+- B. Cifra discos
 - C. Intercambio de asientos registrales
-- D. Cifra discos
+- D. Valida firmas
 
 ??? success "Respuesta"
     **C. Intercambio de asientos registrales**
@@ -1063,24 +1063,24 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 ### 89. ¿Qué identifica DIR3?
 
-- A. Unidades y oficinas
+- A. Contraseñas
 - B. Discos
-- C. Contraseñas
-- D. Puertos TCP
+- C. Puertos TCP
+- D. Unidades y oficinas
 
 ??? success "Respuesta"
-    **A. Unidades y oficinas**
+    **D. Unidades y oficinas**
     DIR3 proporciona códigos comunes de unidades orgánicas, organismos y oficinas.
 
 ### 90. ¿Qué plazo de rechazo de notificación electrónica obligatoria o escogida sin acceso?
 
-- A. Diez días hábiles
-- B. Diez días naturales
+- A. Un mes
+- B. Diez días hábiles
 - C. 72 horas
-- D. Un mes
+- D. Diez días naturales
 
 ??? success "Respuesta"
-    **B. Diez días naturales**
+    **D. Diez días naturales**
     El artículo 43.2 de la Ley 39/2015 prevé el rechazo tras diez días naturales desde la puesta a disposición sin acceso cuando la notificación electrónica es obligatoria o elegida expresamente.
 
 

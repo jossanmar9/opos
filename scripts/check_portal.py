@@ -73,3 +73,7 @@ cas_inventory=[x for x in prep['inventory'] if x['topic'].startswith('cas-')]
 assert len(cas_inventory)==18 and all(x.get('official_reference',{}).get('sections') for x in cas_inventory)
 assert 'Cotejo de las bases de Castellón' in (SITE/'control-calidad/index.html').read_text()
 print('Castellón: 18 referencias de páginas y apartados del manual comprobadas.')
+
+# Comprueba también el origen de las soluciones y las muestras de código.
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT/'castellon-2026/scripts/check_material.py')], check=True)

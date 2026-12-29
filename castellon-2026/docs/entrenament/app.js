@@ -1,6 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id),show=(id,on=true)=>$(id).hidden=!on,txt=(id,s)=>$(id).textContent=s;
 const make=(tag,cls,s)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(s!==undefined)a.textContent=s;return a},choice=(s,v,l)=>s.append(new Option(l,v));
+function appendSolution(container, value){
+  const sections=value.split(/^\s*(?:~~~|```)\w*\s*$/m);
+  sections.forEach((section,i)=>{
+    if(!section.trim())return;
+    if(i%2){const el=make('pre','solution-code'); el.append(make('code','',section.replace(/^\n|\n$/g,'')));container.append(el);}
+    else container.append(make('p','',section.trim()));
+  });
+}
 const KEY='opos-castello-v1';let db,mode='test',s=null,tick=null,st={history:[],missed:{}};
 function get(k){try{return localStorage.getItem(k)}catch{return null}}function put(k,v){try{localStorage.setItem(k,v)}catch{}}
 try{let x=JSON.parse(get(KEY)||'null');if(x?.history&&x?.missed)st=x}catch{}
@@ -31,7 +39,7 @@ $('prev').onclick=()=>{if(s.i>0){s.i--;render()}};$('next').onclick=()=>{if(s.i<
 function stat(label,value){let a=make('article');a.append(make('span','',label),make('strong','',value));$('score').append(a)}
 function finish(auto=false){if(!s||s.done)return;if(!auto&&!confirm('¿Finalizar la sesión y consultar las soluciones?'))return;s.done=true;clearInterval(tick);show('quiz',false);show('result');txt('result-title',s.title);$('review-list').replaceChildren();$('score').replaceChildren();let test=s.type==='test',correct=0,wrong=0,blank=0;
  s.items.forEach((q,i)=>{let a=s.answers[i],c=make('article','review-card');c.append(make('h3','',(i+1)+'. '+q.q));if(test){let ok=a===q.correct;if(q.topic){const key='cas-'+q.topic;const stat=(st.topicStats??={})[key]??={total:0,correct:0};stat.total++;if(ok)stat.correct++}if(ok){correct++;delete st.missed[q.id]}else if(a===null)blank++;else{wrong++;st.missed[q.id]=q}c.append(make('p',ok?'right':'wrong-text','Tu respuesta: '+(a===null?'En blanco':q.options[a])),make('p','right','Correcta: '+q.options[q.correct]),make('p','',q.a))}
- else {c.append(make('strong','','Tu respuesta'),make('pre','',a||'En blanco'),make('strong','right','Respuesta orientativa'),make('p','',q.a));if(s.type==='exam'){let wrap=make('div','score-input'),label=make('label','','Autoevalúa este apartado (0–'+q.points+')'),inp=make('input');inp.type='number';inp.min='0';inp.max=q.points;inp.step='0.25';inp.id='grade-'+i;label.htmlFor=inp.id;inp.oninput=()=>{let v=inp.value===''?null:Number(inp.value);s.scores[i]=v!==null&&v>=0&&v<=q.points?v:null;examScore()};wrap.append(label,inp);c.append(wrap)}}
+ else {c.append(make('strong','','Tu respuesta'),make('pre','',a||'En blanco'),make('strong','right','Respuesta orientativa'));appendSolution(c,q.a);if(s.type==='exam'){let wrap=make('div','score-input'),label=make('label','','Autoevalúa este apartado (0–'+q.points+')'),inp=make('input');inp.type='number';inp.min='0';inp.max=q.points;inp.step='0.25';inp.id='grade-'+i;label.htmlFor=inp.id;inp.oninput=()=>{let v=inp.value===''?null:Number(inp.value);s.scores[i]=v!==null&&v>=0&&v<=q.points?v:null;examScore()};wrap.append(label,inp);c.append(wrap)}}
  if(q.topic){let link=make('a','','Consultar teoría');link.href='../temes/'+String(q.topic).padStart(2,'0')+'/';c.append(link)}$('review-list').append(c)});
  show('save-score',s.type==='exam');if(test){stat('Aciertos',correct+'/'+s.items.length);stat('Errores / en blanco',wrong+'/'+blank);stat('Porcentaje',Math.round(correct/s.items.length*100)+' %');txt('score-note','Evaluación de repaso sin penalización oficial confirmada.');st.history.unshift({title:s.title,type:'test',date:Date.now(),correct,total:s.items.length});save();history()}else if(s.type==='exam'){examScore();txt('score-note','Lee la rúbrica y asigna manualmente los puntos de cada apartado. Nota orientativa, no corrección automática.')}else{stat('Contestadas',s.answers.filter(isAnswered).length+'/'+s.items.length);stat('Modalidad','Escrita');stat('Corrección','Manual');txt('score-note','Compara la respuesta con la solución y consulta la teoría.');st.history.unshift({title:s.title,type:s.type,date:Date.now(),score:null});save();history()}window.scrollTo(0,0)}
 function examScore(){let n=s.scores.filter(x=>x!==null).length,score=s.scores.reduce((a,b)=>a+(b||0),0);$('score').replaceChildren();stat('Apartados valorados',n+'/'+s.items.length);stat('Nota orientativa',score.toFixed(2)+' / 10');stat('Resultado',n!==s.items.length?'Pendiente':score>=5?'≥ 5 puntos':'< 5 puntos');$('save-score').disabled=n!==s.items.length||s.saved}

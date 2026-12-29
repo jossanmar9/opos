@@ -1,5 +1,6 @@
 """Genera los PDF de temario y práctica. Requiere ReportLab y DejaVu Sans."""
 import argparse
+import re
 from pathlib import Path
 from html import escape
 from reportlab.lib.pagesizes import A4
@@ -9,6 +10,7 @@ from reportlab.platypus import Paragraph, Spacer, PageBreak, KeepTogether, Table
 from reportlab.platypus.tableofcontents import TableOfContents
 from pdf_layout import StudyDoc,body,para,STYLE,MARGIN,NAVY,TEAL,GRAY,furniture,WIDTH
 from build_data import ROOT,GROUPS,load
+from reportlab.platypus import Preformatted
 OUT=ROOT/'pdf'
 OUT.mkdir(exist_ok=True)
 P=lambda s,style:Paragraph(escape(str(s)),STYLE[style] if isinstance(style,str) else style)
@@ -43,15 +45,30 @@ def render(name,title,subtitle,sections):
     doc=StudyDoc(str(OUT/name),pagesize=A4,leftMargin=MARGIN,rightMargin=MARGIN,topMargin=55,bottomMargin=49,title=title,author='Oposiciones Informática Castellón')
     doc.multiBuild(story,onFirstPage=furniture,onLaterPages=furniture)
     print(name,flush=True)
+def exercise_text(text, style):
+    """Mantiene los saltos y la indentación de los enunciados y soluciones."""
+    flowables = []
+    for i, part in enumerate(re.split(r'^ {0,3}(?:~~~|```)\w*\s*$',
+                                      text, flags=re.M)):
+        if not part.strip():
+            continue
+        if i % 2:
+            flowables.append(Preformatted(part.strip('\n'), STYLE['code'],
+                                           maxLineLength=78, splitChars=' /,;'))
+        else:
+            for paragraph in re.split(r'\n\s*\n', part.strip()):
+                flowables.append(P(paragraph, style))
+    return flowables
+
 def questions(items,answers):
     out=[]
     for i,x in enumerate(items,1):
-        block=[P(f'{i}. {x["q"]}',qstyle)]
+        block=exercise_text(f'{i}. {x["q"]}',qstyle)
         if 'options' in x:
             if answers:block.append(P(f'Respuesta: {"ABCD"[x["correct"]]}. {x["options"][x["correct"]]}',astyle))
             else:block.extend(P(f'{l}) {v}',ostyle) for l,v in zip('ABCD',x['options']))
         if answers:
-            block.append(P(x['a'],astyle));block.append(P('Fuente: '+x.get('source','Material propio')+' · '+x['id'],'source'))
+            block.extend(exercise_text(x['a'],astyle));block.append(P('Fuente: '+x.get('source','Material propio')+' · '+x['id'],'source'))
         elif 'options' not in x:
             block.append(P('Espacio para la respuesta (continúa en otra hoja si es necesario).', 'source'))
             block.append(Spacer(1,37))
@@ -88,7 +105,7 @@ def main():
             chapter=[P(e['title'],'chapter'),P('90 minutos · 10 puntos · Rúbrica orientativa; no es un examen oficial.','source'),P(e['context'],astyle)]
             for j,x in enumerate(e['tasks'],1):
                 chapter.append(P(f'{j}. {x["q"]} ({x["points"]} puntos)',qstyle))
-                if ans:chapter.append(P(x['a'],astyle))
+                if ans:chapter.extend(exercise_text(x['a'],astyle))
                 else:chapter.append(Spacer(1,55))
             ss.append(chapter)
         render(f'Castello_Simulacres_{suffix}.pdf','10 simulacros escritos',f'40 apartados · {label_suffix}',ss)

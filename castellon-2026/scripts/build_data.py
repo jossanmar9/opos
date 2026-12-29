@@ -1,10 +1,24 @@
 """Construye los datos de práctica desde el Markdown del repositorio."""
 from pathlib import Path
 import re, json, random
+from textwrap import dedent
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
 GROUPS=[('Sistemas informáticos',[1,2,3,4]),('Productividad y soporte',[5,6,7]),('Programación',[8,9,10]),('Bases de datos',[11,12]),('Web y aplicaciones',[13,14]),('Seguridad y Administración',[15,16,17,18])]
-def plain(s):return re.sub(r'\n[ \t]+','\n',s.strip())
+def admonitions(text, kind):
+    # Las líneas vacías dentro de un bloque y la sangría del código forman parte de la solución.
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r'\?\?\? '+kind+r' "([^"]+)"\s*', line)
+        if not m:
+            continue
+        chunk = []
+        for following in lines[i+1:]:
+            if following.strip() and not following.startswith(('    ', '\t')):
+                break
+            chunk.append(following)
+        yield m.group(1), dedent('\n'.join(chunk)).strip()
+
 def get_sections(p,topic=None):
     text=p.read_text()
     for chunk in re.split(r'^## ',text,flags=re.M)[1:]:
@@ -13,8 +27,7 @@ def get_sections(p,topic=None):
         for m in re.finditer(r'^### (\d+)\. (.+?)\n(.*?)(?=^### |\Z)',chunk,re.M|re.S):
             yield t,m.group(1),m.group(2).strip(),m.group(3).strip(),p
 def answer(text):
-    m=re.search(r'^\?\?\? success "[^"]+"\s*\n((?:[ \t]+[^\n]*\n?)+)',text,re.M)
-    return plain(m.group(1)) if m else ''
+    return next((body for _, body in admonitions(text, 'success')), '')
 def load():
     topics={n:re.match(r'^# (.+)',(DOCS/'temes'/f'{n:02}.md').read_text()).group(1) for n in range(1,19)}
     bank=[];opens=[];cases=[];seen=set();rng=random.Random(372026)
@@ -33,6 +46,7 @@ def load():
             key=re.search(r'^(?:\*\*)?([ABCD])\.',a)
             if len(opts)!=4 or not key or len(set(v for _,v in opts))!=4:raise ValueError((p,no,q,opts,a))
             correct=key.group(1);o=[v for _,v in opts];keytext=o['ABCD'.index(correct)]
+            assert a.splitlines()[0] == f'**{correct}. {keytext}**', (p,no,a,keytext)
             explanation = re.sub(r'^\*\*[ABCD]\. .+?\*\*\s*', '', a, count=1).strip()
             add(dict(id=f'{prefix}-{t}-{no}',topic=t,q=q,options=o,correct='ABCD'.index(correct),a=explanation or f'Respuesta: {keytext}. Consulta la teoría del tema para la justificación.',source=path.relative_to(DOCS).as_posix(),edition='existente'))
     for t,no,q,rest,path in get_sections(DOCS/'practica/desenrotllament.md'):
@@ -45,8 +59,8 @@ def load():
             add(dict(id=f'N-{t}-{i}',topic=t,q=q,options=o,correct=o.index(c),a=a,source=f'temes/{t:02}.md',edition='nueva'))
     for t in range(1,19):
         p=DOCS/'temes'/f'{t:02}.md';s=p.read_text()
-        for i,m in enumerate(re.finditer(r'^\?\?\? question "([^"]+)"\s*\n((?:[ \t]+[^\n]*\n?)+)',s,re.M),1):
-            q=re.sub(r'^\d+\.\s*','',m.group(1));a=plain(m.group(2))
+        for i,(heading,a) in enumerate(admonitions(s, 'question'),1):
+            q=re.sub(r'^\d+\.\s*','',heading)
             opens.append(dict(id=f'A-{t}-{i}',topic=t,q=q,a=a,source=p.relative_to(DOCS).as_posix()))
         for i,m in enumerate(re.finditer(r'^### ((?:Caso|Cas) \d+\.[^\n]+)\n(.*?)(?=^#{1,3} |\Z)',s,re.M|re.S),1):
             title,rest=m.groups();a=answer(rest)

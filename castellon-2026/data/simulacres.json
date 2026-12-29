@@ -5,22 +5,22 @@
     "tasks": [
       {
         "q": "Explica la diferencia entre RAM, SSD y HDD y justifica una decisión de renovación basada en evidencias.",
-        "a": "RAM volátil; SSD/HDD persistentes; SSD menor latencia habitual. Comprobar carga, paginación, estado del disco y compatibilidad. No atribuir el problema solo a la CPU.",
+        "a": "RAM volátil; SSD/HDD persistentes; SSD menor latencia habitual. Comprobar carga, paginación, estado del disco y compatibilidad. No atribuir el problema solo a la CPU.\n\nRúbrica orientativa: 0,5 RAM; 0,5 almacenamiento y latencias; 1 diagnóstico basado en evidencia.",
         "points": 2
       },
       {
         "q": "Redacta el procedimiento de sustitución, de la preparación a la recuperación.",
-        "a": "Inventario y autorización; copia recuperable, protección de datos y claves si aplica; instalación autorizada con UEFI y drivers; actualizaciones, cifrado y políticas; restauración verificada; documentar baja del disco antiguo.",
+        "a": "Inventario y autorización; copia recuperable, protección de datos y claves si aplica; instalación autorizada con UEFI y drivers; actualizaciones, cifrado y políticas; restauración verificada; documentar baja del disco antiguo.\n\nRúbrica orientativa: 1 inventario, autorización y copia; 1 instalación, controladores y seguridad; 1 comprobación y documentación.",
         "points": 3
       },
       {
         "q": "Planifica el diagnóstico si la usuaria puede abrir sesión pero no el recurso compartido.",
-        "a": "Determinar alcance; IP/DNS/ruta y puerto SMB; identidad, grupos y permisos efectivos; escalar al responsable; no dar administrador ni compartir credenciales.",
+        "a": "Determinar alcance; IP/DNS/ruta y puerto SMB; identidad, grupos y permisos efectivos; escalar al responsable; no dar administrador ni compartir credenciales.\n\nRúbrica orientativa: 1 alcance y conectividad; 1 identidad y permisos; 1 resolución autorizada y verificación.",
         "points": 3
       },
       {
         "q": "Indica pruebas de aceptación e información de tique.",
-        "a": "Validar aplicaciones, documentos, impresión de prueba, escáner, red y acceso con cuenta ordinaria. Registrar activo, pruebas, resultado, incidencias y aceptación, sin secretos.",
+        "a": "Validar aplicaciones, documentos, impresión de prueba, escáner, red y acceso con cuenta ordinaria. Registrar activo, pruebas, resultado, incidencias y aceptación, sin secretos.\n\nRúbrica orientativa: 1 pruebas funcionales; 1 registro, aceptación y ausencia de secretos.",
         "points": 2
       }
     ]
@@ -31,48 +31,48 @@
     "tasks": [
       {
         "q": "Calcula red, broadcast, rango convencional y número de hosts. Detecta el error.",
-        "a": "Red 192.168.22.64; broadcast 192.168.22.127; hosts utilizables .65–.126, 62 en total. La puerta de enlace .1 no pertenece a la subred; la documentada .65 sí.",
+        "a": "Red 192.168.22.64; broadcast 192.168.22.127; hosts utilizables .65–.126, 62 en total. La puerta de enlace .1 no pertenece a la subred; la documentada .65 sí.\n\nRúbrica orientativa: 1 red y difusión; 1 rango y número de hosts; 1 puerta de enlace incorrecta justificada.",
         "points": 3
       },
       {
         "q": "Explica el papel de DHCP, DNS, puerta de enlace y switch y propone pruebas en orden.",
-        "a": "DHCP configura IP; DNS resuelve nombres; puerta de enlace encamina a otras redes; switch reenvía tramas. ipconfig /all, enlace, IP, puerta de enlace, resolución y Test-NetConnection en el puerto del servicio.",
+        "a": "DHCP configura IP; DNS resuelve nombres; puerta de enlace encamina a otras redes; switch reenvía tramas. ipconfig /all, enlace, IP, puerta de enlace, resolución y Test-NetConnection en el puerto del servicio.\n\nRúbrica orientativa: 1 funciones de DHCP/DNS; 1 puerta de enlace/switch; 1 pruebas en orden.",
         "points": 3
       },
       {
         "q": "¿Cómo solucionarías y validarías sin causar conflictos de IP?",
-        "a": "Comprobar origen de configuración y plano; restaurar DHCP o valor autorizado, no inventar IP; probar LAN, puerta de enlace, DNS y aplicación, registrar resultado.",
+        "a": "Comprobar origen de configuración y plano; restaurar DHCP o valor autorizado, no inventar IP; probar LAN, puerta de enlace, DNS y aplicación, registrar resultado.\n\nRúbrica orientativa: 1 cambio autorizado sin conflictos; 1 validación de conectividad y servicio.",
         "points": 2
       },
       {
         "q": "¿Cómo priorizas y documentas los dos tickets?",
-        "a": "Valorar impacto y urgencia, confirmar alcance de cada fallo, agrupar si relación demostrada, informar y validar antes de cerrar. No inventar SLA.",
+        "a": "Valorar impacto y urgencia, confirmar alcance de cada fallo, agrupar si relación demostrada, informar y validar antes de cerrar. No inventar SLA.\n\nRúbrica orientativa: 1 impacto/urgencia y alcance; 1 registro y comunicación.",
         "points": 2
       }
     ]
   },
   {
     "title": "3. Recuperación de un directorio de documentos",
-    "context": "Copia completa domingo 22 h; incrementales lunes y martes 22 h. Miércoles a las 10 h se pierde el directorio. RPO 4 h, RTO 3 h. Se recupera martes a las 22 h en 2 h después de la incidencia. El servicio trata datos personales.",
+    "context": "Copia completa domingo 22 h; incrementales lunes y martes 22 h. Miércoles a las 10 h se pierde el directorio. RPO 4 h, RTO 3 h. Se restaura el punto de recuperación del martes a las 22:00 y el servicio vuelve a estar operativo dos horas después de la incidencia. El servicio trata datos personales.",
     "tasks": [
       {
         "q": "Diferencia completa, incremental y diferencial, e indica la cadena de restauración.",
-        "a": "Completa todo; incremental: cambios desde la copia anterior necesaria; diferencial desde completa. Restaurar completa e incrementales lunes/martes en orden, si son válidos.",
+        "a": "Completa todo; incremental: cambios desde la copia anterior necesaria; diferencial desde completa. Restaurar completa e incrementales lunes/martes en orden, si son válidos.\n\nRúbrica orientativa: 1 diferencia entre tipos; 1 cadena de recuperación; 1 dependencias y comprobación de validez.",
         "points": 3
       },
       {
         "q": "Calcula pérdida temporal y verifica RPO y RTO.",
-        "a": "Miércoles 10:00 − martes 22:00 = 12 horas: supera el RPO de 4 horas. La recuperación de 2 horas cumple el RTO de 3 horas si incluye el retorno funcional del servicio.",
+        "a": "Miércoles 10:00 − martes 22:00 = 12 horas: supera el RPO de 4 horas. La recuperación de 2 horas cumple el RTO de 3 horas si incluye el retorno funcional del servicio.\n\nRúbrica orientativa: 1 cálculo y evaluación de RPO; 1 cálculo y evaluación de RTO.",
         "points": 2
       },
       {
         "q": "Propone una mejora de la política y verificación.",
-        "a": "Puntos recuperables al menos cada 4 h, monitorización y alertas, copias independientes y protegidas, retención, prueba funcional de restauración; considerar tiempo total.",
+        "a": "Puntos recuperables al menos cada 4 h, monitorización y alertas, copias independientes y protegidas, retención, prueba funcional de restauración; considerar tiempo total.\n\nRúbrica orientativa: 1 frecuencia y retención; 1 independencia y protección; 1 pruebas y monitorización.",
         "points": 3
       },
       {
         "q": "Describe controles de datos durante la recuperación.",
-        "a": "Autorización, recuperación temporal, limitar acceso y copia de secretos, preservar registros y validar permisos; informar canal interno si exposición.",
+        "a": "Autorización, recuperación temporal, limitar acceso y copia de secretos, preservar registros y validar permisos; informar canal interno si exposición.\n\nRúbrica orientativa: 1 autorización, minimización y permisos; 1 preservar registros y verificar.",
         "points": 2
       }
     ]
@@ -83,22 +83,22 @@
     "tasks": [
       {
         "q": "Explica una fórmula para el importe de la fila y descuento con referencia absoluta; calcula importes totales.",
-        "a": "Si C cantidad y D precio: =C2*D2 y =C2*D2*(1-$H$1), copiar filas. Bruto 600+176+520=1296; neto 1231,20.",
+        "a": "Si C cantidad y D precio: =C2*D2 y =C2*D2*(1-$H$1), copiar filas. Bruto 600+176+520=1296; neto 1231,20.\n\nRúbrica orientativa: 1 referencias y fórmula; 1 bruto correcto; 1 descuento y neto.",
         "points": 3
       },
       {
         "q": "Diseña controles sobre la hoja y un resumen por categoría.",
-        "a": "Tipos y formatos, validación de cantidad no negativa, diferenciar recuento de filas y suma de unidades, encabezamiento y filtros, verificar totales.",
+        "a": "Tipos y formatos, validación de cantidad no negativa, diferenciar recuento de filas y suma de unidades, encabezamiento y filtros, verificar totales.\n\nRúbrica orientativa: 1 validación, tipos y formato; 1 resumen distinguido y comprobación.",
         "points": 2
       },
       {
         "q": "Explica cómo elaborar un documento accesible y exportarlo.",
-        "a": "Estilos, títulos, tablas con encabezamiento, texto alternativo, orden de lectura y revisión de accesibilidad; comprobar PDF y metadatos.",
+        "a": "Estilos, títulos, tablas con encabezamiento, texto alternativo, orden de lectura y revisión de accesibilidad; comprobar PDF y metadatos.\n\nRúbrica orientativa: 1 estructura semántica y estilos; 1 alternativas textuales y lectura; 1 exportación verificada.",
         "points": 3
       },
       {
         "q": "¿Cómo configurarías la colaboración y el envío seguro?",
-        "a": "Una fuente de verdad, permisos mínimos lectura o edición, evitar enlace público, comprobar destinatarios y adjuntos, historial de versiones no sustituye la copia de seguridad.",
+        "a": "Una fuente de verdad, permisos mínimos lectura o edición, evitar enlace público, comprobar destinatarios y adjuntos, historial de versiones no sustituye la copia de seguridad.\n\nRúbrica orientativa: 1 acceso mínimo y versiones; 1 destinatarios, adjuntos y canal.",
         "points": 2
       }
     ]
@@ -109,22 +109,22 @@
     "tasks": [
       {
         "q": "Describe entradas, salidas, variables, condición y esquema del diagrama de flujo.",
-        "a": "Lista numérica, total válido, contador dentro de plazo y porcentaje. Inicio → inicializar → bucle → validar valor no negativo → condición h <= 4 → incrementar contadores → mostrar → fin. Si total es cero, evitar la división.",
+        "a": "Lista numérica, total válido, contador dentro de plazo y porcentaje. Inicio → inicializar → bucle → validar valor no negativo → condición h <= 4 → incrementar contadores → mostrar → fin. Si total es cero, evitar la división.\n\nRúbrica orientativa: 1 entradas/salidas; 1 variables y condiciones; 1 diagrama y lista vacía.",
         "points": 3
       },
       {
         "q": "Escribe pseudocódigo o Python con validación y tratamiento de lista vacía.",
-        "a": "total=0; dentro=0. Por cada h: si h<0, rechazar y continuar; total+=1; si h<=4: dentro+=1. Si total>0: porcentaje=100*dentro/total; si no, mostrar mensaje sin datos.",
+        "a": "total=0; dentro=0. Por cada h: si h<0, rechazar y continuar; total+=1; si h<=4: dentro+=1. Si total>0: porcentaje=100*dentro/total; si no, mostrar mensaje sin datos.\n\nRúbrica orientativa: 1 bucle y validación; 1 contador y cálculo; 1 tratamiento del total cero.",
         "points": 3
       },
       {
         "q": "Hacer seguimiento de los valores y calcular resultado.",
-        "a": "2,0,3 cumplen; 6,5 no. Total 5, dentro 3, porcentaje 60 %. Cero es válido según enunciado.",
+        "a": "2,0,3 cumplen; 6,5 no. Total 5, dentro 3, porcentaje 60 %. Cero es válido según enunciado.\n\nRúbrica orientativa: 1 recuento correcto; 1 porcentaje y traza.",
         "points": 2
       },
       {
         "q": "Propone pruebas de límite y documentación.",
-        "a": "Lista vacía, -1, 0, 4, 5, todos dentro de plazo y ninguno dentro de plazo. Indicar resultado esperado, unidades y política de valores no válidos.",
+        "a": "Lista vacía, -1, 0, 4, 5, todos dentro de plazo y ninguno dentro de plazo. Indicar resultado esperado, unidades y política de valores no válidos.\n\nRúbrica orientativa: 1 casos límite y lista vacía; 1 resultados esperados y documentación.",
         "points": 2
       }
     ]
@@ -135,22 +135,22 @@
     "tasks": [
       {
         "q": "Modela clases, atributos, métodos y relaciones.",
-        "a": "Clases Equipo, Prestamo y Usuario o Unidad; atributos id, estado y fechas. Equipo permite comprobar disponibilidad; Prestamo registra préstamo y devolución y mantiene referencias. Asociación, no herencia injustificada; validar transiciones.",
+        "a": "Clases Equipo, Prestamo y Usuario o Unidad; atributos id, estado y fechas. Equipo permite comprobar disponibilidad; Prestamo registra préstamo y devolución y mantiene referencias. Asociación, no herencia injustificada; validar transiciones.\n\nRúbrica orientativa: 1 clases y atributos; 1 métodos; 1 relaciones y reglas.",
         "points": 3
       },
       {
         "q": "Dibuja modelo relacional con llaves y cardinalidades.",
-        "a": "Equipo(id PK, serie UNIQUE,...), Usuario(id PK,...), Prestamo(id PK,equipo_id FK,usuario_id FK,alta,baja). Un equipo puede tener muchos préstamos históricos; una persona puede tener muchos préstamos.",
+        "a": "Equipo(id PK, serie UNIQUE,...), Usuario(id PK,...), Prestamo(id PK,equipo_id FK,usuario_id FK,alta,baja). Un equipo puede tener muchos préstamos históricos; una persona puede tener muchos préstamos.\n\nRúbrica orientativa: 1 entidades y PK; 1 FK; 1 cardinalidad e historial.",
         "points": 3
       },
       {
         "q": "¿Cómo garantizas coherencia cuando dos empleados intentan el mismo equipo?",
-        "a": "Autorizar, comprobar disponibilidad dentro de transacción y hacer restricción adecuada o bloqueo/serialización; revertir si falla; no confiar en botón desactivado.",
+        "a": "Autorizar, comprobar disponibilidad dentro de transacción y hacer restricción adecuada o bloqueo/serialización; revertir si falla; no confiar en botón desactivado.\n\nRúbrica orientativa: 1 control transaccional o restricción; 1 reversión y autorización.",
         "points": 2
       },
       {
         "q": "Define pruebas y criterios de aceptación.",
-        "a": "Préstamo correcto, equipo ocupado, id inexistente, acceso no autorizado, devolución, concurrencia; verificar estado y ausencia de duplicados.",
+        "a": "Préstamo correcto, equipo ocupado, id inexistente, acceso no autorizado, devolución, concurrencia; verificar estado y ausencia de duplicados.\n\nRúbrica orientativa: 1 casos ordinarios y negativos; 1 concurrencia y criterios verificables.",
         "points": 2
       }
     ]
@@ -161,22 +161,22 @@
     "tasks": [
       {
         "q": "Escribe SELECT de identificadores activos ordenados de forma descendente y el resultado.",
-        "a": "SELECT id FROM Equipo WHERE estado='activo' ORDER BY id DESC; resultado: 4, 3, 1.",
+        "a": "SELECT id FROM Equipo WHERE estado='activo' ORDER BY id DESC; resultado: 4, 3, 1.\n\nRúbrica orientativa: 1 consulta válida; 1 resultado y orden.",
         "points": 2
       },
       {
         "q": "Cuenta equipos activos por departamento, incluidos sin equipos; resultado.",
-        "a": "SELECT d.nombre, COUNT(e.id) FROM Departamento d LEFT JOIN Equipo e ON d.id=e.dept_id AND e.estado='activo' GROUP BY d.id,d.nombre ORDER BY d.id; Registro 1, Cultura 0, Soporte 2.",
+        "a": "SELECT d.nombre, COUNT(e.id) FROM Departamento d LEFT JOIN Equipo e ON d.id=e.dept_id AND e.estado='activo' GROUP BY d.id,d.nombre ORDER BY d.id; Registro 1, Cultura 0, Soporte 2.\n\nRúbrica orientativa: 1 LEFT JOIN; 1 filtro y COUNT apropiados; 1 resultados, incluidos ceros.",
         "points": 3
       },
       {
         "q": "Escribe INSERT para equipo 5 de Cultura y UPDATE para dar de baja equipo 4. Precauciones.",
-        "a": "INSERT INTO Equipo(id,dept_id,estado) VALUES(5,2,'activo'); UPDATE Equipo SET estado='baja' WHERE id=4; verificar claves, filtro, filas afectadas y usar transacción si ambas operaciones deben ser atómicas.",
+        "a": "INSERT INTO Equipo(id,dept_id,estado) VALUES(5,2,'activo'); UPDATE Equipo SET estado='baja' WHERE id=4; verificar claves, filtro, filas afectadas y usar transacción si ambas operaciones deben ser atómicas.\n\nRúbrica orientativa: 1 INSERT válido; 1 UPDATE con filtro; 1 comprobación y transacción.",
         "points": 3
       },
       {
         "q": "Explica la diferencia entre DELETE con y sin WHERE, y cómo prevenir la inyección SQL.",
-        "a": "Con WHERE se limitan las filas; sin WHERE se afectan todas las filas elegibles. SELECT previo, autorización, transacción y copia según riesgo; usar consultas parametrizadas en la aplicación.",
+        "a": "Con WHERE se limitan las filas; sin WHERE se afectan todas las filas elegibles. SELECT previo, autorización, transacción y copia según riesgo; usar consultas parametrizadas en la aplicación.\n\nRúbrica orientativa: 1 efecto con/sin filtro; 1 parametrización y controles.",
         "points": 2
       }
     ]
@@ -187,48 +187,48 @@
     "tasks": [
       {
         "q": "Esboza HTML semántico con formulario accesible.",
-        "a": "html lang, head title, main h1, form con action y method=\"GET\", label for=... coincidente id, input name, button; títulos jerárquicos y enlaces descriptivos.",
+        "a": "html lang, head title, main h1, form con action y method=\"GET\", label for=... coincidente id, input name, button; títulos jerárquicos y enlaces descriptivos.\n\nRúbrica orientativa: 1 estructura semántica y lang; 1 formulario con label/id/name; 1 accesibilidad.",
         "points": 3
       },
       {
         "q": "Explica el modelo de caja. Una caja content-box de 180 px, padding de 12 px a cada lado y borde de 2 px a cada lado: ¿qué ancho tiene sin margen?",
-        "a": "180+24+4=208 px sin margen. border-box incluye padding y borde dentro de width; el margen es externo.",
+        "a": "180+24+4=208 px sin margen. border-box incluye padding y borde dentro de width; el margen es externo.\n\nRúbrica orientativa: 1 cálculo 208 px; 1 interpretación de border-box y margen.",
         "points": 2
       },
       {
         "q": "Diagnostica CSS 404 y problema móvil.",
-        "a": "Comprobar ruta y mayúsculas, href relativo respecto al proyecto, respuesta HTTP; layout flexible, max-width, media queries, prueba zoom y teclado.",
+        "a": "Comprobar ruta y mayúsculas, href relativo respecto al proyecto, respuesta HTTP; layout flexible, max-width, media queries, prueba zoom y teclado.\n\nRúbrica orientativa: 1 diagnóstico de ruta 404; 1 diseño adaptable; 1 pruebas móvil y zoom.",
         "points": 3
       },
       {
         "q": "Indica validación y despliegue seguro.",
-        "a": "Validar HTML/accesibilidad, pruebas de rutas y navegadores, HTTPS, servidor valida entradas, no datos sensibles en URL, control versiones y reversión.",
+        "a": "Validar HTML/accesibilidad, pruebas de rutas y navegadores, HTTPS, servidor valida entradas, no datos sensibles en URL, control versiones y reversión.\n\nRúbrica orientativa: 1 validación, HTTPS y servidor; 1 control de cambios y reversión.",
         "points": 2
       }
     ]
   },
   {
     "title": "9. Phishing y datos personales",
-    "context": "Una trabajadora recibe correo que imita el acceso corporativo, introduciendo credenciales y aprobó una petición MFA. Posteriormente se detecta un acceso anómalo a una carpeta con documentos de atención social.",
+    "context": "Una trabajadora recibe correo que imita el acceso corporativo, introduce sus credenciales y aprueba una petición MFA. Posteriormente se detecta un acceso anómalo a una carpeta con documentos de atención social.",
     "tasks": [
       {
         "q": "Identifica amenaza, vulnerabilidad y dimensiones afectadas.",
-        "a": "Phishing y posible compromiso de credenciales; engaño/autorización inadecuada; confidencialidad, integridad potencial, trazabilidad y disponibilidad según alcance. No dar por confirmada una fuga.",
+        "a": "Phishing y posible compromiso de credenciales; engaño/autorización inadecuada; confidencialidad, integridad potencial, trazabilidad y disponibilidad según alcance. No dar por confirmada una fuga.\n\nRúbrica orientativa: 1 amenaza y vulnerabilidad; 1 dimensiones justificadas sin confundir sospecha con confirmación.",
         "points": 2
       },
       {
         "q": "Redacta la respuesta inicial del soporte y las medidas de recuperación.",
-        "a": "Comunicar canal seguridad, preservar mensaje y registros, contención según procedimiento, restablecimiento credencial y revocación sesiones autorizadas, revisar alcance, validar recuperación.",
+        "a": "Comunicar canal seguridad, preservar mensaje y registros, contención según procedimiento, restablecimiento credencial y revocación sesiones autorizadas, revisar alcance, validar recuperación.\n\nRúbrica orientativa: 1 comunicación y evidencias; 1 contención y credenciales; 1 recuperación validada.",
         "points": 3
       },
       {
         "q": "Aplica RGPD a posible violación y competencias de notificación.",
-        "a": "Minimización y confidencialidad; evaluar la posible violación. El responsable valora el riesgo y las obligaciones del art. 33 (sin dilación indebida y, de ser posible, dentro de 72 h cuando proceda) y art. 34 (alto riesgo y excepciones). El empleado avisa inmediatamente al canal establecido y al DPD según el procedimiento.",
+        "a": "Minimización y confidencialidad; evaluar la posible violación. El responsable valora el riesgo y las obligaciones del art. 33 (sin dilación indebida y, de ser posible, dentro de 72 h cuando proceda) y art. 34 (alto riesgo y excepciones). El empleado avisa inmediatamente al canal establecido y al DPD según el procedimiento.\n\nRúbrica orientativa: 1 documentación, responsable y evaluación; 1 artículo 33; 1 artículo 34 y canal interno.",
         "points": 3
       },
       {
         "q": "Relaciona con ENS y prevención futura.",
-        "a": "Gestión de riesgo, líneas de defensa, vigilancia y respuesta; mínimo privilegio, MFA, formación, monitorización, registro y revisión de medidas.",
+        "a": "Gestión de riesgo, líneas de defensa, vigilancia y respuesta; mínimo privilegio, MFA, formación, monitorización, registro y revisión de medidas.\n\nRúbrica orientativa: 1 principios ENS; 1 controles preventivos verificables.",
         "points": 2
       }
     ]
@@ -239,22 +239,22 @@
     "tasks": [
       {
         "q": "Define la Red SARA y diferencia SIR, PID, DIR3, Cl@ve y @firma.",
-        "a": "SARA conecta administraciones y servicios comunes; SIR intercambia asientos; PID consulta datos autorizados; DIR3 identifica unidades orgánicas y oficinas; Cl@ve identificación; @firma validación de certificados y firmas.",
+        "a": "SARA conecta administraciones y servicios comunes; SIR intercambia asientos; PID consulta datos autorizados; DIR3 identifica unidades orgánicas y oficinas; Cl@ve identificación; @firma validación de certificados y firmas.\n\nRúbrica orientativa: 1 Red SARA; 1 SIR/PID; 1 DIR3, Cl@ve y @firma.",
         "points": 3
       },
       {
         "q": "Diseña diagnóstico por capas para fallo de servicio y denegación.",
-        "a": "Alcance, ruta/conectividad autorizada, DNS/puerto, TLS/credencial, autorización, formato y regla de negocio. Denegación puede ser autorización a pesar de conectividad.",
+        "a": "Alcance, ruta/conectividad autorizada, DNS/puerto, TLS/credencial, autorización, formato y regla de negocio. Denegación puede ser autorización a pesar de conectividad.\n\nRúbrica orientativa: 1 conectividad y alcance; 1 autenticación/TLS; 1 autorización y formato.",
         "points": 3
       },
       {
         "q": "Explica dimensiones de interoperabilidad y comprobación de destino.",
-        "a": "Técnica protocolos y formatos, semántica significado común, organizativa acuerdos/procesos; comprobar identificación DIR3 y circuito SIR si transporte correcto.",
+        "a": "Técnica protocolos y formatos, semántica significado común, organizativa acuerdos/procesos; comprobar identificación DIR3 y circuito SIR si transporte correcto.\n\nRúbrica orientativa: 1 las tres dimensiones; 1 diagnóstico de código de destino.",
         "points": 2
       },
       {
         "q": "Describe registro, escalado y protección de datos.",
-        "a": "Identificador técnico y hora, alcance, pruebas y resultados, canal responsable; minimizar datos, no consultar sin finalidad ni ampliar permisos; validar recuperación.",
+        "a": "Identificador técnico y hora, alcance, pruebas y resultados, canal responsable; minimizar datos, no consultar sin finalidad ni ampliar permisos; validar recuperación.\n\nRúbrica orientativa: 1 registro y escalado; 1 minimización, autorización y validación.",
         "points": 2
       }
     ]

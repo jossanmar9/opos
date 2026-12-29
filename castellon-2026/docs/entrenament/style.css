@@ -15,3 +15,5 @@ textarea{font:inherit;width:100%;min-height:180px;padding:12px;border:1px solid 
  .top #theme{align-self:flex-start;margin-top:12px}
  main,footer{margin-left:235px;max-width:none}
 }
+
+.review-card .solution-code{white-space:pre;overflow-x:auto;overflow-wrap:normal;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;}
