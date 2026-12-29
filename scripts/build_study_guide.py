@@ -45,7 +45,8 @@ def main():
        ParagraphStyle('GuideTOC',fontName='Study-Bold',fontSize=11,leading=16,textColor=NAVY),
        ParagraphStyle('GuideSectionTOC',fontName='Study',fontSize=10.4,leading=16,leftIndent=16,rightIndent=20,textColor=GRAY,spaceAfter=4)]
     toc.dotsMinLevel=0
-    story=[Spacer(1,20),para('GUÍA DE ESTUDIO · 2026','cover_label'),para('Preparar las oposiciones de Informática','cover_title'),para('TAI y Ayuntamiento de Castellón','cover_sub'),para('Método de estudio, técnicas de memorización, planificación conjunta, ejercicios y seguimiento de errores.','cover_small'),para('Consulta también el [portal de preparación](https://jossanmar9.github.io/opos/guia-estudio/).','source'),para('Guía de estudio','chapter'),toc,PageBreak(),*body(md)]
+    main_md,tips_md=md.split('## 12. ',1)
+    story=[Spacer(1,20),para('GUÍA DE ESTUDIO · 2026','cover_label'),para('Preparar las oposiciones de Informática','cover_title'),para('TAI y Ayuntamiento de Castellón','cover_sub'),para('Método de estudio, técnicas de memorización, planificación conjunta, ejercicios, seguimiento de errores y consejos prácticos.','cover_small'),para('Consulta también el [portal de preparación](https://jossanmar9.github.io/opos/guia-estudio/).','source'),para('Guía de estudio','chapter'),toc,PageBreak(),*body(main_md),PageBreak(),*body('## 12. '+tips_md)]
     target=ROOT/'docs/archivos/Guia_Estudio_Oposiciones_2026.pdf'
     target.parent.mkdir(exist_ok=True,parents=True)
     doc=StudyDoc(str(target),pagesize=A4,leftMargin=MARGIN,rightMargin=MARGIN,topMargin=55,bottomMargin=49,title='Guía de estudio — Oposiciones de Informática 2026',author='Oposiciones de Informática')

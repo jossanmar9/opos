@@ -199,6 +199,124 @@ Reduce los nuevos contenidos. Revisa esquemas breves, errores persistentes, conc
 
 Mantén el descanso y la rutina. El día anterior, prioriza repaso ligero y organización del material en lugar de una sesión maratoniana. Durante el examen, lee bien las negaciones y las excepciones, controla el tiempo y ajusta tu estrategia de respuesta a las reglas de puntuación de esa convocatoria.
 
+## 12. Consejos prácticos: materiales, concentración y hábitos
+
+### Papel o PDF: combina los dos formatos
+
+No hay un soporte universalmente superior para todas las tareas. Las revisiones de estudios sobre lectura encuentran una pequeña ventaja media del papel en la comprensión de textos informativos, especialmente con tiempo limitado. El PDF, por su parte, facilita buscar, actualizar, consultar y transportar grandes cantidades de material.
+
+| Actividad | Soporte recomendado |
+|---|---|
+| Legislación o lectura de un tema difícil | Papel o PDF sin distracciones |
+| Temario completo y búsqueda de términos | PDF con índice y anotaciones |
+| Esquemas, cálculos, tablas y código a mano | Cuaderno u hojas |
+| Laboratorios y tests interactivos | Ordenador |
+| Repaso rápido | Tarjetas, papel o aplicación |
+| Simulacro escrito | Papel, sin apuntes y con tiempo |
+
+No imprimas todo el temario de las dos oposiciones de golpe. Imprime los temas que vayas a estudiar, los esquemas propios y las normas que realmente necesites tener en papel. Utiliza doble cara si te resulta cómodo, conserva márgenes para notas y apunta la fecha de la versión. Una norma impresa puede quedar desactualizada: verifica siempre su texto vigente.
+
+En PDF, utiliza el índice, los marcadores y las anotaciones. Conserva una copia original y otra anotada. En Linux puedes utilizar un visor con herramientas de anotación, como Okular o Xournal++. Abre solo el tema que vas a trabajar; no necesitas tener disponibles todas las ventanas del portal.
+
+Prueba ambos formatos durante una semana con apartados semejantes: mismo tiempo, dificultad aproximada y test sin material al día siguiente. Elige por comprensión, recuerdo y comodidad, no solo por la sensación al leer.
+
+### Subrayado por colores: cuatro funciones, no cuatro obligaciones
+
+Utiliza un código fijo y sencillo, en papel y en PDF. Esta propuesta es una convención personal, no un sistema científicamente superior a otros.
+
+| Color | Qué identificar |
+|---|---|
+| Amarillo | Definiciones y conceptos esenciales |
+| Verde | Funciones, características y procedimientos |
+| Rosa | Excepciones, advertencias y confusiones frecuentes |
+| Azul | Artículos, plazos, cifras, puertos y comandos |
+
+Primera lectura: comprende el párrafo. Segunda lectura: marca las palabras imprescindibles, no frases enteras por costumbre. Como referencia, intenta que el texto marcado ocupe una parte pequeña de la página (por ejemplo, un 15-20 %), sin forzar una cuota. Añade un signo de interrogación a las dudas y una estrella a los puntos que necesitas recuperar de memoria. Puedes usar signos o abreviaturas en lugar de colores.
+
+Ejemplo con DNS: amarillo para «resolución de nombres»; verde para «consulta recursiva e iterativa»; azul para «53/UDP y 53/TCP»; rosa para «DNS no asigna direcciones IP a los clientes». Después cierra el texto e intenta explicar esos cuatro puntos. Lo importante no es el color, sino la pregunta que te ayuda a recordar.
+
+### Cómo hacer esquemas útiles, paso a paso
+
+1. Lee un epígrafe y señala su idea principal.
+2. Cierra el temario e intenta escribir las ideas que recuerdas.
+3. Ordena el contenido de lo general a lo específico: concepto, tipos, funcionamiento y ejemplos.
+4. Abre de nuevo el material, corrige lagunas y añade solo datos relevantes.
+5. Convierte el esquema en preguntas. Al día siguiente, intenta reconstruirlo sin verlo.
+
+Emplea palabras clave, sangrías, flechas y relaciones explícitas. No hace falta que el esquema sea bonito. Limita la extensión a una cara por epígrafe cuando sea posible; un tema amplio puede necesitar varias. Si tardas más en decorar que en explicar el tema, simplifica.
+
+**Ejemplo de esquema jerárquico: copias de seguridad.**
+
+- Completa: copia todos los datos seleccionados; restauración desde la copia completa.
+- Incremental: cambios desde la última copia de cualquier tipo que actúe como base; restauración con la completa y la cadena de incrementales necesarios.
+- Diferencial: cambios desde la última completa; restauración con la completa y la última diferencial correspondiente.
+- Verificación: prueba de restauración, integridad, RPO y RTO.
+
+Elige la representación según la información:
+
+| Tipo de contenido | Formato del esquema |
+|---|---|
+| Clasificaciones y tipos de hardware | Árbol jerárquico |
+| DORA, arranque o resolución de incidencias | Diagrama de flujo |
+| RAID, TCP/UDP o tipos de copias | Tabla comparativa |
+| Capas OSI o arquitectura web | Bloques conectados |
+| Conceptos legales | Norma, artículo, regla, excepción |
+| Programación y SQL | Ejemplos y trazado de resultados |
+
+Un resumen explica un tema en tus palabras; un esquema organiza sus relaciones; una tarjeta comprueba una idea. No necesitas hacer los tres para cada apartado. Puedes usar el método Cornell: una columna de conceptos, otra de preguntas y un resumen inferior. Cubre la columna de conceptos para contestar las preguntas.
+
+### Música de fondo, silencio y ruido ambiental
+
+El silencio es un buen punto de partida para leer legislación, memorizar definiciones, resolver problemas complejos o hacer simulacros. Una revisión sistemática de Cheah y colaboradores encontró que la música de fondo a menudo no cambia el rendimiento, pero cuando lo perjudica suele hacerlo en tareas exigentes, de lenguaje o memoria, especialmente si tiene letra.
+
+Si el silencio te resulta incómodo, prueba música ambiental instrumental, lo-fi sin voces, sonidos de lluvia o ruido neutro a volumen bajo. Utilízalos primero en tareas rutinarias: ordenar material, corregir apuntes o hacer ejercicios ya familiares. Evita las canciones que te llevan a cantar, los vídeos con diálogos, las listas que requieren cambiar canciones y las notificaciones del reproductor. No hay un género ni una frecuencia musical que garantice memorizar más.
+
+Haz una prueba: estudia dos apartados comparables durante 25 minutos, uno en silencio y otro con música suave. Al día siguiente responde cinco preguntas de cada uno sin mirar. Repite alternando el orden en otros días. Compara los aciertos y lo que recuerdas, no solo cuánto te ha gustado la sesión. Practica los simulacros siempre en condiciones semejantes a las del examen, sin música.
+
+### Evitar distracciones: prepara el entorno antes de estudiar
+
+- Móvil fuera del alcance, en modo no molestar y con excepciones para contactos importantes si las necesitas.
+- Cierra correo, mensajería, redes sociales y pestañas que no necesites. Usa un perfil de navegador exclusivo para estudiar.
+- En varios monitores, deja visible solo el material y, si vas a hacer una práctica, el entorno necesario. Apaga la pantalla sobrante.
+- Descarga el tema y trabaja sin conexión cuando no necesites Internet. Si surge una duda, anótala y consulta varias al terminar el bloque.
+- Ten a mano agua, papel, bolígrafo, reloj y los recursos de la sesión. Acuerda con las personas de casa una franja sin interrupciones que sea realista.
+- Si aparece una idea ajena al estudio, escríbela en una lista de «después» y vuelve al punto donde estabas.
+- Si estudias en directo, evita mirar el chat durante los intervalos de concentración y reserva su revisión para las pausas.
+
+Define tareas concretas: «explicar DORA y dibujar su secuencia sin mirar» funciona mejor como objetivo que «estudiar redes». Cuando notes que has perdido el hilo, para un momento, resume la última idea y continúa. Si sigues releyendo sin entender, descansa brevemente, reduce la tarea o cambia a un repaso más manejable.
+
+### Bloques de concentración y descansos
+
+Prueba 25 minutos de concentración y 5 de descanso cuando te cueste arrancar; si ya estás concentrado, puedes emplear bloques de 40-50 minutos y pausas de 10. Ajusta la duración a la tarea y a tu situación. No hay un intervalo mágico. En los descansos, levántate, cambia de postura o toma aire; procura no abrir una red social que pueda alargar la pausa.
+
+Antes de cada bloque escribe un resultado alcanzable. Al terminar comprueba qué sabes hacer sin ayuda. Si hay muchos errores, dedica el siguiente bloque a corregirlos en vez de seguir avanzando.
+
+**Ritual de comienzo (dos minutos):** sitio preparado, móvil apartado, objetivo escrito, temporizador iniciado. **Ritual de cierre (cinco minutos):** tres ideas recordadas sin mirar, una duda pendiente, un error corregido y la próxima tarea anotada.
+
+### Constancia cuando trabajas o tienes poco tiempo
+
+Reserva las franjas en que suelas encontrarte más despejado para los conceptos nuevos y los problemas complejos. Deja las tarjetas, los repasos breves y la organización para momentos en que te resulte más difícil mantener la atención. No conviertas una sesión perdida en deuda acumulada ni recortes el descanso sistemáticamente.
+
+Si te cuesta empezar, comprométete a cinco minutos de una tarea pequeña: abrir el tema y responder una pregunta, por ejemplo. Si puedes seguir, completa el bloque. Mantén una sesión mínima para días complicados y un día flexible para recuperar tareas imprescindibles.
+
+Evita cambiar de herramienta cada semana. Un lector PDF, una libreta, un calendario sencillo y el banco de tests del portal son suficientes para empezar. Las herramientas de tarjetas, bloqueo de páginas o seguimiento son opcionales. En las explicaciones generadas por IA, contrasta los datos normativos y técnicos con fuentes oficiales o documentación fiable; no des por correctas todas las respuestas.
+
+### Lista de comprobación para cada sesión
+
+Antes: objetivo concreto, materiales preparados, notificaciones desactivadas y tiempo reservado.
+
+Durante: lectura comprensiva, esquema breve cuando sea necesario, preguntas sin mirar, ejercicio o test y pausas planificadas.
+
+Después: corregir errores y aciertos por azar, anotar qué repasar y cuándo, dejar preparada la siguiente sesión. El progreso se mide por lo que recuerdas y aplicas, no por las horas sentado ni las páginas coloreadas.
+
+**Lecturas de referencia sobre aprendizaje:**
+
+- Dunlosky y colaboradores (2013). [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266). Revisión de estrategias como las pruebas de recuperación y la práctica espaciada frente al subrayado o la relectura aislados.
+- Delgado y colaboradores (2018). [Don't throw away your printed books](https://doi.org/10.1016/j.edurev.2018.09.003). Metaanálisis sobre comprensión lectora en papel y pantalla.
+- Cheah y colaboradores (2022). [Background Music and Cognitive Task Performance](https://doi.org/10.1177/20592043221134392). Revisión sistemática de los efectos de la música de fondo según tarea, música y persona.
+
+El código de colores, el método híbrido, las duraciones de las sesiones y la organización del espacio son propuestas prácticas que puedes ajustar. Comprueba qué te funciona mediante preguntas nuevas y recuperación de memoria, no por la apariencia de los apuntes.
+
 **Recursos del portal:** [Entrenamiento TAI](tai-2026/entrenamiento.md) · [Resúmenes TAI](tai-2026/resumenes/index.md) · [Entrenamiento Castellón](castellon-2026/entrenar.md) · [Esquemas Castellón](castellon-2026/repas/index.md).
 
 La guía es orientativa y no sustituye las bases oficiales. La secuencia de estudio, los intervalos de repaso y los objetivos se adaptan al tiempo disponible, a las fortalezas de cada persona y a la fecha real del examen.
