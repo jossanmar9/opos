@@ -12,11 +12,11 @@ El hardware es la parte física; el software son las instrucciones. La CPU ejecu
 
 ### Esquema de memorización
 
-CPU  →  registros  →  cae ♫ RAM ♫ SSD/HDD (jerarquía de velocidad). Periféricos: entrada, salida y mixtos. Equipos: sobremesa, portátil, servidor y estación de trabajo.
+CPU  →  registros  →  caché → RAM → SSD/HDD (jerarquía de memoria). Periféricos: entrada, salida y mixtos. Equipos: sobremesa, portátil, servidor y estación de trabajo.
 
 ### Puntos clave para el examen
 
-1 byte = 8 bits.1 GiB = 1024 MIB. No confundir RAM con capacidad de disco.
+1 byte = 8 bits. 1 GiB = 1024 MiB. No confundir RAM con capacidad de disco.
 
 ---
 
@@ -26,11 +26,11 @@ CPU  →  registros  →  cae ♫ RAM ♫ SSD/HDD (jerarquía de velocidad). Per
 
 ### Resumen
 
-El sistema operativo gestiona procesos, memoria, dispositivos y archivos. Las cuentas pueden ser locales o de dominio. Active Directory centraliza identidades y las GPO aplican configuraciones. UAC controla la elevación de privilegios. NTFS permite permisos detallados; SMB comparta recursos por red.
+El sistema operativo gestiona procesos, memoria, dispositivos y archivos. Las cuentas pueden ser locales o de dominio. Active Directory centraliza identidades y las GPO aplican configuraciones. UAC controla la elevación de privilegios. NTFS permite permisos detallados; SMB comparte recursos por red.
 
 ### Esquema de memorización
 
-Identidad • autenticación • grupos • permisos. Diagnóstico: Administrador de tareas de Visor de eventos • Servicios • Administrador de dispositivos.
+Identidad • autenticación • grupos • permisos. Diagnóstico: Administrador de tareas → Visor de eventos • Servicios • Administrador de dispositivos.
 
 ### Puntos clave para el examen
 
@@ -44,11 +44,11 @@ En acceso remoto intervienen permisos de compartición y NTFS. SFC comprueba arc
 
 ### Resumen
 
-Una LAN conecta equipos en un ámbito local. El switch conmuta tramas según MAC; el router encaminó paquetes entre redes. TCP proporciona transporte fiable y UDP no garantiza entrega. DHCP asigna configuración IP; DNS resuelve nombres. La puerta de enlace permite acceder a otras redes.
+Una LAN conecta equipos en un ámbito local. El switch conmuta tramas según MAC; el router encamina paquetes entre redes. TCP proporciona transporte fiable y UDP no garantiza entrega. DHCP asigna configuración IP; DNS resuelve nombres. La puerta de enlace permite acceder a otras redes.
 
 ### Esquema de memorización
 
-OSI: física  →  enlace  →  red  →  transporte  →  sesión ♫ presentación Garantía aplicación. Diagnóstico: enlace ± IP  →  puerta de enlace  →  DNS  →  servici.
+OSI: física  →  enlace  →  red  →  transporte  →  sesión → presentación → aplicación. Diagnóstico: enlace → IP  →  puerta de enlace  →  DNS  →  servicio.
 
 ### Puntos clave para el examen
 
@@ -62,11 +62,11 @@ IPv4/24: 256 direcciones, habitualmente 254 hosts. DNS 53, DHCP 67/68 UDP, HTTP 
 
 ### Resumen
 
-El mantenimiento preventivo evita averías; el correctivo las resuelve. Antes del montaje hay que verificar compatibilidad y protegerse de descargas electroestáticas. UEFI inicializa el hardware y facilita el arranque. Los controladores permiten al sistema comunicarse con dispositivos.
+El mantenimiento preventivo evita averías; el correctivo las resuelve. Antes del montaje hay que verificar compatibilidad y protegerse de descargas electrostáticas. UEFI inicializa el hardware y facilita el arranque. Los controladores permiten al sistema comunicarse con dispositivos.
 
 ### Esquema de memorización
 
-Inventario ± copia  →  montaje ♫ POST ♫ UEFI 300.506,05 instalación ± driverso Garantía actualizaciones ± pruebas  →  documentación.
+Inventario → copia  →  montaje → POST → UEFI → instalación → controladores → actualizaciones → pruebas  →  documentación.
 
 ### Puntos clave para el examen
 
@@ -80,11 +80,11 @@ No reinstalar antes de diagnosticar. Revisar SMART, temperaturas, RAM, registros
 
 ### Resumen
 
-Los estilos estructuran documentos y permiten generar índices. Las hojas de cálculo utilizan fórmulas, funciones, filtros y tablas dinámicas. SMTP envía correo electrónico; IMAP sincroniza mensajes; POP3 los recupera. El trabajo colaborativo requira permisos y control de versiones.
+Los estilos estructuran documentos y permiten generar índices. Las hojas de cálculo utilizan fórmulas, funciones, filtros y tablas dinámicas. SMTP envía correo electrónico; IMAP sincroniza mensajes; POP3 los recupera. El trabajo colaborativo requiere permisos y control de versiones.
 
 ### Esquema de memorización
 
-Texto: estilos  →  índice  →  revisión  →  PDF. Cálculo: datos ♫ fórmula  →  filtro  →  informe. Correo: Para / CC/ CCO .
+Texto: estilos  →  índice  →  revisión  →  PDF. Cálculo: datos → fórmula  →  filtro  →  informe. Correo: Para / CC/ CCO .
 
 ### Puntos clave para el examen
 
@@ -98,7 +98,7 @@ A1 relativa; $A$1 absoluta; $A1 y A$1 mixtas. CCO evita mostrar destinatarios en
 
 ### Resumen
 
-Una incidencia es una interrupción o degradación; una petición de servicio es una solicitud habitual. La prioridad depende del impacto y la urgencia. Los SLA definían objetivos de servicio. Hay que comunicar con claridad, verificar identidades y documentar las actuaciones.
+Una incidencia es una interrupción o degradación; una petición de servicio es una solicitud habitual. La prioridad depende del impacto y la urgencia. Los SLA definen objetivos de servicio. Hay que comunicar con claridad, verificar identidades y documentar las actuaciones.
 
 ### Esquema de memorización
 
@@ -120,7 +120,7 @@ La copia completa incluye todos los datos seleccionados; la incremental, los cam
 
 ### Esquema de memorización
 
-Restauración: completa sola; completa + cadena incremental; completa + última diferencial. Planificación  →  ejecución ± verificación 300.506,05 prueba de restauración.
+Restauración: completa sola; completa + cadena incremental; completa + última diferencial. Planificación  →  ejecución → verificación → prueba de restauración.
 
 ### Puntos clave para el examen
 
@@ -138,7 +138,7 @@ Un algoritmo es una secuencia terminada y definida de pasos. Se representa con p
 
 ### Esquema de memorización
 
-Entrada  →  proceso  →  salida. Diagrama: oval inicio/fi; rectángulo proceso; rombe decisión; paralelogramo entrada/eixida.
+Entrada  →  proceso  →  salida. Diagrama: oval inicio/fin; rectángulo proceso; rombo decisión; paralelogramo entrada/salida.
 
 ### Puntos clave para el examen
 
@@ -152,15 +152,15 @@ Asignación no es comparación. Python=asignar, ==compara, % calcula residuo. Va
 
 ### Resumen
 
-La secuencia ejecuta instrucciones en orden. Los condicionales seleccionan ramas; los buclees repiten operaciones. Fuera es útil para recorrer elementos; while para repetir mientras se cumpla una condición. Contadores y acumuladores permiten calcular estadísticas.
+La secuencia ejecuta instrucciones en orden. Los condicionales seleccionan ramas; los bucles repiten operaciones. Fuera es útil para recorrer elementos; while para repetir mientras se cumpla una condición. Contadores y acumuladores permiten calcular estadísticas.
 
 ### Esquema de memorización
 
-Secuencia  →  if/elif/else μ for/while. Patrons: inicialización  →  condición  →  actualización ± resultado.
+Secuencia  →  if/elif/else → for/while. Patrones: inicialización  →  condición  →  actualización → resultado.
 
 ### Puntos clave para el examen
 
-range(n) va de 0 a n-1. break ix del bucle; sigue pasando a la siguiente iteración. Probar límites y evitar buclees infinitos.
+range(n) va de 0 a n-1. break ix del bucle; sigue pasando a la siguiente iteración. Probar límites y evitar bucles infinitos.
 
 ---
 
@@ -170,11 +170,11 @@ range(n) va de 0 a n-1. break ix del bucle; sigue pasando a la siguiente iteraci
 
 ### Resumen
 
-Una clase definix estructura y comportamiento; un objeto es una instancia. Los atributos representan estado y los métodos operaciones. La abstracción simplifica; la encapsulación controlal acceso; la herencia reutiliza especializaciones; el polimorfismo permite comportamientos diferentes con una interfaz común.
+Una clase define estructura y comportamiento; un objeto es una instancia. Los atributos representan estado y los métodos operaciones. La abstracción simplifica; la encapsulación controla el acceso; la herencia reutiliza especializaciones; el polimorfismo permite comportamientos diferentes con una interfaz común.
 
 ### Esquema de memorización
 
-Clase  →  instancia ± atributos + métodos. Herencia: es un. Composición: tiene uno.
+Clase  →  instancia → atributos + métodos. Herencia: es un. Composición: tiene uno.
 
 ### Puntos clave para el examen
 
@@ -206,11 +206,11 @@ NULL no es cero ni cadena vacía. ACID: atomicidad, consistencia, aislamiento y 
 
 ### Resumen
 
-SELECT consulta, INSERT inserix, UPDATE modifica y DELETE elimina registros. WHERE filtra filas; GROUP BY agrupa; HAVING filtra grupos; ORDER BY ordena. INNER JOIN devuelve coincidencias; LEFT JOIN conserva todas las filas de la izquierda.
+SELECT consulta, INSERT inserta, UPDATE modifica y DELETE elimina registros. WHERE filtra filas; GROUP BY agrupa; HAVING filtra grupos; ORDER BY ordena. INNER JOIN devuelve coincidencias; LEFT JOIN conserva todas las filas de la izquierda.
 
 ### Esquema de memorización
 
-Orden lógico simplificado: FROM/JOIN Garantía WHERE ircunstancias GROUP BY ircunstancias HAVING 08496606 SELECT ircunstancias ORDER BY. CRUD: INSERT, SELECT, UPDATE, DELETE.
+Orden lógico simplificado: FROM/JOIN → WHERE → GROUP BY → condiciones HAVING → SELECT → ORDER BY. CRUD: INSERT, SELECT, UPDATE, DELETE.
 
 ### Puntos clave para el examen
 
@@ -228,7 +228,7 @@ HTML describe la estructura y la semántica; CSS controla la presentación. Un d
 
 ### Esquema de memorización
 
-Cliente HTTP(S) ¥ servidor  →  HTML/CSS. Caja CSS: contenido  →  padding Garantía border  →  margin.
+Cliente HTTP(S) ↔ servidor  →  HTML/CSS. Caja CSS: contenido  →  padding → border  →  margin.
 
 ### Puntos clave para el examen
 
@@ -242,11 +242,11 @@ Selectores: elemento, .clase, #id. Rutas relativas dependen de la ubicación del
 
 ### Resumen
 
-El ciclo de vida compran requisitos, planificación, diseño, implementación, pruebas, despliegue y mantenimiento. Los requisitos funcionales describen que hace el sistema; los no funcionales, cualidades y restricciones. Las pruebas detectan defectos; la depuración investiga y corregix causas.
+El ciclo de vida compran requisitos, planificación, diseño, implementación, pruebas, despliegue y mantenimiento. Los requisitos funcionales describen que hace el sistema; los no funcionales, cualidades y restricciones. Las pruebas detectan defectos; la depuración investiga y corrige causas.
 
 ### Esquema de memorización
 
-Requisitos • diseño • código ♫ pruebas  →  despliegue  →  mantenimiento. Pruebas: unitarias  Cifracción Garantía sistema  →  aceptación.
+Requisitos • diseño • código → pruebas  →  despliegue  →  mantenimiento. Pruebas: unitarias  → integración → sistema  →  aceptación.
 
 ### Puntos clave para el examen
 
@@ -260,11 +260,11 @@ Probar casos normales, erróneos y límites. Git registra versiones. README expl
 
 ### Resumen
 
-Confidencialidad limita el acceso; integridad protegie contra alteraciones; disponibilidad garantizca acceso cuando es necesario. Amenaza, vulnerabilidad y riesgo son conceptos diferentes. Contraseñas únicas, MFA y mínimo privilegio reducen riesgos. Malware incluye virus, gusanos y ranosomware.
+Confidencialidad limita el acceso; integridad protege contra alteraciones; disponibilidad garantiza acceso cuando es necesario. Amenaza, vulnerabilidad y riesgo son conceptos diferentes. Contraseñas únicas, MFA y mínimo privilegio reducen riesgos. Malware incluye virus, gusanos y ransomware.
 
 ### Esquema de memorización
 
-CIA μ controles preventivos/detectivos/correctivos. Phishing: detectar  →  no interactuar ± verificar por canal independiente  →  comunicar.
+CIA → controles preventivos/detectivos/correctivos. Phishing: detectar  →  no interactuar → verificar por canal independiente  →  comunicar.
 
 ### Puntos clave para el examen
 
@@ -318,7 +318,7 @@ SARA interconecta administraciones y facilita servicios comunes. No es una base 
 
 ### Esquema de memorización
 
-Ciudadanía  →  Internet  →  sede electrónica  →  sistema municipal ♫ SARA CODE servicios autorizados. PID: datos; SIR: registros; DIR3: unidades; Cl@ve: identidad; @firma: validación; DEHú: notificaciones.
+Ciudadanía  →  Internet  →  sede electrónica  →  sistema municipal → SARA → servicios autorizados. PID: datos; SIR: registros; DIR3: unidades; Cl@ve: identidad; @firma: validación; DEHú: notificaciones.
 
 ### Puntos clave para el examen
 

@@ -34,7 +34,7 @@ Cuerpo de Técnicos Auxiliares de Informática. Programa de ingreso libre public
 
 Bolsa de trabajo de técnico especialista en informática del Ayuntamiento de Castellón de la Plana (37/2026).
 
-<p class="portal-facts"><strong>18 temas</strong> · 6 bloques · 412 páginas del temario completo</p>
+<p class="portal-facts"><strong>18 temas</strong> · 6 bloques · 414 páginas del temario completo</p>
 
 <div class="portal-actions" markdown="1">
 

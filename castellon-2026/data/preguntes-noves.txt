@@ -1,38 +1,38 @@
 # 6
 ¿Una usuaria avisa que no puede imprimir, pero no sabemos si otros equipos fallan. ¿Cuál es la primera comprobación útil?|Delimitar si el error afecta a un documento, equipo o a toda la impresora|Reinstalar el sistema operativo|Cambiar todos los controladores de la oficina|Dar permiso de administrador|Aislar el alcance evita cambios innecesarios.
 ¿Qué diferencia una solicitud de servicio de una incidencia?|La solicitud pide un servicio previsto; la incidencia es una interrupción o degradación|La solicitud siempre tendrá prioridad máxima|Una incidencia no se registra|La solicitud no requiere autorización nunca|Una alta autorizada es una petición; una impresora que falla es una incidencia.
-¿Una misma fallo de acceso afecta a 15 personas. ¿Qué conviene hacer?|Relacionar los tickets con la incidencia principal y escalar el impacto|Cerrar todos los tickets sin comprobar|Tratar cada uno como un problema físico independiente|Preguntar contraseñas a todas las personas|Un registro principal facilita coordinación y comunicación.
-¿Qué dato no se debe incluir en un ticket ordinario?|Contraseña de una cuenta corporativa|Hora del fallo|Código de error|Identificador de activos necesario|Los secretos requirieron custodia específica y no deben apagar a tiques.
+¿un mismo fallo de acceso afecta a 15 personas. ¿Qué conviene hacer?|Relacionar los tickets con la incidencia principal y escalar el impacto|Cerrar todos los tickets sin comprobar|Tratar cada uno como un problema físico independiente|Preguntar contraseñas a todas las personas|Un registro principal facilita coordinación y comunicación.
+¿Qué dato no se debe incluir en un ticket ordinario?|Contraseña de una cuenta corporativa|Hora del fallo|Código de error|Identificador de activos necesario|Los secretos requieren custodia específica y no deben apagar a tiques.
 ¿Qué es un workaround?|Una alternativa temporal para recuperar el servicio sin eliminar necesariamente la causa|Una prueba de restauración de todas las copias|Un cambio definitivo que siempre elimina la causa|La prioridad del ticket|Una solución temporal no sustituye investigar la causa recurrente.
 ¿Qué información es imprescindible en un escalado técnico?|Síntomas, alcance, pruebas y resultados|Solo la frase no funciona|Contraseñas de todos los usuarios|Únicamente el número de ticket sin contexto|Los datos de diagnóstico permiten continuar sin repetir trabajo.
 ¿De 80 casos con plazo aplicable, 72 se resuelven dentro del plazo. ¿Cuál es el cumplimiento?|90 %|80 %|72 %|8 %|72/80 × 100 = 90 %.
 ¿Qué indicador muestra si una solución ha sido insuficiente en una parte de los casos?|Tasa de reapertura|Número de monitores|Capacidad del disco de apoyo|Longitud media de contraseña|La reapertura puede indicar resolución incompleta y necesita análisis.
 ¿Para confirmar una resolución de correo, ¿qué prueba es más adecuada?|Enviar y recibir un mensaje de prueba autorizado con la persona afectada|Mirar simplemente si el escritorio arranca|Borrar todas las carpetas de la cuenta|Cambiar la prioridad del ticket|Hay que validar la funcionalidad real que fallaba.
-¿Qué hay que hacer si una petición implica acceder a información de otra unidad?|Comprobar autorización y necesidad antes de conceder el acceso|Conceder permisos si hay urgencia verbal|Compartir la credencial de un administrador|Desactivar el control de permisos|El medio no decide permisos sin procedimiento.
+¿Qué hay que hacer si una petición implica acceder a información de otra unidad?|Comprobar autorización y necesidad antes de conceder el acceso|Conceder permisos si hay urgencia verbal|Compartir la credencial de un administrador|Desactivar el control de permisos|El personal de soporte no concede permisos sin procedimiento.
 # 7
 ¿Lunes hay una completa y martes y miércoles incrementales. ¿Qué hace falta para recuperar miércoles con una cadena convencional?|Completa y las dos incrementales en orden|Sólo la incremental del miércoles|Sólo completa|Completa e incremental de martes exclusivamente|Cada incremental depende de los cambios anteriores necesarios.
 ¿Qué copia tradicional acumula cambios desde la última completa?|Diferencial|Incremental siempre|RAID 1|Caché de memoria|La diferencial contiene los cambios respecto de la completa referencia.
 ¿El servicio puede perder como máximo 30 minutos de datos. ¿Qué objetivo es?|RPO|RTO|MTBF|IOPS|RPO limita la pérdida temporal aceptable.
-¿Una copia se restaura en cinco horas y el RTO es cuatro. ¿Qué concluyes?|No se ha cumplido el RTO|Se ha cumplido para tener una copia|No se puede medir el RTO|El RPO es necesariamente cero|El tiempo de recuperación superal objetivo.
-¿Qué debe comprobar una restauración de prueba?|Que datos y aplicaciones siguen recuperables y funcionales|Sólo que existiera un nombre de archivo|Sólo el color de la consola|Que todas las copias se puedan eliminar|Un trabajo terminado no garantiza recuperación.
-¿Qué medida protege ante la eliminación de copias con credenciales de producción?|Copia inmutable u offline con acceso separado|Una carpeta más del mismo disco|RAID 0|Desactivar las alertas|Separal dominio de fallo y credenciales.
-¿Una captura local depende del volumen base. ¿Qué riesgo conserva?|La pérdida del volumen puede impedir la recuperación|Garantizar copia externa|Permitir recuperar siempre sin volumen|Eliminar la necesidad de retención|La dependencia no da protección independiente.
+¿Una copia se restaura en cinco horas y el RTO es cuatro. ¿Qué concluyes?|No se ha cumplido el RTO|Se ha cumplido para tener una copia|No se puede medir el RTO|El RPO es necesariamente cero|El tiempo de recuperación supera el objetivo.
+¿Qué debe comprobar una restauración de prueba?|Que datos y aplicaciones siguen recuperables y funcionales|Sólo que existe un nombre de archivo|Sólo el color de la consola|Que todas las copias se puedan eliminar|Un trabajo terminado no garantiza recuperación.
+¿Qué medida protege ante la eliminación de copias con credenciales de producción?|Copia inmutable u offline con acceso separado|Una carpeta más del mismo disco|RAID 0|Desactivar las alertas|Separa el dominio de fallo y credenciales.
+¿Una instantánea local depende del volumen base. ¿Qué riesgo conserva?|La pérdida del volumen puede impedir la recuperación|Garantizar copia externa|Permitir recuperar siempre sin volumen|Eliminar la necesidad de retención|La dependencia no da protección independiente.
 ¿Qué concepto determina durante cuánto tiempo se conservan las copias?|Retención|Latencia|Máscara de red|Frecuencia de CPU|La retención determina conservación de puntos.
 ¿Para copiar 80 GB a 200 MB/s en unidades decimales, ¿qué tiempo ideal hace falta?|400 s|40 s|1600 s|160 s|80.000/200 = 400 segundos.
-¿Qué hay que restaurar antes de una ubicación de producción?|Verificar punto de recuperación, alcance y autorización, y evitar sobreescritura accidental|Borrar todas las versiones|Restaurar directamente cualquier archivo|Desactivar registros|La restauración puede sobrescribir información válida.
+¿Qué hay que comprobar antes de restaurar en una ubicación de producción?|Verificar punto de recuperación, alcance y autorización, y evitar sobrescritura accidental|Borrar todas las versiones|Restaurar directamente cualquier archivo|Desactivar registros|La restauración puede sobrescribir información válida.
 # 8
 ¿Qué propiedad implica que un algoritmo acaba después de un número finito de pasos?|Finitud|Volatilidad|Interoperabilidad|Herencia|Un algoritmo debe finalizar por entradas del dominio previsto.
-¿En un diagrama de flujo, ¿qué símbolo representa usualmente una decisión?|Rombe|Rectángulo de proceso|Ovalo de inicio o fin|Línea sin conexión|El rombo representa una condición con ramas.
+¿En un diagrama de flujo, ¿qué símbolo representa usualmente una decisión?|Rombo|Rectángulo de proceso|Ovalo de inicio o fin|Línea sin conexión|El rombo representa una condición con ramas.
 ¿Para guardar el valor cierto o falso, ¿qué tipo es más apropiado?|Booleano|Entero sin restricciones|Cadena de texto obligatoriamente|Decimal monetario|El booleano representa dos valores lógicos.
 ¿Qué vale 17 %5 Python?|2|3|5|12|Es el residuo de dividir 17 entre 5.
-¿Cuál es la exitosa de int("12") + 3 en Python?|15|123|12|Error de concatenación|Intenta transforma la cadena entero.
+¿Cuál es la salida de int("12") + 3 en Python?|15|123|12|Error de concatenación|Intenta transforma la cadena entero.
 ¿Python, ¿qué vale 4 + 2 *3?|10|18|12|6|La multiplicación preceda la suma.
 ¿Si el porcentaje es uso/capacidad, ¿qué hay que validar?|Capacidad positiva y uso coherente|Sólo la longitud del nombre de variable|Que capacidad sea cero|Que uso sea cadena siempre|Se evita división por cero y entrada inconsistente.
 ¿Qué hace una mesa de seguimiento?|Registra la evolución de variables y condiciones paso a paso|Compilar el programa automáticamente|Cambiar hardware|Eliminar todas las ramas|Permite comprobar manualmente el algoritmo.
 ¿Qué diferencia hay entre variable y constante conceptualmente?|La variable puede cambiar; la constante representa un valor que se mantiene|Las constantes siempre son cadenas|Las variables nunca tienen tipo|Las constantes siempre ocupan más memoria|La constante evita dispersar valores que deben mantenerse.
 ¿Qué vale not (True and False) en Python?|True|Falco|0.5|Error de sintaxis|True and False es False; la negación da True.
 # 9
-¿Qué valores recorre rango(2, 7, 2)?|2, 4, 6|2, 4, 6, 8|2, 3, 4, 5, 6, 7|4, 6|El límite superior no se incluye.
+¿Qué valores recorre range(2, 7, 2)?|2, 4, 6|2, 4, 6, 8|2, 3, 4, 5, 6, 7|4, 6|El límite superior no se incluye.
 ¿Un bucle while x < 5 con x=5 se ejecuta cuántas veces?|Cero|Una|Cinco|Infinitas siempre|La condición se comprueba antes del cuerpo.
 ¿En un programa que sumaba cantidades, ¿con qué valor inicial se inicia normalmente el acumulador?|0|1|El primer índice obligatoriamente|Un valor aleatorio|Cero es el elemento neutro de la suma.
 ¿Qué produce break dentro del bucle más interno?|Termina eje bucle|Terminar todos los programas abiertos|Iniciar de nuevo eje bucle|Cambiar automáticamente todas las variables|break ix del bucle donde está.
@@ -43,11 +43,11 @@
 ¿Para contar equipos activos en una lista, qué estructura corresponde?|Recorrer e incrementar solo si el estado está activo|Incrementar fuera del bucle siempre|Eliminar cada elemento activo|Quedar una unidad por cada activo|El contador representa el número de coincidencias.
 ¿Qué devuelve sum([1, 3, 5])?|9|8|15|3|La suma es 1+3+5.
 # 10
-¿Qué es un objeto POO?|Instancia concreta de una clase|Sólo archivo que contiene la clase|Una clave primaria obligatoria|Una instrucción de red|Tiene identidad, estado y comportamiento según el modelo.
+¿Qué es un objeto POO?|Instancia concreta de una clase|Sóel archivo que contiene la clase|Una clave primaria obligatoria|Una instrucción de red|Tiene identidad, estado y comportamiento según el modelo.
 ¿Qué describe un atributo?|Un dato o estado asociado al objeto|Una instrucción de retorno exclusivamente|Una conexión SQL|Un paquete IP|Los atributos representan propiedades de la entidad.
 ¿Qué práctica protege el estado coherente de una incidencia?|Métodos de transición que validan la regla|Publicar siempre todos los campos modificables|Permitir que cualquier código cambie el estado libremente|Eliminar atributos|La encapsulación controla las modificaciones.
 ¿Dos objetos de la misma clase tienen que tener listas de notas propias. ¿Dónde inicializarías la lista?|En el constructor de cada instancia|Como única lista mutable de clase|En una constante global compartida|En una variable del sistema operativo|Cada instancia necesita un contenedor independiente.
-¿Cuándo es apropiada la herencia entre Portatil y Equipo?|Cuando Portatil representa un tipo de Equip y respeta su contrato|Solo porque tienen nombres diferentes|Cuando los objetos no tienen relación|Cuando quieres compartir una contraseña|La herencia modela especialización y substituibilidad.
+¿Cuándo es apropiada la herencia entre Portatil y Equipo?|Cuando Portatil representa un tipo de Equip y respeta su contrato|Solo porque tienen nombres diferentes|Cuando los objetos no tienen relación|Cuando quieres compartir una contraseña|La herencia modela especialización y sustituibilidad.
 ¿Qué permite el polimorfismo?|Invocar una operación común con comportamientos según el tipo real|Eliminar todas las clases|Convertir cada método en atributo|Impedir reutilización|Una interfaz común facilita variantes de relleno.
 ¿Equipo tiene un objeto Asignacio asociado. ¿Qué relación es más natural?|Asociación o composición según el ciclo de vida|Herencia de Usuario|Identidad equivalente|Una variable vacía|Una asignación es una entidad vinculada, no un tipo de equipo.
 ¿Qué representa self en un método de instancia de Python?|La instancia que recibe la operación|Todos los objetos de la clase|La clase base exclusivamente|archivo de código|Permite acceder a atributos y métodos de la instancia.
@@ -55,7 +55,7 @@
 ¿Qué describe un método cerrar() de una incidencia?|Comportamiento modificado por el estado según reglas|Solo una etiqueta visual|Una tabla de base de datos|Un controlador de dispositivo|Un método representa una operación de la entidad.
 # 11
 ¿Qué identifica un registro de manera única en una mesa?|Clave primaria|Cualquier campo de descripción|Nombre del SGBD|Clave foránea necesariamente|PK impone unicidad y ausencia de NULL.
-¿Una FK equipo.dept_id referencia Departamento.id. ¿Qué impidió una FKQQQQQQQQ activa?|Referenciar un departamento inexistente|Tendrá muchos equipos en un departamento|Crear un departamento sin equipos|Ordenar equipos por id|Es una restricción de integreidad referencial.
+¿Una FK equipo.dept_id referencia Departamento.id. ¿Qué impidió una FKQQQQQQQQ activa?|Referenciar un departamento inexistente|Tendrá muchos equipos en un departamento|Crear un departamento sin equipos|Ordenar equipos por id|Es una restricción de integridad referencial.
 ¿Qué consulta conceptual encuentra registros con fecha_baja ausente?|Fecha IS NULL|Fecha = NULL|Fecha = 0 siempre|Fecha = "NULL " siempre|NULL se comprueba con IS NULL.
 ¿Qué evita separar el nombre de departamento en su mesa?|Redundancia y anomalías de actualización|Toda necesidad de claves|La posibilidad de hacer consultas|El uso de relaciones|Una única fuente del dato facilita coherencia.
 ¿Qué relación representa un departamento con muchos equipos?|1:N|1:1 obligatoria|0:0|N:M necesariamente|Un departamento puede referenciarse desde muchas filas de equipo.
@@ -70,20 +70,20 @@
 ¿Qué orden añada una fila nueva?|INSERT INTO|UPDATE|DELETE|SELECT|INSERT crea registros.
 ¿Qué pasa con UPDATE Equipo SET estado= 'baja 'sin WHERE?|Puede modificar todas las filas elegibles|Sólo modifica la primera|No es SQL válido en SGBD|Crear una tabla nueva|Sin predicado no hay limitación de filas.
 ¿Cómo recuperas el número de filas de una mesa?|SELECT COUNT(*) FROM Equipo|SELECT SUM(*) FROM Equipo|SELECT MAX(*) FROM Equipo|SELECT ROW FROM Equipo|COUNT(*) cuenta filas.
-¿Qué cláusula ordena por id descendente?|ORDER BY id DESC|GROUP BY id DESC|WHERE id DESC|SORT id DESC|ORDER BY ordenal resultado.
+¿Qué cláusula ordena por id descendente?|ORDER BY id DESC|GROUP BY id DESC|WHERE id DESC|SORT id DESC|ORDER BY ordena el resultado.
 ¿Qué JOIN conserva departamentos aunque no tengan equipos?|LEFT JOIN con Departamento a la izquierda|INNER JOIN|CROSS JOIN siempre|UNION ALL necesariamente|LEFT JOIN conserva filas de la izquierda.
 ¿LEFT JOIN con ningún equipo coincidente, ¿qué devuelve COUNT(e.id) para el departamento?|0|1|NULL|Error siempre|COUNT de una columna no cuenta NULL.
 ¿Qué orden revierte una transacción pendiente?|ROLLBACK|COMMIT|SELECT|CREATE|ROLLBACK deshace las modificaciones de la transacción no confirmada.
 ¿Qué protege una sentencia parametrizada?|Separar valores recibidos de sintaxis SQL|Permitir ejecutar cualquier cadena como SQL|Eliminar necesidad de permisiones|Cifrar todos los datos del disco|La parametrización reduce riesgo de inspección.
 # 13
 ¿Qué elemento HTML contiene el contenido principal visible?|body|head|meta|title|body representa el cuerpo del documento.
-¿Qué atributo de un label asocial control a su id?|for|href|src|class exclusivamente|El valor de for coincidix con el id del control.
+¿Qué atributo de un label asocial control a su id?|for|href|src|class exclusivamente|El valor de for coincide con el id del control.
 ¿Qué define el selector CSS .abuelos?|Elementos con clase abuelos|Elemento con id abuelos|Todos los elementos abuelos únicamente|Una propiedad de enlace|El punto identifica clase.
 ¿Una caja content-box tiene width 100px, padding lateral 10px y border lateral 1px. ¿Ancho sin margin?|122px|100px|110px|120px|100+2×10+2×1 = 122.
 ¿Qué indica un código HTTP 404?|Recurso no encontrado|Autenticación correcta|Error exclusivo de DNS|Redirección permanente siempre|404 es un estado HTTP relativo al recurso.
 ¿Qué atributo aporta una alternativa textual a una imagen informativa?|alto|style|width|target|alto comunica información no visual.
-¿Qué opción facilita el diseño adaptable?|Media queries i disposicions flexibles|Anchura fija de 2000px en todas las pantallas|Desactivar zoom|Texto sólo en imágenes|Los diseños flexibles se optan a viewport.
-¿Qué propiedad CSS cambia el color del texto?|color|background-image|font-size|display|color controlal color de primer plano.
+¿Qué opción facilita el diseño adaptable?|Media queries i disposiciones flexibles|Anchura fija de 2000px en todas las pantallas|Desactivar zoom|Texto sólo en imágenes|Los diseños flexibles se optan a viewport.
+¿Qué propiedad CSS cambia el color del texto?|color|background-image|font-size|display|color controla el color de primer plano.
 ¿Qué significa que un formulario tiene required en un input?|El navegador comprueba presencia cuando proceda, pero debe validarse en el servidor|El servidor queda protegido de toda entrada maliciosa|El campo nunca se envía|La entrada queda cifrada en el disco|La validación de cliente no es un control de servidor.
 ¿En una web publicada en una subcarpeta, ¿qué puede causar un 404 del CSS?|Ruta absoluta que apunta al raíz del dominio|El uso de color azul|Un label con for válido|El uso de un h1|Las rutas dependen de la ubicación de publicación.
 # 14
@@ -96,7 +96,7 @@
 ¿Qué práctica ayuda a probar una regla de negocio?|Datos de ficticias con casos correctos, límites y errores|Probar sólo un caso perfecto|Modificar directamente producción|Eliminar validaciones|Hay que comprobar comportamiento en diferentes situaciones.
 ¿Qué tiene que incluir un plan de despliegue?|Versión, verificación, copia y reversión según riesgo|Sólo hora de inicio|Desactivar todos los registros|Eliminar la documentación|Permite desarrollar y recuperar de manera controlada.
 ¿Qué capa debe validar la autorización de una operación API?|Servidor o lógica autoridad|Sólo CSS|Solo el texto del botón|Únicamente el navegador|La interfaz puede modificarse; el servidor impone el control.
-¿Dos técnicos reservan el último equipo simultáneamente. ¿Qué necesital diseño?|Garantizar la regla con restricción o transacción coherente|Añadir sólo un color al botón|Aumentar el timeout sin control|Eliminar la base de datos|La concurrencia puede generar duplicados.
+¿Dos técnicos reservan el último equipo simultáneamente. ¿Qué necesita el diseño?|Garantizar la regla con restricción o transacción coherente|Añadir sólo un color al botón|Aumentar el timeout sin control|Eliminar la base de datos|La concurrencia puede generar duplicados.
 # 15
 ¿Qué dimensión afecta a la consulta no autorizada de un expediente?|Confidencialidad|Disponibilidad exclusivamente|Capacidad|Latencia|Se revela información a quien no está autorizado.
 ¿Cuál afecta a una modificación indebida del estado de un trámite?|Integridad|Sólo confidencialidad|Rendimiento|Compatibilidad|Se pierde exactitud o corrección de la información.
@@ -105,20 +105,20 @@
 ¿Qué medida minimiza el impacto de una cuenta comprometida?|Permisos mínimos y limitados|Permisos de administrador predeterminado|Cuenta compartida única|Desactivar auditoría|Reducir operaciones y datos accesibles.
 ¿Qué es malware que cifra archivos por extorsión?|Ransomware|DNS|Firmware|Hipervisor|Ransomware bloquea datos o servicios para extorsionar.
 ¿Si se detecta un endpoint comprometido, ¿qué hay que priorizar?|Contención coordinada y preservación de evidencias|Borrar todos los registros|Continuar utilizándolo sin informar|Enviar archivos a cuentas personales|El procedimiento de respuesta limita daño y conserva información.
-¿Qué medida no sustituye una copia de seguridad independiente?|RAID|Copia externa verificada|Copia offline|Copia immutable independiente|RAID aporta redundancia, pero replica cambios y tiene riesgos compartidos.
+¿Qué medida no sustituye una copia de seguridad independiente?|RAID|Copia externa verificada|Copia offline|Copia inmutable independiente|RAID aporta redundancia, pero replica cambios y tiene riesgos compartidos.
 ¿Qué aporta MFA?|Factores de autenticación de categorías diferentes|Dos nombres de usuario idénticos|Dos archivos de copia del mismo secreto|Un único factor más corto|Combinar factores independientes limita compromiso.
 ¿Qué es una vulnerabilidad?|Una debilidad que puede ser aprovechada|Una copia correcta|Un incidente siempre consumado|Una licencia software|La amenaza puede aprovechar una debilidad.
 # 16
 ¿Qué reglamento europeo regula con carácter general protección de datos personales?|Reglamento UE 2016/679|RD 311/2022|RD 4/2010|Ley 39/2015 exclusivamente|RGPD; normativa complementaria LOPDGDD.
 ¿Qué principio requiriera recopilar solos datos necesarios para la finalidad?|Minimización|Portabilidad|Disponibilidad absoluta|Publicidad|Artículo 5.1.c RGPD .
 ¿Cuál es una categoría especial según el artículo 9 RGPD?|Datos relativos a la salud|Marca de teclado|Número de impresoras|Versión de Windows|Los datos de salud tienen régimen reforzado.
-¿Qué base jurídica puede ser pertinente para una tarea pública prevista legalmente?|Misión en interés público o ejercicio de poderes públicos|Consentimiento obligatorio en todos los trámites|Publicidad predeterminada|Jefe base|Artículo 6.1.e y 6.3 RGPD según el caso.
+¿Qué base jurídica puede ser pertinente para una tarea pública prevista legalmente?|Misión en interés público o ejercicio de poderes públicos|Consentimiento obligatorio en todos los trámites|Publicidad predeterminada|Ninguna base|Artículo 6.1.e y 6.3 RGPD según el caso.
 ¿Qué derecho permite solicitar corrección de datos personales inexactos?|Rectificación|Portabilidad exclusivamente|Oposición exclusivamente|Disponibilidad|Artículo 16 RGPD .
 ¿Qué derecho no implica eliminar automáticamente cualquier dato administrativo?|Supresión|Acceso|Rectificación|Información|La supresión tiene condiciones y excepciones, artículo 17.
 ¿Una persona de apoyo recibe una captura con datos personales excesivas. ¿Qué hay que hacer?|Limitar difusión y solicitar captura minimizada si es necesario|Adjuntarla a todos los tickets|Publicarla para documentar el error|Enviarla a un correo personal|Minimización y confidencialidad se explican también en el apoyo.
 ¿Quién notifica a la autoridad una violación cuando corresponde según RGPD?|Responsable del tratamiento|Cualquier empleado a título personal automáticamente|El fabricante del ordenador|La persona afectada necesariamente|Artículo 33; el relleno comunica internamente.
 ¿Cuándo el responsable debe notificar violación a la autoridad si es posible?|Dentro de 72 horas desde que tiene constancia, cuando sea exigible|Siempre después de 30 días|A las 72 horas exactas sin excepción|Nunca se debe notificar|Artículo 33 incluye condiciones y sin dilación indebida.
-¿Los datos pseudonimizados que pueden reidentificarse siguen siendo qué?|Datos personales|Datos anónimas siempre|Datos no sujetos a ningún control|Datos necesariamente públicos|La pseudonimización no equivale a anonimización efectiva.
+¿Los datos seudonimizados que pueden reidentificarse siguen siendo qué?|Datos personales|Datos anónimos siempre|Datos no sujetos a ningún control|Datos necesariamente públicos|La seudonimización no equivale a anonimización efectiva.
 # 17
 ¿Qué real decreto regula el ENS de referencia?|RD 311/2022|RD 4/2010|RD 203/2021|RD 39/2015|RD 311/22 regula el Esquema Nacional de Seguridad.
 ¿Qué categoría resulta si una dimensión es alta?|Alta|Media|Básica|Descargar automáticamente|Anexo I: una dimensión alta comporta categoría alta.
@@ -127,7 +127,7 @@
 ¿Qué principio justifica revisar configuraciones ante cambios de riesgo?|Reevaluación periódica|Confianza implícita|Publicación universal|Exclusión de responsabilidades|Art.5 RD 311/20222.
 ¿Qué implica diferenciación de responsabilidades?|Distinguir roles y evitar concentración indebida de funciones|Cada empleado decide todos los permisos|Compartir una credencial única|Eliminar registros|Los roles se designan según responsabilidad.
 ¿Qué es una evidencia de cumplimiento de recuperación?|Resultado documentado de prueba de restauración|Nombre de la copia sin prueba|Logotipo del fabricante|Lista de pantallas|Una prueba valida la recuperabilidad real.
-¿Qué periodicidad mínima ordinaria tienen auditorías de categoría media o alta?|Dos años|Seis meses siempre|Diez años|Jefe|Artículo 31 y anexo III .
+¿Qué periodicidad mínima ordinaria tienen auditorías de categoría media o alta?|Dos años|Seis meses siempre|Diez años|Ninguna|Artículo 31 y anexo III .
 ¿Qué acción muestra gestión de cambios segura?|Autorizar, probar, registrar y verificar el cambio|Instalar cualquier programa solicitado por teléfono|Desactivar protección para agilizar trabajo|Cambiar permisos sin registro|Los cambios controlados limitan riesgos.
 ¿Qué diferencia hay entre ENS y ENI?|ENS regula seguridad; ENI interoperabilidad|Son el mismo decreto|ENS regula únicamente ofimática|ENI es un antivirus|Son esquemas complementarios.
 # 18

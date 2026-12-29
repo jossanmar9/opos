@@ -160,7 +160,7 @@
     "context": "Departamento(id,nombre): (1,'Registro'),(2,'Cultura'),(3,'Soporte'). Equipo(id,dept_id,estado): (1,1,'activo'),(2,1,'baja'),(3,3,'activo'),(4,3,'activo'). Utiliza SQL estándar cuando sea posible.",
     "tasks": [
       {
-        "q": "Escribe SELECT de identificadores activos ordenados descendentemente y el resultado.",
+        "q": "Escribe SELECT de identificadores activos ordenados de forma descendente y el resultado.",
         "a": "SELECT id FROM Equipo WHERE estado='activo' ORDER BY id DESC; resultado: 4, 3, 1.",
         "points": 2
       },

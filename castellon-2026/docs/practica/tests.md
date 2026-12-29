@@ -93,7 +93,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ??? success "Respuesta"
     **D. SMB**
 
-### 9. ¿Qué herraje muestra eventos?
+### 9. ¿Qué herramienta muestra eventos?
 
 - A. Visor de eventos
 - B. Paint
@@ -378,7 +378,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ??? success "Respuesta"
     **B. Completa y cadena necesaria**
 
-### 35. ¿RAID substituïx backup?
+### 35. ¿RAID sustituye backup?
 
 - A. Siempre
 - B. Si hay dos discos
@@ -448,7 +448,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 [Teoría](../temes/09.md)
 
-### 41. ¿Cuántas ramas ejecuta if-elif-elif-see como máximo?
+### 41. ¿Cuántas ramas ejecuta if-elif-else como máximo?
 
 - A. Una
 - B. Dos
@@ -478,7 +478,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ??? success "Respuesta"
     **C. Pasa a la siguiente iteración**
 
-### 44. ¿Qué genera rango(5)?
+### 44. ¿Qué genera range(5)?
 
 - A. 1 a 5
 - B. 0 a 5
@@ -537,7 +537,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 
 - A. Especialización y reutilización
 - B. Cifrado
-- C. Acolamiento
+- C. Encaminamiento
 - D. Normalización
 
 ??? success "Respuesta"
@@ -798,7 +798,7 @@ La selección inicial de la página se conserva. Cuatro opciones y una respuesta
 ??? success "Respuesta"
     **D. Ante alteraciones indebidas**
 
-### 73. ¿Qué es rensomprio?
+### 73. ¿Qué es ransomware?
 
 - A. Malware que bloquea o cifra para extorsionar
 - B. Protocolo web

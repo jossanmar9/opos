@@ -2,7 +2,7 @@
 
 [Practica online con 402 preguntas abiertas](../entrenament/index.html)[PDF](../descargues.md).
 
-Redacta la respuesta antes de consultar los criterios orientativos. Amplímalos con la teoría.
+Redacta la respuesta antes de consultar los criterios orientativos. Amplíalos con la teoría.
 
 ## Tema 1. Componentes básicos de un ordenador personal
 
@@ -47,7 +47,7 @@ Redacta la respuesta antes de consultar los criterios orientativos. Amplímalos 
 ### 6. Compara TCP y UDP.
 
 ??? success "Respuesta orientativa"
-    TCP ofrece transport fiable i ordenat
+    TCP ofrece transporte fiable i ordenado
     UDP no garantiza entrega ni orden y tiene menos sobrecarga.
 
 
