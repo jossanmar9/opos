@@ -76,7 +76,7 @@
 ¿Qué orden revierte una transacción pendiente?|ROLLBACK|COMMIT|SELECT|CREATE|ROLLBACK deshace las modificaciones de la transacción no confirmada.
 ¿Qué ventaja de seguridad aporta una sentencia parametrizada?|Separar valores recibidos de sintaxis SQL|Permitir ejecutar cualquier cadena como SQL|Eliminar necesidad de permisos|Cifrar todos los datos del disco|La parametrización reduce riesgo de inyección SQL.
 # 13
-¿Qué elemento HTML contiene el contenido principal visible?|body|head|meta|title|body representa el cuerpo del documento.
+¿Qué elemento HTML representa el cuerpo general del documento visible?|body|head|meta|title|body representa el cuerpo del documento; main identifica su contenido principal dentro de body.
 ¿Qué atributo de un label asocia el control a su id?|for|href|src|class exclusivamente|El valor de for coincide con el id del control.
 ¿Qué define el selector CSS .abuelos?|Elementos con clase abuelos|Elemento con id abuelos|Todos los elementos abuelos únicamente|Una propiedad de enlace|El punto identifica clase.
 ¿Una caja content-box tiene width 100px, padding lateral 10px y border lateral 1px. ¿Ancho sin margin?|122px|100px|110px|120px|100+2×10+2×1 = 122.
@@ -124,7 +124,7 @@
 ¿Qué categoría resulta si una dimensión es alta?|Alta|Media|Básica|Descargar automáticamente|Anexo I: una dimensión alta comporta categoría alta.
 ¿Qué recoge el anexo II ENS?|Medidas de seguridad|Temario de oposición|Plazos de notificación RGPD exclusivamente|Directorio de unidad|El anexo II agrupa medidas.
 ¿En ausencia de nivel alto, si D es media y otras básicas, ¿qué categoría?|Media|Alta|Básica|No clasificable|El nivel máximo es medio.
-¿Qué principio justifica revisar configuraciones ante cambios de riesgo?|Reevaluación periódica|Confianza implícita|Publicación universal|Exclusión de responsabilidades|Artículo 5 del Real Decreto 311/2022.
+¿Qué principio justifica revisar configuraciones ante cambios de riesgo?|Reevaluación periódica|Confianza implícita|Publicación universal|Exclusión de responsabilidades|El artículo 10 del RD 311/2022 establece la reevaluación periódica; el artículo 4.f la enumera como principio básico.
 ¿Qué implica diferenciación de responsabilidades?|Distinguir roles y evitar concentración indebida de funciones|Cada empleado decide todos los permisos|Compartir una credencial única|Eliminar registros|Los roles se designan según responsabilidad.
 ¿Qué es una evidencia de cumplimiento de recuperación?|Resultado documentado de prueba de restauración|Nombre de la copia sin prueba|Logotipo del fabricante|Lista de pantallas|Una prueba valida la recuperabilidad real.
 ¿Qué periodicidad mínima ordinaria tienen auditorías de categoría media o alta?|Dos años|Seis meses siempre|Diez años|Ninguna|Artículo 31 y anexo III del Real Decreto 311/2022.
