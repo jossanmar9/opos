@@ -162,5 +162,42 @@ Si un opositor no pudo registrar solicitud por fallo de sede, Defensor puede inv
 4. ¿Cuánto dura el mandato de los magistrados del TC? Nueve años.
 5. ¿Puede el Defensor anular una multa? No, su función es supervisión y recomendación, sin perjuicio de sus legitimaciones procesales.
 
+## Casos de funcionamiento de las Cortes y control constitucional
+
+### Lectura de un expediente legislativo
+
+El procedimiento legislativo puede entenderse como una sucesión de decisiones institucionales. Se inicia con un texto que ha llegado por un cauce de iniciativa habilitado; se tramita conforme a las reglas parlamentarias, se debate y se somete a votación. Durante la tramitación pueden existir enmiendas, informes y textos de ponencia, dictámenes de comisión y debates de Pleno. No todos esos documentos tienen el valor de una ley en vigor. Para conocer el texto normativo aplicable hay que localizar la aprobación definitiva y la publicación oficial, tener en cuenta la entrada en vigor y comprobar las modificaciones posteriores.
+
+Una aplicación destinada a gestionar expedientes parlamentarios debería representar versiones diferenciadas del texto. No basta con almacenar un único archivo que se sobrescribe cada vez que se presenta una enmienda. Cada versión debe conservar su relación con la anterior, identificar el acto del que procede y mantener la fecha y el órgano que la produjo. Esa trazabilidad permite reconstruir el resultado sin convertir un borrador en una norma vigente.
+
+El sistema bicameral español no supone que Congreso y Senado tengan idénticas competencias en todos los procedimientos. El examen puede presentar una atribución mediante un verbo ambiguo, por ejemplo «participar», «aprobar», «autorizar» o «controlar». Hay que identificar si la función se ejerce por ambas cámaras, si se reserva a una de ellas o si exige una decisión coordinada en condiciones determinadas. La investidura, la cuestión de confianza y la moción de censura pertenecen al ámbito de la relación de confianza entre Congreso y Gobierno; el Senado también tiene funciones de control, aunque no realiza la investidura.
+
+### Comisiones, sesiones y órganos de continuidad
+
+El Pleno permite la deliberación general de los miembros de la Cámara. Las comisiones se especializan en materias o tareas determinadas y realizan buena parte del trabajo parlamentario. La Mesa es un órgano de gobierno interno; la Junta de Portavoces interviene en la organización del trabajo desde la representación política de los grupos. La Diputación Permanente asegura el ejercicio de determinadas funciones cuando la Cámara no está reunida, ha sido disuelta o ha expirado su mandato, dentro de los límites constitucionales. No equivale a una nueva cámara ni permite ignorar las reglas de competencia.
+
+Desde la perspectiva de sistemas de información, cada tipo de sesión necesita identificar convocatorias, asistentes, votación y resultados. El control de acceso debe distinguir documentos de trabajo y documentos de acceso público. Si una aplicación publica automáticamente un resultado provisional como definitivo, el defecto no se resuelve únicamente con un cambio visual: debe revisarse su modelo de estados. Conviene distinguir «preparado», «en tramitación», «aprobado», «publicado» y «archivado», con cambios autorizados y registro de quién los efectuó.
+
+### Del acto administrativo a la cuestión de inconstitucionalidad
+
+Un ciudadano que recibe un acto de la Administración y considera que vulnera sus derechos debe identificar primero el sistema de recursos aplicable a ese acto. Una controversia sobre una disposición con rango de ley puede llegar al Tribunal Constitucional por los cauces previstos, pero un particular no dispone con carácter general de legitimación para interponer directamente un recurso abstracto de inconstitucionalidad. La cuestión de inconstitucionalidad permite que un órgano judicial plantee la duda sobre una norma con rango de ley aplicable al proceso y de cuya validez dependa el fallo, en los términos constitucionales y de la LOTC.
+
+La diferencia entre recurso y cuestión se aprecia con un caso ficticio. Una ley impone una obligación que se aplica en una resolución administrativa. Al revisar judicialmente esa resolución, el órgano judicial considera que el precepto legal puede resultar incompatible con la Constitución. Si concurren los requisitos, puede plantear la cuestión; no es una vía mediante la cual el técnico de la Administración decide por su cuenta dejar de aplicar una ley. El recurso de inconstitucionalidad, por su parte, corresponde a sujetos legitimados y tiene su propio régimen de iniciación.
+
+El recurso de amparo debe relacionarse con los derechos protegidos, los requisitos de admisibilidad y su carácter subsidiario. No es una tercera instancia general para revisar hechos o corregir una interpretación de mera legalidad ordinaria. Al estudiar los mecanismos constitucionales, conviene identificar el objeto del recurso, el sujeto que lo puede promover, la autoridad que resuelve y el posible efecto de la resolución. La comparación evita memorizar los nombres sin entender las diferencias.
+
+### Tramitación ante el Defensor del Pueblo: resolución razonada
+
+Una persona con dificultades para utilizar una sede electrónica ha formulado diversas solicitudes sin recibir una respuesta adecuada. Puede existir una queja ante el Defensor del Pueblo por el funcionamiento administrativo. Su institución puede investigar y formular recomendaciones o sugerencias, pero no sustituye al órgano competente para dictar la resolución del expediente. Por tanto, que exista una queja no significa que se hayan suspendido todos los plazos del procedimiento. El técnico debe comunicar la incidencia mediante cauces oficiales, asegurar que los registros son trazables y facilitar la información autorizada para la investigación.
+
+| Institución | Pregunta que permite identificar su función |
+|---|---|
+| Congreso y Senado | ¿Se trata de legislar, ejercer control parlamentario u otra competencia constitucional atribuida? |
+| Tribunal Constitucional | ¿El problema es de control constitucional, amparo o conflicto comprendido en su jurisdicción? |
+| Defensor del Pueblo | ¿Se solicita una supervisión de la actividad administrativa dentro de sus competencias? |
+| Juzgados y tribunales ordinarios | ¿Se pide tutela judicial en un conflicto sujeto a su jurisdicción? |
+
+La resolución de un supuesto empieza identificando la institución, no el trámite que parece más rápido. Cuando la pregunta menciona «suspensión de una ley», «anulación de un acto administrativo», «recomendación a una Administración» o «investidura» está proporcionando pistas sobre el órgano y sobre el procedimiento pertinente.
+
 **Fuentes:** [CE, arts. 54, 66-96, 159-165](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229); [LO 2/1979 del TC](https://www.boe.es/buscar/act.php?id=BOE-A-1979-23709); [LO 3/1981 del Defensor del Pueblo](https://www.boe.es/buscar/act.php?id=BOE-A-1981-10325); [LO 5/1985, Régimen Electoral General](https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672).
 

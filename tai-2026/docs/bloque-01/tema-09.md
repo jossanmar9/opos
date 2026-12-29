@@ -164,5 +164,43 @@ La identificación electrónica europea y los mecanismos de reconocimiento de es
 6. ¿La Red SARA concede acceso a todos los expedientes por defecto? No.
 7. ¿Qué documento acredita presentación electrónica? El justificante de registro.
 
+## Arquitectura integrada de los servicios comunes y diagnóstico de incidencias
+
+### Separación entre canal, identidad, firma y tramitación
+
+Un portal de información puede permitir la consulta pública de requisitos y documentación. La sede electrónica proporciona un entorno para actuaciones administrativas con las garantías de su regulación. El canal identifica cómo llega el usuario al servicio; la identidad electrónica permite acreditar quién actúa; la firma vincula una actuación o documento con las garantías correspondientes; el sistema de tramitación gestiona el expediente. Un mismo navegador puede intervenir en todos esos pasos, pero no significa que cada servicio desempeñe la misma función.
+
+Cuando una persona inicia un procedimiento, una secuencia técnica posible es: acceder a la sede; seleccionar el trámite; identificarse si procede; comprobar sus facultades de actuación; completar los datos; aportar documentos; firmar cuando sea necesario; registrar la presentación; obtener justificante; seguir el estado del expediente. La identificación se verifica en un momento concreto, la representación responde a la capacidad de actuar en nombre de otra persona y la firma se vincula a la acción o documento. No puede inferirse la representación de una persona jurídica únicamente porque se haya iniciado sesión con una identidad personal.
+
+### Integración entre aplicaciones y servicios de identidad
+
+La aplicación consumidora de un servicio centralizado no debería gestionar las credenciales de un usuario de forma independiente cuando existe una integración institucional habilitada. La confianza se establece por los mecanismos aprobados, que permiten recibir una acreditación de identidad y comprobar las condiciones de la sesión o de la transacción. La aplicación debe validar el resultado de esa integración, no simplemente aceptar un campo de identidad que llega desde el navegador. También ha de controlar autorización para operaciones posteriores: una persona correctamente identificada no dispone automáticamente de acceso a todos los expedientes.
+
+La autenticación federada permite que distintos servicios reconozcan identidades bajo una relación de confianza. Los protocolos concretos y las condiciones de integración dependen de la plataforma y de su documentación. A nivel conceptual, puede existir un proveedor de identidad, una aplicación consumidora y una respuesta que contiene atributos y garantías. El receptor debe verificar origen, destinatario, vigencia y demás requisitos aplicables. El cierre de sesión local y la finalización de la sesión en el proveedor de identidad son operaciones que pueden tener alcances distintos.
+
+### Intermediación, registro y notificaciones: conservación de evidencias
+
+En una consulta de datos administrativos, la aplicación solicitante debe acreditar que puede acceder al servicio y que la consulta corresponde a una finalidad autorizada. El servicio de intermediación facilita el intercambio, pero no elimina los requisitos de legitimación. Si una consulta devuelve que no existe un dato, el resultado no necesariamente demuestra que la persona no cumple un requisito; hay que analizar el significado de la respuesta, el origen de los datos y las reglas del procedimiento. Si devuelve un error técnico, no debe sustituirse arbitrariamente por un dato negativo.
+
+En el intercambio de un asiento de registro, el destinatario debe encontrarse correctamente identificado. El uso de códigos comunes permite evitar ambigüedades entre unidades con denominaciones parecidas. Un envío puede quedar pendiente, rechazado por problemas de formato o aceptado. El estado técnico de transporte debe distinguirse del estado administrativo del expediente. Registrar una salida tampoco equivale a considerar practicada cualquier notificación.
+
+Las notificaciones electrónicas exigen identificar la puesta a disposición, el acceso o la circunstancia que determine sus efectos conforme a las reglas aplicables. Un mensaje de correo electrónico o SMS de aviso puede ayudar al interesado, pero no debe confundirse con el contenido y la evidencia formal de la notificación. Cuando el usuario afirma que no ha recibido un aviso, revisar las evidencias de la plataforma y facilitar asistencia por cauces oficiales. Un fallo en el envío del aviso no autoriza al técnico a modificar las fechas del expediente.
+
+### Resolución de fallos de integración mediante correlación
+
+Un trámite puede depender de varios sistemas: servidor web, servicio de identidad, aplicación de gestión, firma, registro e intercambio de datos. Si cada equipo utiliza un identificador de incidencia aislado, resulta difícil reconstruir la transacción. Un identificador de correlación técnico, tratado conforme a las medidas de seguridad, ayuda a relacionar solicitudes entre servicios sin incluir en cada registro información personal innecesaria.
+
+Ejemplo: el sistema A envía una solicitud al servicio B y espera cinco segundos. B procesa correctamente la operación en ocho segundos. A muestra un error por tiempo de espera agotado. Si el usuario repite la acción, puede generar una segunda petición. La aplicación necesita distinguir fallo, respuesta tardía y operación ya confirmada. Una operación idempotente permite repetir la misma petición lógica sin producir efectos adicionales; las operaciones que no lo son requieren mecanismos específicos de conciliación o confirmación. Este principio es de especial importancia en registro, firma y envío de documentación.
+
+| Síntoma | Comprobación inicial | Actuación improcedente |
+|---|---|---|
+| No se abre la sede | DNS, red, TLS y disponibilidad | Desactivar la comprobación de certificados |
+| El usuario se identifica pero no ve un expediente | Autorización y relación con el expediente | Conceder acceso global |
+| El documento no se firma | Certificado, servicio de firma, formato y validación | Aceptarlo como firmado sin evidencia |
+| La consulta externa tarda | Disponibilidad, correlación y respuesta del proveedor | Inventar el valor que falta |
+| Falla un envío registral | Identificador de destinatario y estado de intercambio | Duplicar el asiento sin verificar el anterior |
+
+La resolución técnica de extremo a extremo no consiste solo en que el navegador muestre el mensaje esperado. Debe confirmarse que el servicio de destino ha recibido correctamente los datos, que el estado de la aplicación es coherente, que se han generado las evidencias correspondientes y que se mantiene la seguridad del procedimiento.
+
 **Fuentes:** [Ley 39/2015, arts. 5-12 y 16](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565); [Ley 40/2015, arts. 38-46 y 155-158](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566); [RD 203/2021](https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032); [Portal de Administración Electrónica](https://administracionelectronica.gob.es/); [PAGe](https://administracion.gob.es/); [Cl@ve](https://clave.gob.es/); [DEHú](https://dehu.redsara.es/).
 

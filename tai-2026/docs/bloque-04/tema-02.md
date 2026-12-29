@@ -149,4 +149,324 @@ Ventajas: gestión central, acceso flexible, reducir datos locales, provisión y
 - ¿Snapshot independiente del datastore? No normalmente.
 - ¿VDI y RDS por sesiones son idénticos? No, escritorios VM frente a sesiones compartidas según modelo.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_2](https://github.com/gabrilov/tai/blob/main/md/b4_2.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Almacenamiento directo (DAS - Direct Attached Storage)
+
+**Tecnologías de Interfaz en DAS**
+
+Para el examen, es crucial distinguir las interfaces que se utilizan típicamente en entornos DAS. Las preguntas suelen centrarse en las características de estos buses:
+
+**1. PATA (Parallel ATA) / IDE**
+- **Concepto**: Es una tecnología tradicional (actualmente en desuso en servidores modernos) que utiliza transmisión paralela.
+- **Características clave para examen**:
+- Un cable PATA puede conectar un máximo de **dos dispositivos** (Maestro y Esclavo).
+- Utiliza cables anchos de 40 u 80 hilos.
+- Velocidades teóricas máximas: hasta **133 MBps** (ATA/133).
+
+**2. SATA (Serial ATA)**
+- **Concepto**: Evolución de PATA que utiliza un bus serie. Es la interfaz estándar para almacenamiento de bajo coste y alta capacidad.
+- **Características clave**:
+- Conexión **punto a punto**: cada dispositivo tiene su propio cable y puerto (no hay maestro/esclavo).
+- Comunicación **Half-Duplex** (no puede leer y escribir simultáneamente con la misma eficiencia que SAS).
+- Soporta **Hot-Swap** (intercambio en caliente).
+- Velocidades típicas: SATA I (1.5 Gbps), SATA II (3 Gbps), SATA III (**6 Gbps**).
+
+**3. SCSI (Small Computer System Interface)**
+- **Concepto**: Históricamente el estándar para servidores por su inteligencia, capacidad de encadenamiento y rendimiento.
+- **Características clave**:
+- Permite conectar múltiples dispositivos (típicamente 8 o 16) en un solo bus (daisy-chain).
+- Interfaz paralela en sus versiones clásicas (SPI - SCSI Parallel Interface).
+- Requiere terminadores en el bus.
+
+**4. SAS (Serial Attached SCSI)**
+- **Concepto**: Es el estándar empresarial actual para DAS, reemplazando al SCSI paralelo. Mantiene el conjunto de comandos robusto de SCSI pero utiliza transmisión serie.
+- **Características clave para examen**:
+- Comunicación **Full-Duplex** (lectura y escritura simultánea).
+- **Retrocompatibilidad con SATA**: Se pueden conectar discos SATA en una controladora SAS (pero NO al revés).
+- Soporta direccionamiento de hasta 65.535 dispositivos mediante expansores.
+- Velocidades: 3 Gbps, 6 Gbps, 12 Gbps (SAS-3), 24 Gbps (SAS-4).
+
+**5. NVMe (Non-Volatile Memory Express)**
+- Aunque a menudo se asocia con el interior del servidor, NVMe es técnicamente una conexión directa a través del bus PCIe, eliminando los cuellos de botella de los controladores SATA/SAS tradicionales. Ofrece **paralelismo masivo** (64K colas con 64K comandos cada una).
+
+**Comparativa con el concepto "Islas de Datos"**
+
+Un concepto recurrente en la teoría de almacenamiento es el problema de las **"Islas de Información"** o "Islas de Datos" generado por DAS.
+- En un entorno con 10 servidores DAS, tienes 10 puntos de gestión independientes.
+- Si el Servidor A se queda sin espacio y al Servidor B le sobra el 50%, **no se puede reasignar** el espacio de B hacia A de forma dinámica.
+- Esto provoca ineficiencia en el uso de recursos y complica las políticas de backup centralizado (hay que instalar agentes de backup en cada servidor individualmente).
+
+### Protocolos de bloque: SCSI, iSCSI, Fibre Channel (FC) y FCoE
+
+**Fibre Channel over Ethernet (FCoE)**
+
+**FCoE** es un protocolo de convergencia diseñado para reducir la cantidad de cables y adaptadores en el centro de datos.
+
+**Funcionamiento:**
+- **Encapsulamiento directo**: Empaqueta las tramas de Fibre Channel directamente dentro de tramas **Ethernet**. A diferencia de iSCSI, **NO utiliza la capa IP (TCP/IP)**; es un protocolo de capa 2.
+- **Requisito de red (DCB)**: Para funcionar, FCoE requiere una red Ethernet mejorada llamada **Data Center Bridging (DCB)** o "Ethernet sin pérdidas". DCB añade mecanismos de control de flujo (PFC) para evitar la pérdida de paquetes, algo que el Ethernet estándar no garantiza.
+- **Objetivo**: Permite usar un solo cable (Converged Network Adapter - CNA) para transportar tanto tráfico de red (LAN) como de almacenamiento (SAN).
+
+**Cuadro Comparativo de Protocolos**
+
+Esta tabla resume las diferencias clave que suelen ser objeto de preguntas tipo test:
+
+| Característica | iSCSI | Fibre Channel (FC) | FCoE |
+| --- | --- | --- | --- |
+| **Transporte** | TCP/IP sobre Ethernet | Protocolo FCP nativo | Ethernet (sin IP) |
+| **Infraestructura** | Switches Ethernet estándar | Switches FC dedicados | Switches Ethernet DCB |
+| **Direccionamiento** | IQN (iSCSI Qualified Name) | WWN (World Wide Name) | WWN (sobre MAC) |
+| **Fiabilidad** | Depende de TCP (retransmisión) | Garantizada por hardware | Garantizada por DCB |
+| **Coste** | Bajo (usa red existente) | Alto (red dedicada) | Medio (hardware convergente) |
+| **Uso principal** | Pymes, Virtualización, Secundario | Bases de datos críticas, Alto I/O | Convergencia de I/O en racks |
+
+### Virtualización basada en Host: Gestores de volúmenes lógicos (LVM) y sistemas de archivos
+
+**Arquitectura de LVM (Logical Volume Manager)**
+
+El LVM introduce una capa de abstracción entre el dispositivo físico y el sistema de archivos. Su función principal es agrupar múltiples dispositivos físicos en un único "pool" de almacenamiento y luego dividir ese pool en volúmenes lógicos flexibles.
+
+La jerarquía de objetos en LVM es fundamental para el examen y se estructura de la siguiente manera:
+
+| Entidad LVM | Descripción Técnica | Función |
+| --- | --- | --- |
+| **Physical Volume (PV)** | Dispositivo de bloque físico (disco entero, partición o LUN de una SAN) inicializado para uso de LVM. | Proporciona la capacidad bruta al sistema. Se crea con `pvcreate`. |
+| **Volume Group (VG)** | Agrupación de uno o más PVs que forman un pool de almacenamiento unificado. | Actúa como el disco duro virtual gigante del que se extrae espacio. |
+| **Logical Volume (LV)** | Dispositivo de bloque virtual creado a partir del espacio libre del VG. | Es la unidad que el sistema operativo formatea (ext4, xfs, ntfs) y monta. Equivale a una partición tradicional. |
+| **Physical Extent (PE)** | La unidad más pequeña de espacio en un PV (típicamente 4 MB). | Bloque básico para la asignación de espacio. Un LV es una colección de PEs mapeados. |
+
+**Sistemas de Archivos y Montaje**
+
+Una vez creado el Volumen Lógico (LV), el sistema operativo lo trata como un dispositivo de bloque estándar (ej. `/dev/vg_datos/lv_contabilidad`).
+
+El proceso final para su uso implica:
+
+1.  **Formateo**: Crear un sistema de archivos sobre el LV (ej. `mkfs.ext4 /dev/vg_datos/lv_contabilidad`).
+2.  **Montaje**: Asignar el dispositivo a un directorio del árbol de directorios.
+3.  **Persistencia**: Configurar el fichero `/etc/fstab` para que el montaje sea automático tras el reinicio.
+- Ejercicio de repaso: ¿Qué archivo contiene la configuración de los puntos de montaje de los sistemas de ficheros? Respuesta: `/etc/fstab`.
+
+### Virtualización basada en Array: Controladoras inteligentes (El estándar en SAN modernas)
+
+**Estandarización y Gestión (SMI-S)**
+
+Uno de los retos históricos de la virtualización basada en array ha sido la dependencia del fabricante (Vendor Lock-in), ya que las herramientas de gestión solían ser propietarias. Para solucionar esto, la industria adoptó estándares abiertos:
+- **SMI-S (Storage Management Initiative Specification)**: Es una especificación desarrollada por la **SNIA** (Storage Networking Industry Association). Utiliza el modelo **CIM** (Common Information Model) para definir perfiles de gestión estandarizados.
+- **Objetivo**: SMI-S permite la interoperabilidad entre proveedores, facilitando que una única consola de software administre cabinas, switches y virtualizadores de distintos fabricantes de forma unificada.
+
+### Políticas de retención y rotación: Esquema Abuelo-Padre-Hijo (GFS) y Torres de Hanói
+
+**Esquema Torres de Hanói**
+
+Este método es más complejo y se basa en las matemáticas del rompecabezas de las Torres de Hanói. Utiliza un algoritmo recursivo para optimizar el ciclo de copias, maximizando el periodo de retención histórica con el mínimo número de cintas posible.
+
+En este esquema, cada conjunto de cintas (o medios) se comporta como un "disco" del rompecabezas. La frecuencia de uso de cada cinta sigue potencias de 2 (2^n):
+- **Cinta A**: Se utiliza cada **2** días (sesiones 1, 3, 5, 7, 9...).
+- **Cinta B**: Se utiliza cada **4** días (sesiones 2, 6, 10...).
+- **Cinta C**: Se utiliza cada **8** días (sesiones 4, 12, 20...).
+- **Cinta D**: Se utiliza cada **16** días, y así sucesivamente.
+
+**Fórmula de movimientos:**
+El número de movimientos (o sesiones de backup) necesarios para completar un ciclo con n cintas viene dado por la fórmula 2^n - 1. Esto significa que añadiendo una sola cinta más al conjunto, se duplica el historial de tiempo que se puede cubrir.
+
+**Programación de ejemplo (Ciclo de 3 cintas):**
+
+| Día del Ciclo | Cinta a Usar | Frecuencia |
+| --- | --- | --- |
+| 1 | A | Cada 2 días |
+| 2 | B | Cada 4 días |
+| 3 | A | Cada 2 días |
+| 4 | C | Cada 8 días |
+| 5 | A | Cada 2 días |
+| 6 | B | Cada 4 días |
+| 7 | A | Cada 2 días |
+| 8 | D (o reinicio) | ... |
+
+**Características Clave:**
+- **Eficiencia:** Permite mantener copias muy antiguas sin necesidad de un archivo enorme de cintas. La cobertura se vuelve más dispersa cuanto más atrás se mira en el tiempo (guardamos muchas copias recientes y pocas muy antiguas), lo cual se alinea con la probabilidad real de necesitar restauraciones.
+- **Desgaste desigual:** La principal desventaja técnica es que la "Cinta A" se utiliza con muchísima más frecuencia que la "Cinta E", lo que provoca un desgaste físico desigual de los soportes magnéticos.
+
+**Tabla Comparativa de Estrategias**
+
+| Característica | GFS (Abuelo-Padre-Hijo) | Torres de Hanói |
+| --- | --- | --- |
+| **Complejidad** | Baja (Intuitiva, basada en calendario) | Alta (Basada en algoritmo matemático) |
+| **Uso de Medios** | Alto (Requiere más cintas para largo plazo) | Bajo (Optimiza la cantidad de cintas) |
+| **Retención** | Estándar (Semanal/Mensual/Anual) | Exponencial (Duplica historial por cada cinta) |
+| **Desgaste** | Relativamente uniforme por grupo | Muy desigual (Cintas recientes sufren más) |
+| **Uso Típico** | Estándar corporativo, Pymes | Entornos con presupuesto limitado de medios |
+
+***
+
+**Probables Focos de Examen:**
+- **Identificación de roles GFS:** Es muy común la pregunta: "¿En una rotación GFS, a qué corresponde la copia mensual?". Respuesta: Al **Abuelo**.
+- **Fórmula de Hanói:** Pueden preguntar por la fórmula matemática que rige el movimiento o la cantidad de backups en Hanói: **2^n - 1**.
+- **Concepto de Rotación:** Entender que el objetivo de estos esquemas es minimizar el número de medios utilizados mediante su reutilización sistemática.
+- **Cálculo de cintas:** Un caso práctico simple tipo: "En un GFS con 4 cintas diarias, 4 semanales y 12 mensuales, ¿cuántas cintas necesitas?". Suma directa: 20 cintas.
+
+### Medios de almacenamiento: Librerías de cintas (LTO), Backup a disco (D2D) y Almacenamiento de obj...
+
+**Librerías de cintas (LTO - Linear Tape-Open)**
+
+A pesar de la prevalencia del disco y la nube, la cinta magnética sigue siendo el estándar para el **archivado a largo plazo** y la última línea de defensa contra el Ransomware debido a su naturaleza "offline" (Air-Gap).
+
+**Características Técnicas y Estándares:**
+El estándar dominante es **LTO Ultrium**, desarrollado por un consorcio (HPE, IBM, Quantum).
+- **Capacidad y Rendimiento:** Las generaciones modernas ofrecen capacidades masivas. Por ejemplo, **LTO-9** ofrece hasta 18 TB nativos (45 TB comprimidos) con tasas de transferencia de hasta 400 MB/s nativos. **LTO-10** proyecta capacidades aún mayores (hasta 100 TB comprimidos).
+- **Tecnología de Cabezales:** A partir de LTO-8, se introdujeron cabezales **TMR (Tunneling Magnetoresistive)** para aumentar la densidad de grabación, sustituyendo a los anteriores GMR.
+- **Compatibilidad (Generational Compatibility):**
+- Históricamente (hasta LTO-7), una unidad LTO podía **leer** cintas de dos generaciones anteriores y **escribir** en la generación anterior.
+- Desde **LTO-8 en adelante**, la compatibilidad se redujo a **leer y escribir solo una generación anterior** (n-1) debido a cambios físicos en la tecnología de grabación.
+
+**Funcionalidades Críticas para el Examen:**
+
+1.  **WORM (Write Once, Read Many):** Permite escribir datos una sola vez e impide su modificación o borrado. Es fundamental para el cumplimiento normativo y legal, garantizando la inmutabilidad de los datos.
+2.  **Air-Gap (Brecha de Aire):** Una cinta extraída de la librería está físicamente desconectada de la red. Esto la hace invulnerable a ataques de cifrado (Ransomware) que se propagan por la red.
+3.  **LTFS (Linear Tape File System):** Introducido en LTO-5, permite particionar la cinta. Una partición guarda el índice y la otra los datos. Esto permite ver y acceder a los archivos de la cinta en el sistema operativo como si fuera una memoria USB o disco duro (arrastrar y soltar), sin depender de software de backup complejo para la lectura básica.
+
+### Retos y técnicas del backup en entornos físicos
+
+**Recuperación física: Limitaciones frente a la abstracción del hardware**
+
+La recuperación ante desastres en el mundo físico es intrínsecamente compleja debido a la **falta de separación entre el software (Sistema Operativo) y el hardware**. A diferencia de los entornos virtuales, donde el hipervisor abstrae los componentes físicos presentando un hardware estandarizado a la máquina virtual, en los entornos físicos el sistema operativo está estrechamente vinculado a los componentes específicos de la máquina donde se instaló.
+
+Esta vinculación directa genera una rigidez técnica que dificulta la movilidad de las cargas de trabajo y la recuperación rápida en caso de fallo catastrófico del servidor.
+
+### Optimización del almacenamiento: Deduplicación global en origen vs. destino
+
+**El concepto de Deduplicación Global**
+
+La deduplicación global es una capacidad arquitectónica que permite eliminar la redundancia de datos no solo dentro de un mismo trabajo de backup o un mismo nodo, sino **a través de múltiples fuentes, nodos y sitios geográficos** que comparten un repositorio común.
+
+**Importancia:**
+En los sistemas tradicionales sin deduplicación global, si el Cliente A y el Cliente B tienen el mismo archivo adjunto de correo electrónico, se almacenan dos veces (una por cada cliente). Con la deduplicación global, el sistema reconoce que el bloque de datos ya fue almacenado por el Cliente A, por lo que el Cliente B solo genera un puntero, independientemente de que sean servidores distintos.
+- **Eficiencia en entornos distribuidos:** Es fundamental para empresas con múltiples sucursales (ROBO - Remote Office/Branch Office). Solo se replican datos únicos al centro de datos principal o a la nube, evitando la rehidratación de datos intermedios.
+- **Escalabilidad:** Permite añadir más nodos al clúster de almacenamiento manteniendo una única tabla de índices global, lo que maximiza las tasas de deduplicación.
+
+**Tabla comparativa: Origen vs. Destino**
+
+Esta tabla resume los conceptos clave para el examen, contrastando el impacto en recursos:
+
+| Característica | Deduplicación en Origen (Source-Side) | Deduplicación en Destino (Target-Side) |
+| --- | --- | --- |
+| **Punto de procesamiento** | Agente en el servidor/cliente de producción. | Dispositivo de Backup (Appliance) o Servidor de Medios. |
+| **Uso de Ancho de Banda (Red)** | **Bajo / Óptimo**. Solo viajan datos únicos. Ideal para WAN. | **Alto**. Viajan todos los datos. Requiere LAN rápida. |
+| **Carga de CPU en Producción** | **Alta**. El cliente calcula los hashes. | **Nula/Baja**. El procesamiento es off-host. |
+| **Hardware necesario** | Utiliza el hardware existente del cliente. | Requiere hardware especializado (Appliance con CPU potente). |
+| **Escenario Ideal** | Oficinas remotas, portátiles, conexiones lentas, nubes híbridas. | Datacenters con LAN rápida, aplicaciones de misión crítica sensibles a latencia de CPU. |
+
+### Técnicas de "Quiescing": Cómo congelar la BD momentáneamente para el snapshot
+
+**Orquestación del proceso en entornos VMware y Windows**
+
+La técnica de quiescing no es una acción aislada, sino un procedimiento sincronizado entre tres capas lógicas: la solución de backup, el hipervisor y el sistema operativo invitado.
+
+El flujo de trabajo estándar para una base de datos como SQL Server sobre VMware vSphere sigue estos pasos secuenciales, que son frecuentemente objeto de preguntas de ordenación en exámenes:
+
+1.  **Solicitud**: El software de backup envía una orden al hipervisor (vSphere) para crear una instantánea con la opción de quiescing habilitada.
+
+2.  **Inyección en el invitado**: El hipervisor se comunica con el Sistema Operativo invitado a través de las **VMware Tools** (o Integration Services en Hyper-V).
+
+3.  **Invocación VSS**: Dentro del sistema operativo invitado, el proveedor VSS (Volume Shadow Copy Service) interactúa con el componente específico de la base de datos, conocido como **VSS Writer** (por ejemplo, SQL Server VSS Writer).
+
+4.  **Congelación (Freeze)**: El VSS Writer instruye a la base de datos para que detenga momentáneamente las operaciones de entrada/salida (I/O) y vacíe los buffers de memoria al disco. En este momento, la base de datos está "congelada" y el disco es consistente.
+
+5.  **Toma del Snapshot**: Con la I/O detenida, el hipervisor crea la instantánea del disco virtual. Al estar la base de datos en pausa, el archivo delta que se genera comienza desde un estado limpio.
+
+6.  **Deshielo (Thaw)**: Inmediatamente después de crear el snapshot (cuestión de milisegundos), se envía una señal de "deshielo". La base de datos reanuda las operaciones normales de escritura y las transacciones que estaban en cola se procesan.
+
+### Hipervisores Tipo 1 (Bare Metal) vs. Tipo 2 (Hosted): Diferencias de rendimiento y casos de uso
+
+**Diferencias de Rendimiento**
+
+El rendimiento es el factor diferenciador crítico. En un entorno de **Tipo 1**, la sobrecarga (overhead) es mínima, a menudo situada entre el **2% y el 5%** respecto a la ejecución nativa, debido a la ausencia de un sistema operativo de propósito general intermediario.
+
+Por el contrario, en los hipervisores de **Tipo 2**, cada operación de Entrada/Salida (I/O) debe atravesar el sistema operativo anfitrión, lo que genera cuellos de botella, especialmente en operaciones intensivas de disco y red.
+
+**Tabla Comparativa de Rendimiento y Arquitectura**
+
+| Característica | Tipo 1 (Bare Metal) | Tipo 2 (Hosted) |
+| --- | --- | --- |
+| **Ubicación** | Directamente sobre el Hardware | Sobre un SO Anfitrión (App) |
+| **Control de HW** | Directo y exclusivo | Mediado por el SO Anfitrión |
+| **Rendimiento** | Muy alto (Casi nativo) | Medio (Sobrecarga por el SO Host) |
+| **Seguridad** | Alta (Superficie de ataque mínima) | Media (Vulnerable a fallos del Host OS) |
+| **Gestión** | Consola remota o CLI | Interfaz gráfica local (GUI) |
+
+### Técnicas: Virtualización completa, Emulación y Paravirtualización (Concepto de drivers optimizados)
+
+**Paravirtualización**
+
+La **paravirtualización** modifica el núcleo (kernel) del sistema operativo huésped para que sea consciente de que se está ejecutando en un entorno virtualizado.
+- **Hiperllamadas (Hypercalls)**: En lugar de intentar ejecutar instrucciones privilegiadas directamente (lo que causaría un error o una intercepción costosa), el sistema operativo modificado coopera con el hipervisor enviándole comandos explícitos llamados hypercalls para realizar operaciones críticas (como gestión de memoria o interrupciones).
+- **Ventaja**: Reduce drásticamente la sobrecarga de virtualización (overhead) al eliminar la necesidad de emular hardware complejo o realizar traducciones binarias continuas.
+- **Desventaja**: Requiere acceso al código fuente del sistema operativo para modificarlo (común en Linux/Unix), lo cual históricamente limitaba su uso en sistemas propietarios como Windows (hasta la llegada de los drivers paravirtualizados).
+
+**Tabla Comparativa de Técnicas**
+
+| Característica | Emulación | Virtualización Completa | Paravirtualización |
+| --- | --- | --- | --- |
+| **SO Huésped** | Sin modificar | Sin modificar | **Modificado** (sabe que es VM) |
+| **Arquitectura** | Cruzada (ej. ARM en x86) | Misma que el Host | Misma que el Host |
+| **Mecanismo** | Traducción de instrucciones | Trap & Emulate / HW Assist | **Hypercalls** |
+| **Rendimiento** | Muy bajo | Alto (con VT-x/AMD-V) | Muy Alto |
+
+### Protocolos y Plataformas
+
+**Protocolos de visualización remota: RDP, ICA/HDX, PCoIP y Blast Extreme**
+
+Los protocolos de visualización remota constituyen el "lenguaje" mediante el cual el servidor (donde se ejecuta el escritorio virtual) y el dispositivo cliente se comunican. Su función principal es transmitir la interfaz gráfica (píxeles o primitivas gráficas) desde el centro de datos al usuario y devolver las interacciones de los periféricos (teclado, ratón, dispositivos USB) al servidor.
+
+La evolución de estos protocolos ha sido crítica para el éxito de VDI, pasando de simples transmisiones de pantalla a algoritmos inteligentes capaces de detectar el tipo de contenido (texto, vídeo, gráficos 3D) para aplicar la compresión más adecuada y garantizar una experiencia de usuario fluida incluso en redes con latencia o ancho de banda limitado.
+
+### Protocolos de visualización remota: RDP, ICA/HDX, PCoIP y Blast Extreme
+
+**RDP (Remote Desktop Protocol)**
+
+Es el protocolo nativo desarrollado por Microsoft para sus servicios de Terminal Services y Escritorio Remoto.
+- **Funcionamiento:** Originalmente diseñado para transmitir comandos gráficos de bajo nivel (GDI), ha evolucionado significativamente con extensiones como **RemoteFX** para soportar la redirección de GPU y contenido multimedia avanzado.
+- **Uso:** Es el estándar "de facto" en entornos Windows debido a su ubicuidad y coste cero (incluido en el SO). Es ideal para redes locales (LAN) o entornos donde el ancho de banda no es una restricción crítica.
+- **Limitaciones:** Históricamente ha mostrado un rendimiento inferior frente a sus competidores en redes WAN (Internet) con alta latencia o pérdida de paquetes, aunque versiones recientes han mejorado mediante el uso de transporte UDP y codificación H.264.
+
+**ICA (Independent Computing Architecture) y HDX**
+
+**ICA** es el protocolo propietario de Citrix, diseñado específicamente para separar la lógica de procesamiento de la interfaz de usuario. Sobre este protocolo se construye la tecnología **HDX** (High Definition Experience).
+- **Eficiencia:** Es reconocido en el mercado por su extrema eficiencia en el consumo de ancho de banda, permitiendo conexiones funcionales incluso en redes muy lentas (optimizaciones para 14 Kbps en el pasado) o con alta latencia.
+- **HDX:** Es un conjunto de tecnologías que optimizan la experiencia multimedia. Incluye capacidades como "Flash Redirection" o la optimización para comunicaciones unificadas (Teams, Skype), donde el procesamiento del vídeo se descarga al dispositivo cliente para no saturar el servidor.
+- **Puertos:** Opera tradicionalmente sobre el puerto TCP 1494 o el 2598 cuando se utiliza Session Reliability.
+
+**PCoIP (PC-over-IP)**
+
+Desarrollado originalmente por Teradici y adoptado ampliamente por VMware Horizon (hasta la llegada de Blast) y Amazon Workspaces.
+- **Enfoque:** Es un protocolo basado en píxeles que comprime, cifra y codifica la pantalla completa como imágenes de mapa de bits. Utiliza predominantemente el protocolo de transporte UDP para garantizar la entrega rápida de imágenes en tiempo real.
+- **Calidad de imagen:** Destaca por su capacidad para ofrecer "Build-to-Lossless" (construcción hasta sin pérdida), lo que lo hace ideal para diseñadores gráficos, radiología o edición de vídeo donde la fidelidad del píxel es crítica.
+- **Hardware:** Está muy ligado al concepto de **Zero Client**, existiendo chips de hardware dedicados (como el TERA2) que decodifican PCoIP nativamente, ofreciendo una seguridad máxima y latencia mínima.
+
+**Blast Extreme**
+
+Es el protocolo moderno desarrollado por VMware (ahora parte de la plataforma Omnissa) diseñado específicamente para la era de la nube móvil.
+- **Códecs modernos:** Se basa en estándares de compresión de vídeo de la industria como **H.264** (AVC) y **H.265** (HEVC). Esto permite aprovechar la decodificación por hardware presente en la gran mayoría de dispositivos modernos (smartphones, tablets, portátiles básicos), reduciendo drásticamente el consumo de batería en el cliente.
+- **Transporte adaptativo (BEAT):** Incorpora una tecnología llamada Blast Extreme Adaptive Transport, que alterna dinámicamente entre TCP y UDP. Esto le permite mantener una experiencia fluida incluso en redes públicas con alta pérdida de paquetes (hasta un 20%), superando las limitaciones tradicionales de TCP en entornos inestables.
+
+**Tabla comparativa de protocolos**
+
+- Característica: **Fabricante**; RDP / RemoteFX: Microsoft; ICA / HDX: Citrix; PCoIP: Teradici / HP; Blast Extreme: VMware / Omnissa
+- Característica: **Base tecnológica**; RDP / RemoteFX: Primitivas gráficas / H.264; ICA / HDX: Canales virtuales optimizados; PCoIP: Streaming de píxeles (UDP); Blast Extreme: H.264 / HEVC
+- Característica: **Fortaleza principal**; RDP / RemoteFX: Integración nativa Windows; ICA / HDX: Rendimiento en redes lentas (WAN); PCoIP: Fidelidad gráfica (Lossless); Blast Extreme: Movilidad y redes inestables
+- Característica: **Uso de ancho de banda**; RDP / RemoteFX: Medio/Alto; ICA / HDX: Muy Bajo/Eficiente; PCoIP: Variable (Alto en multimedia); Blast Extreme: Optimizado (H.264)
+
+### Consideraciones de seguridad y backup en entornos de escritorio
+
+**Seguridad de la Infraestructura: Micro-segmentación y Antivirus**
+
+Dentro del centro de datos, la seguridad debe evitar que una amenaza que comprometa un escritorio virtual se propague lateralmente a otros escritorios o a los servidores backend.
+- **Micro-segmentación:** A diferencia de las VLANs tradicionales, la micro-segmentación (implementada por soluciones como VMware NSX) aplica reglas de firewall a nivel de la tarjeta de red virtual (vNIC) de cada escritorio. Esto permite aislar completamente un escritorio de otro, impidiendo que un malware o ransomware salte entre máquinas virtuales dentro de la misma red.
+- **Antivirus sin Agentes (Agentless):** En entornos VDI, ejecutar un agente antivirus tradicional en cada máquina virtual consume excesivos recursos (IOPS y CPU), provocando "tormentas de antivirus". La mejor práctica es utilizar soluciones de seguridad optimizadas para virtualización (como Bitdefender GravityZone o VMware Carbon Black) que descargan el procesamiento del escaneo a un appliance de seguridad dedicado en el hipervisor (Offloading), evitando la duplicidad de firmas y escaneos.
+- **Parcheo Centralizado:** En entornos no persistentes, la seguridad del sistema operativo se gestiona actualizando una única "Imagen Maestra" (Golden Image). Una vez parcheada la imagen base, todos los escritorios generados a partir de ella nacen actualizados y seguros en el siguiente reinicio, eliminando la brecha de cumplimiento típica de los PCs físicos.
+
 **Fuentes:** [PostgreSQL: Backup and Restore](https://www.postgresql.org/docs/current/backup.html); [PostgreSQL: mantenimiento](https://www.postgresql.org/docs/current/maintenance.html); [Microsoft SQL Server: backup y restore](https://learn.microsoft.com/sql/relational-databases/backup-restore/); [Microsoft Hyper-V](https://learn.microsoft.com/windows-server/virtualization/hyper-v/); [Red Hat: almacenamiento](https://docs.redhat.com/); [NIST SP 800-34: contingencia](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final). Ejemplos y casos propios.

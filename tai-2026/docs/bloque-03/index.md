@@ -1,6 +1,6 @@
 # Bloque 3. Desarrollo de sistemas
 
-Primera edición desarrollada, 28 de diciembre de 2026: 103 páginas y 40.053 palabras, con laboratorios, ejemplos de código, autoevaluación y referencias. El contenido sigue el [programa oficial, anexo V](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839).
+Edición ampliada, 29 de diciembre de 2026: 186 páginas y 69.466 palabras, con laboratorios, ejemplos de código, autoevaluación y referencias. El contenido sigue el [programa oficial, anexo V](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839).
 
 [Descargar PDF del bloque III](https://github.com/jossanmar9/opos/raw/refs/heads/main/tai-2026/pdf/TAI_Bloque_03.pdf).
 

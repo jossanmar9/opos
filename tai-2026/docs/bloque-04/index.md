@@ -1,6 +1,6 @@
 # Bloque 4. Sistemas y comunicaciones
 
-Diez temas desarrollados conforme a los epígrafes del [programa oficial](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839). 34.953 palabras en las fuentes Markdown. PDF de 89 páginas, con portada, índice navegable, texto justificado y numeración.
+Diez temas desarrollados conforme a los epígrafes del [programa oficial](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839). 77.223 palabras en las fuentes Markdown. PDF de 199 páginas, con portada, índice navegable, texto justificado y numeración.
 
 [Descargar PDF del bloque IV](https://github.com/jossanmar9/opos/raw/refs/heads/main/tai-2026/pdf/TAI_Bloque_04.pdf)
 

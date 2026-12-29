@@ -115,7 +115,7 @@ def furniture(canvas, doc):
         canvas.setFont("Study", 8.5)
         canvas.drawRightString(w - MARGIN, h - 31, "Convocatoria noviembre de 2026")
         canvas.line(MARGIN, 36, w - MARGIN, 36)
-        canvas.drawString(MARGIN, 22, "Material independiente · CC BY-SA 4.0")
+        canvas.drawString(MARGIN, 22, "Material independiente · CC BY-SA 4.0 / MIT")
         canvas.drawRightString(w - MARGIN, 22, str(doc.page))
     canvas.restoreState()
 
@@ -148,7 +148,7 @@ def body(md):
             while i < len(lines) and not lines[i].strip().startswith("```"):
                 code.append(lines[i])
                 i += 1
-            out.append(Preformatted("\n".join(code), STYLE["code"]))
+            out.append(Preformatted("\n".join(code), STYLE["code"], maxLineLength=82, splitChars=" ,;-", newLineChars="    "))
             i += 1
             continue
         if s.startswith("|") and i+1 < len(lines) and re.match(r"^\s*\|\s*[-:]+", lines[i+1]):
@@ -185,8 +185,8 @@ def build(edition, groups):
         para(label, "cover_title"), para(subtitle, "cover_sub"),
         Table([[""]], colWidths=[WIDTH], rowHeights=[5], style=[("BACKGROUND",(0,0),(-1,-1),TEAL)]),
         Spacer(1, 24), para("Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado (C1). Ingreso libre.", "cover_small"),
-        para("Programa de referencia: BOE de 26 de noviembre de 2026 · Anexo V. Edición de estudio, 28 de diciembre de 2026.", "cover_small"),
-        para("Teoría, ejemplos, autoevaluación y referencias normativas. Material independiente; no sustituye la consulta del texto oficial.", "cover_small"),
+        para("Programa de referencia: BOE de 26 de noviembre de 2026 · Anexo V. Edición ampliada, 29 de diciembre de 2026.", "cover_small"),
+        para("Teoría, ejemplos, autoevaluación y referencias normativas. Material independiente; no sustituye la consulta del texto oficial. Incluye apartados adaptados con licencia MIT y atribución por tema.", "cover_small"),
         para("https://github.com/jossanmar9/opos/tree/main/tai-2026", "cover_small"),
         PageBreak(), para("Índice", "cover_title"),
         para("Selecciona un tema o apartado para ir a su página.", "cover_small"),
@@ -208,6 +208,12 @@ def build(edition, groups):
             if full:
                 md = md.replace("# ", f"# Bloque {b+1} · ", 1)
             story.extend(body(md))
+    story.append(PageBreak())
+    story.append(para("Licencias y atribución", "h2"))
+    story.append(para("El material propio se publica bajo CC BY-SA 4.0. Las secciones identificadas como adaptaciones de Gabrilov / tai mantienen la atribución y el aviso de licencia MIT siguientes. Se han seleccionado y adaptado contenidos y formato; no se garantiza una revisión técnica independiente de cada afirmación."))
+    story.append(para("Fuente: [Gabrilov / tai](https://github.com/gabrilov/tai).", "source"))
+    for paragraph in (ROOT / "LICENSE-MIT-GABRILOV.txt").read_text(encoding="utf-8").split("\n\n"):
+        story.append(para(" ".join(paragraph.splitlines())))
     target = OUT / name
     doc = StudyDoc(str(target), pagesize=A4, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=55,
                    bottomMargin=49, title=f"TAI Libre — {label}: {subtitle}", author="TAI Libre",

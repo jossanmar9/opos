@@ -295,5 +295,294 @@ def suma(valores):
 
 Todos recorren una colección, pero las dos primeras versiones lanzan error por desbordamiento de int gracias a mecanismos explícitos, mientras la tercera admite enteros grandes. El propósito es distinguir contrato, tipo y sintaxis: trasladar un algoritmo entre lenguajes implica comprobar sus garantías, no sustituir palabras reservadas. En C# checked afecta operaciones integrales relevantes; Java Math.addExact lanza ArithmeticException si excede rango.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_2](https://github.com/gabrilov/tai/blob/main/md/b3_2.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Evolución y generaciones
+
+**Tercera generación: Lenguajes de alto nivel**
+
+Son lenguajes de propósito general cuyas instrucciones se aproximan al lenguaje natural humano y al lenguaje matemático.
+- **Propiedades**: Son independientes del hardware, lo que facilita la portabilidad de los programas.
+- **Traducción**: Utilizan compiladores o intérpretes para generar el código ejecutable.
+- **Ejemplos clave**:
+- **Fortran (1957)**: Primer lenguaje de alto nivel de propósito general con implementación funcional.
+- **COBOL (1960)**: Orientado a aplicaciones de gestión empresarial.
+- **C (1972)**: Considerado de "nivel medio" por combinar potencia de alto nivel con acceso directo a la máquina.
+- **Java y C#**: Lenguajes orientados a objetos que dominan la arquitectura actual.
+
+**Referencia de examen**: Según la pregunta 3 del material de estudio, los lenguajes orientados a objetos como Java o C# se clasifican técnicamente dentro de la **tercera generación**.
+
+### Traducción del código
+
+**Tipos de traducción: Compilados e Interpretados**
+
+Existen dos filosofías principales para realizar esta traducción, cada una con implicaciones directas en el rendimiento y la portabilidad del software:
+
+**A) Lenguajes compilados**
+Un compilador traduce el programa fuente de forma íntegra antes de su ejecución, generando un archivo independiente (código objeto o ejecutable).
+- **Funcionamiento:** El traductor analiza todo el código y realiza optimizaciones globales antes de generar el binario final.
+- **Ventajas:** Máximo rendimiento y velocidad de ejecución, ya que el hardware no pierde tiempo traduciendo durante la marcha.
+- **Inconvenientes:** El proceso de compilación puede ser lento; ante cualquier cambio, debe recompilarse todo el módulo afectado.
+- **Ejemplos:** C, C++, Pascal, Ada, Fortran.
+
+**B) Lenguajes interpretados**
+Un intérprete no genera un archivo objeto persistente. En su lugar, lee el código fuente y lo ejecuta instrucción por instrucción en tiempo real.
+- **Funcionamiento:** Actúa como un emulador de una máquina abstracta. Se compone habitualmente de un **analizador** (genera un árbol sintáctico interno) y un **emulador** (ejecuta dicho árbol sobre la máquina real).
+- **Ventajas:** Mayor rapidez en el ciclo de desarrollo (no hay fase de espera de compilación) y gran portabilidad entre plataformas.
+- **Inconvenientes:** Son sensiblemente más lentos (hasta varias veces menos que un compilado) y consumen más memoria, ya que el traductor debe estar activo durante la ejecución.
+- **Ejemplos:** PHP, Python, JavaScript, Lisp.
+
+**C) Traducción mixta (Híbrida)**
+Muchos lenguajes modernos utilizan un enfoque intermedio. El código fuente se compila a un lenguaje intermedio (Bytecode) que luego es ejecutado por una máquina virtual o compilado en tiempo real (JIT).
+
+**Conceptos avanzados de traducción**
+
+En el entorno TAI es fundamental distinguir conceptos específicos que aparecen en arquitecturas como Java o .NET:
+- **Compilador cruzado (Cross-compiler):** Programa capaz de crear código ejecutable para una plataforma o arquitectura distinta a aquella en la que el compilador se está ejecutando.
+- **Transpilador (Transpiler):** Traductor de código fuente a código fuente. Traduce un lenguaje de alto nivel a otro de nivel similar (ejemplo: de TypeScript a JavaScript).
+- **Bytecode / MSIL:** Código intermedio e independiente de la plataforma. En Java se denomina Bytecode y en .NET se conoce como MSIL (Microsoft Intermediate Language).
+- **Máquina Virtual (JVM / CLR):** Entorno de ejecución que interpreta o compila el código intermedio (Bytecode/MSIL) para adaptarlo a la máquina real. Ejemplos son la JVM (Java Virtual Machine) y el CLR (Common Language Runtime) de .NET.
+- **Compilador JIT (Just-In-Time) / Adaptive Compiler:** Componente de la máquina virtual que compila el código intermedio a código máquina nativo justo antes de ejecutarlo, optimizando las partes críticas (hot spots) para ganar velocidad.
+- **REPL (Read-Eval-Print-Loop):** Modo interactivo de los intérpretes donde el programador introduce una instrucción, el sistema la evalúa, imprime el resultado y vuelve a esperar otra orden. Es ideal para pruebas rápidas y aprendizaje.
+
+### Conceptos avanzados de traducción
+
+**El proceso de creación de un programa ejecutable**
+
+La transformación del código fuente en un programa listo para funcionar sigue una secuencia modular de pasos técnicos:
+
+```terminal
+Flujo de Creación de Software
+│
+├── 1. Código Fuente (.c, .java, .py)
+│   └── Escrito por el programador siguiendo la sintaxis.
+│
+├── 2. Preprocesador
+│   └── Gestiona directivas (como #include en C) y macros antes de la traducción real.
+│
+├── 3. Compilador / Ensamblador
+│   └── Traduce el código fuente a código objeto (lenguaje máquina no enlazado).
+│
+├── 4. Enlazador (Linker)
+│   └── UNE los distintos módulos de código objeto y las librerías necesarias en un único archivo ejecutable.
+│
+├── 5. Depurador (Debugger)
+│   └── Herramienta que permite la ejecución paso a paso para localizar y corregir errores lógicos.
+│
+└── 6. Código Ejecutable (.exe, .jar)
+    └── Programa final listo para ser procesado por el SO.
+```
+
+### Reglas de evaluación: Precedencia y asociatividad de operadores
+
+**Asociatividad de los operadores**
+
+Cuando dos operadores tienen la **misma precedencia**, la asociatividad determina el orden en el que se realizan las operaciones.
+
+```terminal
+Dirección de Evaluación
+│
+├── Asociatividad a la izquierda (Izquierda a Derecha)
+│   └── La mayoría de los operadores binarios (ej. `a + b - c` se evalúa como `(a + b) - c`).
+│
+└── Asociatividad a la derecha (Derecha a Izquierda)
+    └── Operadores de asignación y el operador condicional (ej. `x = y = z` se evalúa como `x = (y = z)`).
+```
+
+Esta distinción es vital para el opositor, ya que en el examen TAI pueden aparecer preguntas de traza de código donde el orden de asignación sea la clave.
+
+### Gestión de parámetros
+
+**Paso por referencia**
+
+Este mecanismo permite que el subprograma actúe directamente sobre la variable original del programa llamador.
+- **Funcionamiento:** No se envía el valor, sino la dirección de memoria de la variable original. El parámetro formal y el actual se tratan técnicamente como una sola variable.
+- **Efecto en la memoria:** Supone un ahorro de recursos cuando se manejan estructuras de datos grandes, ya que no se duplica la información en la pila.
+- **Consecuencias:** Cualquier cambio realizado en el subprograma modifica automáticamente el valor de la variable original. Se utiliza para parámetros de entrada/salida.
+
+### Visibilidad y memoria: Ámbito, variables estáticas y gestión de memoria
+
+En el desarrollo de software profesional, la correcta administración de la visibilidad y la memoria es crucial para garantizar que los programas sean fiables y eficaces. La visibilidad determina en qué partes del código es accesible un identificador, mientras que la gestión de memoria define cómo se reserva espacio físico para los datos durante la ejecución.
+
+```terminal
+Organización de la Memoria y Visibilidad
+│
+├── Ámbito (Visibilidad)
+│   ├── Global (Todo el programa)
+│   └── Local (Bloque o función específica)
+│
+└── Gestión de Memoria
+    ├── Stack (Memoria estática/automática para llamadas)
+    └── Heap (Memoria dinámica para objetos y estructuras)
+```
+
+**Ámbito de las variables (Scope)**
+
+El **ámbito de una variable** se define técnicamente como el lugar o conjunto de sentencias dentro de un programa donde una variable puede ser utilizada o referenciada.
+- **Variables globales:** Son aquellas declaradas fuera de cualquier bloque o función y son accesibles desde cualquier punto del programa. Su tiempo de vida suele coincidir con la ejecución completa del programa.
+- **Variables locales:** Son variables declaradas dentro de un bloque de código o función y solo son accesibles dentro del mismo. Un parámetro formal también se considera una declaración local al bloque de la función.
+
+**Regla de ocultación:** Cuando existe una variable local con el mismo nombre que una global, la local "oculta" a la global dentro de su bloque de ejecución.
+
+**Independencia modular:** Un buen diseño modular exige evitar el uso de variables globales, utilizando en su lugar variables locales y paso de parámetros, lo que garantiza que las funciones sean reutilizables y no produzcan "efectos laterales" imprevistos.
+
+**Variables estáticas**
+
+Las variables estáticas representan una categoría especial en la gestión de memoria y visibilidad.
+- **Persistencia:** Una variable estática declarada dentro de una función conserva su valor entre diferentes llamadas sucesivas a dicha función. A diferencia de las locales comunes, no se destruye al finalizar el bloque.
+- **Contexto de clase (Java/C#):** En lenguajes orientados a objetos, la palabra clave `static` indica que el valor es compartido por la clase y todas sus subclases, existiendo una única copia para todas las instancias.
+- **Definición en compilación:** El tamaño de las estructuras estáticas queda definido durante la compilación del programa y no puede modificarse durante la ejecución.
+
+### Gestión de memoria: Stack y Heap
+
+**Memoria Heap (Memoria dinámica)**
+
+Es el área de memoria utilizada para la asignación dinámica de datos en tiempo de ejecución.
+- **Funcionamiento:** Se reserva espacio mediante instrucciones específicas (como `malloc` en C o `new` en Java/C#) según las necesidades del programa.
+- **Gestión:** En lenguajes como C, el programador es responsable de liberar esta memoria; en entornos como Java o .NET, existe un **recolector de basura** (Garbage Collector) que libera automáticamente la memoria de objetos no utilizados.
+
+| Característica | Memoria Stack | Memoria Heap |
+| --- | --- | --- |
+| **Estructura** | LIFO (Pila) | Libre / Árbol |
+| **Contenido** | Variables locales y parámetros | Objetos y asignación dinámica |
+| **Gestión** | Automática por el procesador | Manual o por Garbage Collector |
+| **Tamaño** | Limitado y fijo por el SO | Flexible y mayor tamaño |
+
+### Diseño modular: Principios de cohesión y acoplamiento
+
+El diseño modular es la evolución de la programación estructurada y se basa en la técnica de **diseño descendente (top-down)**. Consiste en dividir un problema complejo en subproblemas o módulos independientes que pueden ser resueltos por separado para luego recomponer los resultados. 
+
+Para que un sistema modular sea de alta calidad, fácil de mantener y reutilizable, el ingeniero de software debe guiarse por dos métricas fundamentales: la **cohesión** (que debe ser máxima) y el **acoplamiento** (que debe ser mínimo).
+
+```terminal
+Objetivos del Diseño Modular
+│
+├── Maximizar la Cohesión (Interior del módulo)
+│   └── Que los elementos de un módulo estén fuertemente relacionados.
+│
+└── Minimizar el Acoplamiento (Relación entre módulos)
+    └── Que la interdependencia entre módulos sea la menor posible.
+```
+
+### Cohesión (Máxima)
+
+**Niveles de cohesión (de mejor a peor)**
+
+| Tipo de Cohesión | Calidad | Descripción Técnica |
+| --- | --- | --- |
+| **Funcional** | El más deseable | Todos los elementos del módulo cooperan para realizar una única función. |
+| **Secuencial** | Alta | La salida de un elemento es la entrada del siguiente, formando una cadena de tareas. |
+| **Comunicación / Datos** | Media-Alta | Todos los elementos operan sobre el mismo conjunto de datos de entrada/salida. |
+| **Procedimental** | Media | Elementos relacionados por un procedimiento y deben ejecutarse en un orden determinado. |
+| **Lógica** | Baja-Media | El módulo realiza tareas relacionadas lógicamente, como un módulo que agrupa todas las funciones matemáticas. |
+| **Temporal** | Baja | Las tareas están relacionadas solo porque deben ejecutarse en el mismo intervalo de tiempo. |
+| **Casual (Coincidencial)** | El menos deseado | No hay una relación real entre los elementos; se agrupan por conveniencia arbitraria. |
+
+### Acoplamiento (Mínimo)
+
+**Grados de acoplamiento (de mejor a peor)**
+
+| Tipo de Acoplamiento | Calidad | Descripción Técnica |
+| --- | --- | --- |
+| **Normal** | Muy deseable | Un módulo llama a otro de nivel inferior intercambiando únicamente datos simples. |
+| **De datos** | Muy bajo (Bueno) | Los módulos se comunican estrictamente mediante parámetros de datos elementales. |
+| **De marca (Stamp)** | Bajo | La comunicación se realiza a través de estructuras de datos completas (ej. pasar un registro entero). |
+| **De control** | Medio | Un módulo pasa a otro indicadores de control (flags) que alteran su lógica interna. |
+| **Externo** | Medio-Alto | Los módulos están ligados a componentes externos como dispositivos de E/S o protocolos. |
+| **Común** | Alto | Varios módulos acceden y pueden modificar un área común de datos (variables globales). |
+| **De contenido** | El menos deseable | Un módulo accede directamente a la lógica interna o a los datos de otro módulo. |
+
+### Registros (Structs)
+
+Un **registro** (conocido en lenguajes como C como `struct`) es una estructura de datos interna y estática que permite agrupar un número fijo y finito de elementos de **distinto tipo y tamaño** bajo un mismo identificador común. A diferencia de los vectores, que son colecciones de datos del mismo tipo, los registros permiten organizar información relacionada lógicamente pero técnicamente diversa.
+
+```terminal
+Estructura de un Registro (Struct)
+│
+├── Registro (Nombre común)
+│   ├── Campo 1 (Tipo Simple: ej. int)
+│   ├── Campo 2 (Tipo Simple: ej. float)
+│   ├── Campo 3 (Tipo Compuesto: ej. String o Vector)
+│   └── Campo n (Tipo Estructurado: ej. otro Struct)
+│
+└── Características Clave
+    ├── Heterogeneidad: Permite distintos tipos de datos.
+    ├── Campos: Cada elemento tiene un identificador propio.
+    └── Estática: Su estructura se define en tiempo de compilación.
+```
+
+**Definición de campos y tipos heterogéneos**
+
+La principal potencia de los registros reside en su capacidad para representar entidades del mundo real mediante la combinación de diferentes tipos de datos.
+- **Campo:** Es cada una de las variables individuales que componen el registro. Los campos suelen mantener una relación lógica entre sí (por ejemplo, el nombre, la edad y el sueldo de un empleado).
+- **Tipos de datos heterogéneos:** Un registro puede contener tanto tipos de datos simples (enteros, caracteres, booleanos) como tipos estructurados estáticos (vectores u otros registros anidados).
+- **Reserva de memoria:** Cuando se declara un registro, el compilador reserva automáticamente espacio físico en posiciones consecutivas de memoria para albergar todos sus campos.
+
+**Implementación y manipulación técnica**
+
+En el lenguaje C, el registro se denomina formalmente **estructura** y se define mediante la palabra reservada `struct`.
+
+1.  **Sintaxis de definición:** Se especifica el nombre de la estructura y la lista de sus campos con sus respectivos tipos.
+2.  **Acceso a los campos:** Cada campo se referencia utilizando el nombre de la variable de tipo registro, seguido de un **operador punto (.)** y el identificador del campo.
+3.  **Instrucción de asignación:** Una de las ventajas técnicas es que la información de un registro completo se puede asignar a otro del mismo tipo mediante una única instrucción, sin necesidad de copiar campo a campo.
+
+**Ejemplo de estructura en C:**
+```c
+struct empleado {
+    int id;              // Tipo numérico entero
+    char nombre;     // Vector de caracteres
+    float sueldo;        // Tipo numérico real
+};
+```
+
+**Registro Lógico vs. Registro Físico**
+
+En el estudio de sistemas de archivos y bases de datos, es vital distinguir entre estas dos acepciones técnicas:
+
+| Concepto | Definición Técnica |
+| --- | --- |
+| **Registro Lógico** | Estructura de datos referente a una entidad (fichas) tratada como unidad por el programa. |
+| **Registro Físico (Bloque)** | Cantidad de información que el sistema puede transferir en una sola operación de E/S. |
+| **Factor de Bloqueo** | Número de registros lógicos contenidos en un solo bloque físico. |
+| **Registro Bloqueado** | Cuando un bloque físico contiene varios registros lógicos. |
+| **Registro Expandido** | Cuando un registro lógico es tan grande que ocupa varios bloques físicos. |
+
+### Herramientas de diseño: Pseudocódigo y diagramas de flujo
+
+**Pseudocódigo**
+
+El pseudocódigo es una técnica que permite expresar la secuencia lógica de un programa utilizando **lenguaje natural** sujeto a unas determinadas normas o convenciones de programación.
+- **Finalidad:** Sirve de soporte previo a la programación real, facilitando la codificación posterior en cualquier lenguaje.
+- **Diseño descendente (Top-down):** Gracias a su flexibilidad, permite obtener la solución de un problema mediante aproximaciones sucesivas, refinando las acciones complejas en otras más simples.
+- **Estructura técnica:** Todo programa en pseudocódigo consta de dos bloques fundamentales:
+
+    1.  **Entorno:** Descripción detallada de los datos (variables y constantes) indicando su nombre y tipo (numérico, alfanumérico, lógico).
+ 
+    2.  **Algoritmo:** Descripción de las acciones y sentencias de control que manipulan los datos del entorno para obtener el resultado.
+
+**Diagramas de flujo (Ordinogramas)**
+
+Los diagramas de flujo de programas, técnicamente denominados **ordinogramas**, son representaciones gráficas que muestran la secuencia lógica y detallada de las operaciones de un algoritmo mediante símbolos estándar conectados por líneas de flujo.
+- **Reglas de construcción:** Deben reflejar siempre un "INICIO" y un "FIN", siguiendo un orden de ejecución de arriba abajo y de izquierda a derecha.
+- **Prohibiciones técnicas:** Queda terminantemente prohibido el cruce de líneas de flujo, ya que indicaría un mal diseño del ordinograma.
+- **Flujo de control:** Un símbolo de proceso puede recibir varias líneas de flujo, pero de él solo puede partir una; un símbolo de decisión (rombo) debe tener exactamente dos salidas (verdadero/falso).
+
+**Simbología normalizada (ISO/ANSI)**
+
+Para facilitar el intercambio de documentación técnica, los símbolos utilizados deben estar normalizados siguiendo estándares como ISO o ANSI.
+
+| Símbolo | Función Técnica | Descripción |
+| --- | --- | --- |
+| **Terminal (Óvalo)** | Inicio / Fin | Indica el comienzo, el final o una parada necesaria en el programa. |
+| **Entrada/Salida (Paralelogramo)** | Operación E/S | Introducción de datos desde un periférico o salida de resultados. |
+| **Proceso (Rectángulo)** | Operación | Cualquier tipo de procesamiento o elaboración de datos en memoria. |
+| **Subprograma (Rectángulo con bandas)** | Rutina | Llamada a un módulo independiente que devuelve el control al principal. |
+| **Decisión (Rombo)** | Condicional | Selección entre dos caminos alternativos según un resultado lógico. |
+| **Conector (Círculo)** | Enlace | Reagrupamiento de líneas de flujo en la misma página. |
+| **Conector de página (Pentágono)** | Enlace externo | Unión entre partes del diseño situadas en distintas páginas. |
 
 **Fuentes:** [Python: tutorial oficial](https://docs.python.org/3/tutorial/); [Java Language Specification](https://docs.oracle.com/javase/specs/); [C#: documentación del lenguaje](https://learn.microsoft.com/dotnet/csharp/); [MDN: JavaScript](https://developer.mozilla.org/docs/Web/JavaScript). Ejemplos originales.

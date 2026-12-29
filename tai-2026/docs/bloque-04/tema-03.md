@@ -198,4 +198,276 @@ En el despliegue documental, imagen de aplicación versionada e inmutable, almac
 
 El responsable debe validar exportación/restauración de documentos, recuperación de base de datos, permisos, tiempos de respuesta, trazabilidad y dependencia de servicios cloud. Una réplica síncrona puede reducir pérdida ante fallo de nodo, pero replica también ciertos cambios erróneos; conservar copias independientes. Acordar RPO/RTO por servicio: correo puede tolerar cola temporal, expediente puede tener impacto diferente. Un SLA mensual de 99,9% permite aproximadamente 43,2 minutos de indisponibilidad en un mes de treinta días bajo cálculo simple, sujeto a exclusiones y medición contractual. El SLA del proveedor no sustituye el objetivo extremo a extremo desde usuario hasta datos.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_3](https://github.com/gabrilov/tai/blob/main/md/b4_3.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Gestión de spam y filtrado
+
+**Filtros bayesianos**
+
+Los **filtros bayesianos** representan una de las técnicas más eficaces y extendidas en la lucha contra el correo no deseado (spam). A diferencia de las listas negras (basadas en la reputación del origen) o los filtros de reglas estáticas, los filtros bayesianos son sistemas de **filtrado basado en contenido** que utilizan algoritmos de aprendizaje automático (Machine Learning) para calcular la probabilidad de que un mensaje sea spam basándose en las palabras o "tokens" que contiene.
+
+Su fundamento matemático reside en el **Teorema de Bayes**, utilizado para predecir la probabilidad de un evento basándose en el conocimiento previo de las condiciones que podrían estar relacionadas con ese evento.
+
+### Filtros bayesianos
+
+**Fases del Proceso de Filtrado**
+
+El funcionamiento de un filtro bayesiano es dinámico y se adapta al flujo de correo de la organización.
+
+1.  **Entrenamiento (Training):**
+    El filtro necesita ser alimentado inicialmente con dos corpus de mensajes: uno de **Spam** (correo basura confirmado) y otro de **Ham** (correo legítimo). El sistema analiza estos textos y construye una base de datos de frecuencias de palabras (tokens).
+- Existen métodos de entrenamiento como **TEFT** (Train Every Thing), **TOE** (Train Only Errors) o **TUNE** (Train Until No Errors).
+
+2.  **Tokenización y Cálculo de Probabilidades Locales:**
+    Cuando llega un nuevo mensaje, el sistema lo descompone en tokens (palabras o n-gramas). Para cada token, calcula una probabilidad local de ser spam.
+- Suavizado (Smoothing): Dado que algunas palabras pueden no haber aparecido nunca en el entrenamiento (frecuencia cero), se aplican técnicas matemáticas (como la Ley de Lidstone o parámetros \epsilon) para evitar divisiones por cero o probabilidades absolutas de 0 o 1, que desestabilizarían el cálculo total.
+
+3.  **Combinación y Puntuación (Scoring):**
+    Las probabilidades individuales de las palabras más significativas del mensaje se combinan utilizando la regla de la cadena de Bayes (Bayesian chain rule) para generar una probabilidad global para todo el mensaje.
+- Si la probabilidad final supera un **umbral** predefinido (típicamente 0.5 o superior, dependiendo de la agresividad deseada), el mensaje se clasifica como spam.
+
+**Adaptabilidad y Contramedidas**
+
+Una de las mayores fortalezas del filtrado bayesiano es su capacidad de **aprendizaje continuo**. A medida que los usuarios marcan falsos positivos o falsos negativos, el filtro actualiza su base de datos de probabilidades, adaptándose al vocabulario específico de la organización y a las nuevas tácticas de los spammers.
+
+Sin embargo, los spammers han desarrollado técnicas para engañar a estos filtros, conocidas como:
+- **Ensalada de palabras (Word Salad/Dictionary Salad):** Inclusión de grandes bloques de palabras aleatorias o texto legítimo invisible para diluir la probabilidad de spam de las palabras clave prohibidas.
+- **Ataques de palabras buenas (Good Word Attacks):** Inserción deliberada de palabras que típicamente tienen una alta probabilidad de ser ham para sesgar el cálculo bayesiano hacia la legitimidad.
+
+Para superar las limitaciones del modelo "ingenuo" y estos ataques, se han propuesto modelos más avanzados como el **Filtrado Markoviano**, que considera la secuencia y relación entre palabras adyacentes, logrando mayor precisión a costa de mayor carga computacional.
+
+### Gestión de colas de correo
+
+**Control de Carga y Rendimiento (Tuning)**
+
+Para evitar que el servidor colapse bajo carga, se configuran parámetros de "Load Limiting" que alteran el comportamiento de la cola según la carga del sistema (Load Average):
+
+1.  **`QueueLA` (Queue Load Average):**
+    Si la carga del sistema supera este valor, el servidor deja de entregar correo inmediatamente y solo lo **encola** (pasa a modo `queue-only`).
+- Lógica: `Carga > QueueLA` \to Encolar, no entregar.
+
+2.  **`RefuseLA` (Refuse Load Average):**
+    Si la carga supera este umbral crítico, el servidor rechaza nuevas conexiones SMTP entrantes (normalmente con un error temporal 4xx) para protegerse.
+- Lógica: `Carga > RefuseLA` \to Rechazar conexión.
+
+3.  **Tiempos de Vida (Timeouts):**
+- **`Timeout.queuereturn`**: Tiempo máximo que un mensaje permanece en cola antes de ser devuelto al remitente como fallido (bounced). El valor estándar recomendado es **5 días** (`5d`).
+- **`Timeout.queuewarn`**: Tiempo tras el cual se envía una notificación al remitente avisando que su mensaje sigue retrasado (ej. 4 horas).
+
+### Descomposición de aplicaciones
+
+**Estrategias de descomposición y diseño de límites**
+
+Para identificar los límites correctos de los servicios, la literatura y la práctica industrial recomiendan evitar la descomposición basada en capas técnicas (presentación, lógica, datos) y optar por enfoques centrados en el negocio.
+
+**1. Diseño Guiado por el Dominio (Domain-Driven Design - DDD)**
+Es el enfoque metodológico predominante para definir los límites de los microservicios.
+- **Bounded Context (Contexto Acotado):** Define el límite dentro del cual un modelo de dominio específico se aplica y tiene un significado claro. Los microservicios deben alinearse con estos contextos acotados.
+- **Agregados (Aggregates):** En DDD, un agregado es un conjunto de objetos de dominio que pueden tratarse como una sola unidad. Los agregados son a menudo buenos candidatos para ser la unidad base de un microservicio.
+- **Lenguaje Ubicuo:** Utilizar un vocabulario común entre expertos del dominio y desarrolladores para definir claramente los términos dentro de cada contexto, evitando ambigüedades (ej. el término "Cliente" puede significar cosas distintas en "Ventas" y en "Envíos").
+
+**2. Descomposición por capacidades de negocio**
+Los servicios se definen en función de lo que hace el negocio para generar valor (ej. Gestión de Pedidos, Gestión de Inventario, Facturación). Esta estructura fomenta equipos multifuncionales responsables de todo el ciclo de vida del servicio.
+
+**3. Enfoque basado en flujo de datos (Dataflow-Driven)**
+Propone utilizar Diagramas de Flujo de Datos (DFD) purificados para identificar operaciones y datos. Se agrupan operaciones que producen el mismo tipo de datos de salida para formar candidatos a microservicios, proporcionando un método más objetivo y semi-automatizable que el juicio puramente experto.
+
+### Comunicación entre microservicios
+
+**Estilos de interacción**
+
+Antes de seleccionar un protocolo específico, es fundamental clasificar los modos de interacción entre servicios. La literatura técnica, especialmente las guías de arquitectura de NGINX y Microsoft, categoriza estas interacciones en dos dimensiones: cardinalidad y sincronía.
+
+**1. Dimensiones de la interacción**
+- **Uno a uno vs. Uno a muchos:** Dependiendo de si la solicitud es procesada por una sola instancia de servicio o por múltiples instancias.
+- **Síncrono vs. Asíncrono:** Define si el cliente bloquea su ejecución esperando una respuesta o continúa su operación.
+
+**2. Matriz de estilos de comunicación**
+La combinación de estas dimensiones genera los patrones de comunicación estándar:
+
+| Estilo | Síncrono | Asíncrono |
+| --- | --- | --- |
+| **Uno a Uno** | Solicitud/Respuesta (Request/Response) | Notificación (One-way request) <br> Solicitud/Respuesta Asíncrona |
+| **Uno a Muchos** | — | Publicar/Suscribir (Publish/Subscribe) <br> Publicar/Respuestas asíncronas |
+
+### API Gateway
+
+**Desventajas y Riesgos**
+
+Aunque esencial, el API Gateway introduce riesgos arquitectónicos que deben gestionarse:
+
+1.  **Punto Único de Fallo (SPOF):** Si el Gateway cae, toda la aplicación se vuelve inaccesible para el exterior. Es obligatorio desplegarlo en alta disponibilidad (múltiples réplicas).
+2.  **Cuello de Botella (Bottleneck):** Al centralizar todo el tráfico, si no escala adecuadamente, puede degradar el rendimiento global del sistema.
+3.  **Riesgo de Lógica de Negocio:** Existe la tentación de incluir lógica de negocio en el Gateway. Esto es un anti-patrón; el Gateway debe limitarse a enrutamiento y preocupaciones transversales. La lógica debe permanecer en los microservicios.
+
+### Versionado y actualizaciones
+
+**Estrategias de Versionado Semántico (SemVer)**
+
+El estándar de facto para numerar versiones en microservicios es **Semantic Versioning (SemVer)**. Este esquema utiliza un formato de tres números: `MAJOR.MINOR.PATCH` (X.Y.Z).
+
+| Componente | Incremento | Significado e Impacto |
+| --- | --- | --- |
+| **MAJOR** (X) | Cambio incompatible | **Breaking Change**. La API ha cambiado de forma que rompe a los clientes existentes (ej. eliminar un campo obligatorio o renombrar un endpoint). |
+| **MINOR** (Y) | Cambio compatible | **Backward Compatible**. Se añade funcionalidad nueva (ej. un nuevo endpoint o campo opcional) sin romper lo existente. |
+| **PATCH** (Z) | Corrección de errores | **Backward Compatible**. Correcciones internas de bugs que no afectan a la interfaz pública. |
+
+**Gestión de la compatibilidad: Backward vs. Forward**
+
+El objetivo del versionado es evitar la ruptura de contratos. Para ello se aplican principios de diseño defensivo:
+
+1.  **Compatibilidad hacia atrás (Backward Compatibility):**
+    Un cambio es compatible hacia atrás si los clientes construidos para la versión N pueden funcionar correctamente con la versión N+1 del servicio.
+- **Técnica:** Cambios **aditivos**. Añadir campos nuevos como opcionales, nunca eliminar o renombrar campos obligatorios en una versión MINOR.
+
+2.  **Ley de Postel (Principio de Robustez):**
+    "Sé conservador en lo que haces, sé liberal en lo que aceptas de los demás".
+- **Aplicación:** Los microservicios deben ignorar los campos desconocidos en las respuestas JSON que consumen. Esto permite que el proveedor añada nuevos datos (Forward Compatibility) sin que el consumidor falle al deserializarlos.
+
+### Monitorización y observabilidad
+
+Esta sección aborda uno de los mayores desafíos en la administración de sistemas distribuidos: **la visibilidad**. En un monolito, si algo fallaba, el administrador simplemente consultaba el archivo de log en `/var/log`. En una arquitectura de microservicios con cientos de contenedores efímeros que nacen y mueren dinámicamente, los métodos tradicionales son inútiles. Si un usuario reporta lentitud, el problema podría estar en la red, en la base de datos de un servicio secundario o en una fuga de memoria en un contenedor que ya ni siquiera existe.
+
+Es fundamental distinguir entre **monitorización** (¿el sistema está sano?) y **observabilidad** (¿por qué el sistema se comporta de esa manera?). La observabilidad es una propiedad del sistema que permite inferir su estado interno basándose en los datos que genera externamente. Para lograr esto, el administrador debe implementar una infraestructura que recolecte, agregue y visualice datos en tiempo real, basándose en los "Tres Pilares de la Observabilidad".
+
+Sin estas herramientas, el sistema es una "caja negra". A continuación, se detalla la función de cada pilar y las herramientas estándar de la industria que se estudiarán:
+
+| Pilar | Pregunta que responde | Naturaleza del Dato | Herramienta Típica |
+| --- | --- | --- | --- |
+| **Logs (Registros)** | "¿Qué ha pasado exactamente?" | Eventos discretos, texto no estructurado o JSON. | **ELK Stack** (Elasticsearch, Logstash, Kibana), Fluentd. |
+| **Métricas** | "¿Cuál es la tendencia del sistema?" | Datos numéricos agregables (CPU, RAM, Requests/seg). | **Prometheus** (Recolección) y **Grafana** (Visualización). |
+| **Trazas (Tracing)** | "¿Dónde ha ocurrido el retraso?" | Contexto de una petición a través de múltiples servicios. | **Jaeger**, Zipkin (Integrado a menudo con Service Mesh). |
+
+Para que estos pilares sean útiles, se requiere una arquitectura de recolección centralizada. Un error común es guardar los logs dentro del contenedor; si el contenedor muere, la "caja negra" del avión se pierde con él. Por ello, se utilizan agentes (sidecars o daemons) que envían los datos a un almacén central seguro.
+
+El siguiente diagrama muestra cómo fluyen estos datos desde la aplicación hasta el administrador:
+
+La **trazabilidad distribuida (3.4.3)** merece una mención especial: permite asignar un "ID de correlación" único a cada petición del usuario. Este ID viaja con la petición a través de todos los microservicios, permitiendo al administrador reconstruir la historia completa de una transacción (waterfall graph) y detectar cuellos de botella exactos, algo imposible de ver solo con logs o métricas aisladas.
+
+**Métricas y alertas**
+
+Las métricas constituyen uno de los tres pilares de la observabilidad (junto con los logs y las trazas). Se definen como representaciones numéricas de datos medidos a lo largo del tiempo (series temporales), que permiten observar el comportamiento del sistema en tiempo real y analizar tendencias históricas.
+
+A diferencia de los logs, que registran eventos discretos y detallados, las métricas son datos agregados y comprimibles, lo que las hace extremadamente eficientes para el almacenamiento y el procesamiento a largo plazo, siendo la herramienta principal para la detección inmediata de problemas mediante alertas.
+
+### Logging centralizado
+
+**Arquitectura de agregación: ELK y EFK Stack**
+
+Para gestionar la dispersión de logs, se implementa una arquitectura de tubería (pipeline) que consta de tres etapas: recolección, almacenamiento/indexado y visualización.
+
+**1. Recolección y Envío (Shippers/Collectors)**
+Son agentes encargados de capturar los logs de `stdout`, enriquecerlos con metadatos (como el nombre del pod, namespace o ID del contenedor) y enviarlos al almacén central.
+- **Logstash:** Herramienta tradicional del stack ELK. Potente para transformar datos, pero consume muchos recursos.
+- **Fluentd / Fluent Bit:** Estándar en entornos Kubernetes (Stack EFK). Fluent Bit es preferido por ser más ligero y eficiente en consumo de CPU/Memoria que Fluentd y Logstash.
+- **Patrón Sidecar para Logging:** Si una aplicación heredada solo sabe escribir en archivos y no en `stdout`, se despliega un contenedor secundario (sidecar) en el mismo pod que lee el archivo mediante el comando `tail` y lo redirige a su propia salida estándar, o ejecuta un agente de logging dedicado.
+
+**2. Almacenamiento e Indexación**
+- **Elasticsearch:** Es el motor de búsqueda y análisis distribuido más utilizado. Almacena los logs como documentos JSON indexados, permitiendo búsquedas de texto completo a gran velocidad sobre millones de registros.
+
+**3. Visualización**
+- **Kibana:** Es la interfaz gráfica que opera sobre Elasticsearch. Permite a los operadores crear paneles (dashboards), realizar búsquedas forenses, filtrar por campos y visualizar volúmenes de errores en tiempo real.
+
+**Tabla comparativa de Stacks Comunes:**
+
+| Componente | Stack ELK (Tradicional) | Stack EFK (Moderno/K8s) | Función |
+| --- | --- | --- | --- |
+| **Recolección** | **Logstash** (Pesado, Java) | **Fluentd / Fluent Bit** (Ligero) | Captura y envío de logs. |
+| **Almacenamiento** | **Elasticsearch** | **Elasticsearch** | Indexación y búsqueda. |
+| **Visualización** | **Kibana** | **Kibana** | Interfaz de usuario. |
+
+**Logs Estructurados y Correlación**
+
+Para que el logging centralizado sea efectivo y automatizable, los logs deben dejar de ser texto plano no estructurado.
+
+1.  **Logging Estructurado (JSON):**
+    Se recomienda encarecidamente utilizar formatos estructurados como **JSON**. Esto permite que los sistemas de análisis indexen campos específicos (ej. `user_id`, `status_code`, `latency`) en lugar de tratar todo el log como una sola cadena de texto, facilitando el filtrado y la creación de métricas.
+
+2.  **Correlation ID (ID de Correlación):**
+    Es el mecanismo crítico para rastrear una solicitud a través de múltiples microservicios.
+- **Funcionamiento:** Cuando una petición entra al sistema (vía API Gateway), se le asigna un ID único (GUID). Este ID se propaga en las cabeceras HTTP a todos los servicios posteriores.
+- **Registro:** Cada microservicio debe incluir este Correlation ID en cada línea de log que genere. Esto permite que, al buscar dicho ID en Kibana, se reconstruya la historia completa de la transacción a través de todo el sistema distribuido.
+
+### Métricas y alertas
+
+**Estrategias de Alertado**
+
+El objetivo de las alertas es notificar a los operadores humanos cuando el sistema se encuentra en un estado que requiere intervención inmediata. Un diseño deficiente de alertas conduce a la "fatiga de alertas" (alert fatigue), donde los operadores ignoran avisos críticos debido al exceso de falsos positivos.
+
+**Principios para un alertado eficaz:**
+
+1.  **Alertar sobre síntomas, no causas:**
+    Las alertas deben dispararse cuando el usuario se ve afectado (ej. "Alta latencia en Checkout" o "Tasa de errores elevada"), no solo por causas técnicas internas (ej. "CPU alta"). La CPU alta es útil para el diagnóstico, pero si el servicio sigue respondiendo rápido, no requiere despertar a un ingeniero a las 3 AM.
+
+2.  **Definición de Umbrales (SLI/SLO):**
+- **SLI (Service Level Indicator):** La métrica que mide el nivel de servicio (ej. latencia actual).
+- **SLO (Service Level Objective):** El objetivo de disponibilidad (ej. el 99% de las peticiones deben responderse en < 200ms).
+- Las alertas deben configurarse cuando se quema el "presupuesto de error" o se viola el SLO.
+
+3.  **Gestión de Alertas (Alertmanager):**
+    Herramientas como Alertmanager (parte del ecosistema Prometheus) permiten:
+- **Agrupación (Grouping):** Convertir 100 alertas de "servicio caído" (una por instancia) en una única notificación.
+- **Inhibición (Inhibition):** Si el cluster entero está caído, silenciar las alertas de los servicios individuales para evitar ruido.
+- **Silenciamiento (Silencing):** Pausar alertas durante ventanas de mantenimiento conocidas.
+
+### Herramientas: Prometheus, Grafana, ELK Stack
+
+**Grafana (Visualización y Análisis)**
+
+Grafana es una plataforma de análisis y visualización de código abierto que permite consultar, visualizar, alertar y explorar métricas, logs y trazas, independientemente de dónde estén almacenados.
+
+**Características Clave**
+1.  **Agnóstico al origen de datos:** Grafana no almacena los datos, sino que se conecta a múltiples fuentes de datos (Data Sources) como Prometheus, Elasticsearch, InfluxDB o bases de datos SQL.
+2.  **Paneles de Control (Dashboards):** Permite crear tableros interactivos y personalizables con una amplia variedad de visualizaciones (gráficos de series temporales, mapas de calor, histogramas, medidores).
+3.  **Unificación (Single Pane of Glass):** Su principal fortaleza en microservicios es la capacidad de combinar datos de diferentes fuentes (ej. métricas de Prometheus y logs de Elasticsearch) en un mismo panel para correlacionar eventos.
+
+**ELK Stack y EFK Stack (Gestión de Logs)**
+
+El **ELK Stack** es la solución más extendida para la búsqueda y análisis de logs centralizados. Está compuesto por tres proyectos de código abierto: **E**lasticsearch, **L**ogstash y **K**ibana. En entornos de microservicios y Kubernetes, a menudo evoluciona hacia el **EFK Stack**, sustituyendo Logstash por **Fluentd** o **Fluent Bit**.
+
+**Componentes**
+1.  **Elasticsearch (Almacenamiento y Búsqueda):** Es un motor de búsqueda y análisis distribuido basado en Lucene. Actúa como el almacén central donde se indexan los logs como documentos JSON, permitiendo búsquedas de texto completo extremadamente rápidas sobre grandes volúmenes de datos.
+2.  **Logstash / Fluentd (Ingesta y Procesamiento):**
+- **Logstash:** Es la herramienta tradicional de procesamiento de datos del lado del servidor (ETL). Ingiere datos de múltiples fuentes, los transforma (parseo, filtrado, anonimización) y los envía a Elasticsearch. Es potente pero consume muchos recursos.
+- **Fluentd / Fluent Bit:** Alternativas más ligeras y eficientes, preferidas en entornos de contenedores (Kubernetes) para recolectar logs y enviarlos a Elasticsearch. Fluent Bit es especialmente ligero.
+3.  **Kibana (Visualización):** Es la interfaz de usuario para Elasticsearch. Permite a los operadores buscar y visualizar logs, crear gráficos de barras o circulares y mapas, y realizar análisis forenses de incidencias.
+
+**Flujo de Trabajo Típico**
+Un microservicio escribe logs en `stdout`. Un agente (Logstash/Fluentd) recoge estos logs, los procesa (extrae campos como `timestamp`, `service_name`, `error_code`) y los envía a Elasticsearch. El operador utiliza Kibana para buscar un `Correlation ID` específico y ver todos los logs asociados a una transacción distribuida.
+
+### Gestión de variables de entorno
+
+**Limitaciones y Desafíos**
+
+A pesar de su simplicidad y ubicuidad, el uso exclusivo de variables de entorno presenta desventajas significativas en sistemas complejos a gran escala:
+
+1.  **Falta de Estructura Jerárquica:** Las variables de entorno son cadenas de texto planas. No soportan nativamente estructuras de datos complejas o jerárquicas (como objetos JSON o YAML anidados), lo que obliga a utilizar convenciones de nombrado prolijas (ej. `SPRING_DATASOURCE_Hikari_connectionTimeout`).
+2.  **Inmutabilidad en Tiempo de Ejecución:** Una variable de entorno solo puede establecerse antes de que el proceso inicie. Una vez que la aplicación está en ejecución, no es posible cambiar el valor de una variable de entorno sin reiniciar el proceso o el contenedor. Aunque esto favorece la inmutabilidad, impide la reconfiguración "en caliente" (hot-reload).
+3.  **Riesgos de Seguridad:** Aunque son mejores que el código hardcodeado, las variables de entorno no son inherentemente seguras. Pueden filtrarse accidentalmente en registros de errores (logs), volcados de memoria o ser inspeccionadas a través de comandos del sistema operativo (`ps eww` o `docker inspect`), exponiendo secretos si no se gestionan adecuadamente.
+
+### Vault y gestión de secretos
+
+**Secretos Dinámicos (Dynamic Secrets)**
+
+Esta es la funcionalidad más distintiva y potente de Vault frente a gestores de secretos tradicionales o variables de entorno.
+
+**Concepto:**
+En lugar de almacenar una contraseña estática de larga duración (ej. `admin/1234`), Vault genera credenciales **efímeras** y **únicas** en el momento en que un microservicio las solicita ("Just-in-Time credentials").
+
+**Flujo de trabajo:**
+1.  El microservicio se autentica ante Vault.
+2.  Solicita acceso a la base de datos (ej. PostgreSQL).
+3.  Vault se conecta a la base de datos, crea un usuario temporal (ej. `v-token-readonly-xyz`) con permisos restringidos.
+4.  Vault devuelve las credenciales al microservicio.
+5.  **Arrendamiento (Lease) y Revocación:** Las credenciales tienen un Tiempo de Vida (TTL) asociado. Cuando el TTL expira, Vault revoca (borra) automáticamente el usuario en la base de datos.
+
+**Ventajas clave:**
+- Si una credencial es robada, su vida útil es mínima.
+- Permite rastrear qué instancia específica de servicio realizó qué acción (atribución única).
+- Elimina la necesidad de rotación manual de contraseñas.
+
 **Fuentes:** [RFC 5321: SMTP](https://www.rfc-editor.org/info/rfc5321); [RFC 6409: submission](https://www.rfc-editor.org/info/rfc6409); [RFC 9051: IMAP](https://www.rfc-editor.org/info/rfc9051); [RFC 7208: SPF](https://www.rfc-editor.org/info/rfc7208); [RFC 6376: DKIM](https://www.rfc-editor.org/info/rfc6376); [IETF DMARC](https://datatracker.ietf.org/wg/dmarc/documents/); [Docker](https://docs.docker.com/); [Kubernetes](https://kubernetes.io/docs/); [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final). Ejemplos originales.

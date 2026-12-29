@@ -140,4 +140,294 @@ Si los AP presentan alto retry rate pero uplinks están al 10%, sospechar radio 
 
 Para el informe de resolución: fecha y alcance, servicios afectados, impacto, mediciones antes/después, hipótesis descartadas, causa confirmada o incertidumbre, cambio autorizado, reversión, evidencia de recuperación y acciones preventivas. Mantener una incidencia abierta mientras se verifica comportamiento en la siguiente ventana de carga, si procede. Convertir problemas recurrentes a gestión de problemas, con análisis de causa y responsable de acción. La recuperación de conectividad no demuestra que registros o transacciones anteriores hayan finalizado; coordinar verificaciones funcionales con responsable de aplicación. Definir alerta con evidencia y umbrales, no añadir notificaciones por cada variación normal.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_4](https://github.com/gabrilov/tai/blob/main/md/b4_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Copias de seguridad de configuraciones
+
+**Medios de Almacenamiento y Estándares**
+
+La elección del soporte depende de la volatilidad de los datos, el coste y la velocidad de recuperación requerida.
+
+1.  **Cinta Magnética:** Históricamente el medio más común para grandes volúmenes y retención a largo plazo.
+- Tecnologías: DLT, DAT, y **LTO (Linear Tape-Open)**. La tecnología LTO Ultrium ha evolucionado en generaciones (LTO-3, LTO-4, etc.) aumentando capacidad y velocidad.
+2.  **Disco Duro:** Permite copias más rápidas y acceso aleatorio a los datos (Virtual Tape Libraries o almacenamiento NAS/SAN).
+3.  **Medios Ópticos:** CD/DVD regrabables.
+- **Estándar ISO 9660:** Es el estándar de sistema de archivos para CD-ROM que garantiza que el medio pueda ser leído por múltiples sistemas operativos (Windows, Unix, Linux).
+
+### Documentación de red
+
+**Documentación Operativa y de Contingencia**
+
+Esta documentación regula los procedimientos de gestión diaria y la respuesta ante incidentes críticos:
+- **Calendario de Averías:**
+    Registro sistemático de las incidencias del sistema. Su análisis permite detectar puntos únicos de fallo, evaluar la fiabilidad de componentes (hardware/software) y calcular tasas de error para justificar inversiones o cambios.
+- **Plan de Contingencias:**
+    Es el documento vital que recoge los procedimientos técnicos y organizativos para recuperar la actividad tras un desastre grave o parada del sistema.
+- **Contenido:** No solo incluye las medidas de recuperación (correctivas), sino también el estudio y análisis de riesgos y las medidas preventivas para reducirlos. Garantiza una respuesta pautada y evita la precipitación en momentos de crisis.
+- **Informe de Costes:**
+    Estudio económico que abarca tanto el mantenimiento recurrente como las nuevas inversiones necesarias para la evolución de la red.
+
+### OpenLDAP
+
+**Definición y características**
+
+**OpenLDAP** es una implementación de código abierto del protocolo LDAP (Lightweight Directory Access Protocol), desarrollada por el proyecto OpenLDAP. Se destaca por ser una implementación de referencia estricta de los estándares LDAPv3, ofreciendo alta flexibilidad, rendimiento y seguridad.
+
+A diferencia de Active Directory, que es un servicio de directorio propietario integrado con el ecosistema Windows, OpenLDAP es multiplataforma y se ejecuta en diversos sistemas operativos, incluyendo Linux, BSD, AIX, HP-UX, macOS, Solaris y Windows (aunque su uso en este último es menos común en producción que en entornos Unix/Linux).
+
+**Características principales:**
+- **Cumplimiento de estándares:** Soporta más de 90 RFCs relacionados con LDAP, siendo más estricto y completo en su adherencia al estándar que otras implementaciones comerciales como Active Directory, que a menudo extienden o modifican el protocolo para sus propias funcionalidades.
+- **Rendimiento:** Está altamente optimizado para operaciones de lectura. Pruebas de rendimiento indican que OpenLDAP puede manejar un volumen de autenticaciones por segundo significativamente mayor que Active Directory, especialmente en bases de datos con millones de entradas (escalando de manera eficiente hasta 5 millones de usuarios o más).
+- **Backend de almacenamiento:** Utiliza una arquitectura modular de backends. Históricamente usaba BDB (Berkeley DB) o HDB, pero actualmente el backend recomendado y más performante es **MDB** (Memory-Mapped Database), también conocido como LMDB (Lightning Memory-Mapped Database), que ofrece lecturas extremadamente rápidas y alta fiabilidad transaccional.
+
+### Gestión centralizada
+
+**Delegación de administración**
+
+La **delegación de administración** es el proceso mediante el cual se conceden permisos específicos a un usuario o grupo de usuarios para que gestionen un subconjunto delimitado de objetos o realicen tareas administrativas concretas, sin necesidad de otorgarles privilegios completos de administrador sobre todo el dominio o sistema.
+
+Este concepto es fundamental para la seguridad y escalabilidad en grandes organizaciones, ya que permite descentralizar la gestión operativa manteniendo el control centralizado de la arquitectura y la seguridad crítica. Se alinea directamente con el **Principio de Mínimo Privilegio (Least Privilege)**, asegurando que cada administrador tenga solo los derechos necesarios para su función.
+
+### Políticas de grupo (GPO)
+
+**Jerarquía de aplicación y herencia (LSDOU)**
+
+El orden en el que se procesan las GPOs es crítico para determinar la configuración final ("Resultant Set of Policy"). Las políticas se aplican siguiendo la secuencia **LSDOU**, donde la última política aplicada sobrescribe a las anteriores en caso de conflicto:
+
+1.  **L**ocal: Políticas configuradas localmente en la máquina.
+2.  **S**itio (Site): Vinculadas a la ubicación física (subredes IP) en Active Directory.
+3.  **D**ominio (Domain): Vinculadas al dominio completo.
+4.  **OU** (Unidad Organizativa): Vinculadas a contenedores específicos. Las GPOs vinculadas a OUs anidadas se aplican al final, teniendo la mayor precedencia por defecto.
+
+Es posible modificar este comportamiento mediante:
+- **Bloqueo de herencia:** Una OU puede impedir recibir políticas de niveles superiores.
+- **No invalidar (Enforced):** Una GPO superior fuerza su aplicación sobre las inferiores, ignorando bloqueos.
+
+### Delegación de administración
+
+**Mecanismos de delegación en Servicios de Directorio**
+
+En entornos Microsoft Active Directory (AD), la delegación se estructura principalmente en torno a las **Unidades Organizativas (OU)**. La OU es el contenedor diseñado específicamente para convertirse en una unidad administrativa.
+
+El proceso técnico se realiza habitualmente mediante:
+
+1.  **Asistente para delegación de control (Delegation of Control Wizard):** Herramienta que permite asignar tareas comunes (ej. "restablecer contraseñas de usuario", "crear, eliminar y administrar cuentas de usuario") a un grupo específico sobre una OU concreta.
+2.  **Listas de Control de Acceso (ACL):** Modificación manual de los permisos de seguridad en los objetos del directorio para conceder derechos granulares (ej. Write Property sobre un atributo específico).
+
+```text
+Estructura de Delegación Jerárquica
+│
+├── Dominio (Administradores de Dominio - Control Total)
+│   │
+│   ├── OU_Ventas (Delegación: Grupo_Soporte_Ventas)
+│   │   │   └── Permiso: Reset Password & Unlock Account
+│   │   │
+│   ├── OU_RRHH (Delegación: Grupo_Gestores_RRHH)
+│   │   │   └── Permiso: Modificar atributos de dirección y teléfono
+│   │   │
+│   └── OU_Servidores (Sin delegación - Solo Admins Dominio)
+```
+
+### Clasificación por tipo y función
+
+**Clasificación por Categoría de Activo (Modelo ITAM)**
+
+Siguiendo las directrices de seguridad institucional y marcos de gestión de activos, los recursos se agrupan en tres categorías principales que deben ser inventariadas y monitorizadas: **Hardware, Software y Datos Críticos**.
+
+Dentro de la categoría de **Hardware**, la clasificación se subdivide según el uso y la criticidad operativa,,:
+
+| Categoría | Definición | Ejemplos Típicos |
+| --- | --- | --- |
+| **Infraestructura (Core)** | Componentes físicos que forman el núcleo de la red y soportan los servicios corporativos. Su fallo afecta a múltiples usuarios. | Servidores físicos, cabinas de almacenamiento (Storage), routers, switches, appliances de seguridad. |
+| **Dispositivos de Usuario Final (Endpoints)** | Equipos utilizados directamente por el personal para acceder a los sistemas. Son la principal puerta de entrada de amenazas (phishing, malware). | Ordenadores de sobremesa, portátiles, tablets, smartphones, estaciones de trabajo. |
+| **Internet de las Cosas (IoT)** | Objetos "inteligentes" conectados a la red que recogen e intercambian datos, a menudo con sistemas operativos embebidos y seguridad limitada. | Sensores, cámaras IP, micrófonos, sistemas de videoconferencia, asistentes de voz, termostatos inteligentes. |
+| **Periféricos y Pantallas** | Dispositivos de salida o entrada complementarios. | Monitores, proyectores, impresoras, escáneres. |
+
+### Gestión de activos TI
+
+**Definición y Alcance del Activo TI**
+
+Un activo de TI se define como cualquier componente, dispositivo, software o dato que forma parte de los sistemas de información de la organización y cuya pérdida, compromiso o modificación causaría un impacto negativo en la operativa o seguridad.
+
+El alcance de ITAM abarca diversas categorías críticas que deben ser inventariadas y monitoreadas:
+
+1.  **Hardware:** Incluye tanto la infraestructura del centro de datos (servidores, sistemas de almacenamiento, dispositivos de red) como los dispositivos de usuario final (equipos de escritorio, portátiles, móviles) y dispositivos IoT (sensores, cámaras).
+2.  **Software:** Abarca sistemas operativos, aplicaciones, herramientas de desarrollo, licencias de software y suscripciones a servicios en la nube (SaaS).
+3.  **Datos:** Información crítica o sensible que reside en los sistemas, la cual debe ser rastreada y protegida a lo largo de su ciclo de vida.
+
+**El Ciclo de Vida del Activo (ITALM)**
+
+La gestión del ciclo de vida de los activos de TI (ITALM - IT Asset Lifecycle Management) es el proceso central de ITAM. Se estructura generalmente en cinco fases secuenciales que permiten optimizar la eficiencia y reducir costes innecesarios:
+
+1.  **Planificación (Planning):** Fase previa a la adquisición donde se identifican las necesidades empresariales y de seguridad, justificando la inversión y definiendo los requisitos del activo.
+2.  **Adquisición (Procurement/Acquisition):** Proceso de compra, arrendamiento o construcción del activo. En esta etapa se registran los costes, garantías y condiciones contractuales en el sistema de gestión.
+3.  **Despliegue (Deployment):** Instalación, configuración e integración del activo en la infraestructura de TI. Incluye las inspecciones preliminares de seguridad antes de su puesta en producción.
+4.  **Operación y Mantenimiento (Operation/Maintenance):** Es la fase más extensa. Implica el uso productivo del activo, requiriendo monitoreo continuo, aplicación de parches, actualizaciones y reparaciones para mantener su seguridad y rendimiento.
+5.  **Retirada o Disposición (Retirement/Disposal):** Cuando el activo deja de ser útil o rentable, se procede a su desmantelamiento seguro. Esto incluye la sanitización de datos (borrado seguro) y el reciclaje respetuoso con el medio ambiente, garantizando el cumplimiento normativo.
+
+**Beneficios para la Ciberseguridad y Cumplimiento**
+
+ITAM no es solo una función administrativa; es un componente crítico de la estrategia de ciberseguridad bajo la premisa de que "no se puede proteger lo que no se ve".
+- **Mitigación de Riesgos:** Permite identificar activos obsoletos, no autorizados (Shadow IT) o mal configurados que representan vulnerabilidades de seguridad.
+- **Respuesta a Incidentes:** Facilita la identificación rápida de los dispositivos afectados durante un ciberataque, acelerando la contención y el análisis forense.
+- **Cumplimiento Normativo:** Asegura que la organización cumpla con los acuerdos de licencias de software (evitando multas por sublicenciamiento) y con regulaciones de protección de datos como GDPR o HIPAA, al tener localizados los repositorios de información sensible.
+
+### Gestión centralizada de equipos
+
+**Gestión de Aplicaciones y Escenarios BYOD**
+
+La gestión centralizada moderna debe abordar escenarios donde el dispositivo no es propiedad de la empresa (Bring Your Own Device - BYOD).
+- **MAM (Mobile Application Management):**
+- Se centra en proteger los **datos corporativos dentro de las aplicaciones**, sin controlar la totalidad del dispositivo personal del usuario.
+- Permite aplicar restricciones como "impedir copiar/pegar" desde Outlook corporativo a una app personal, o borrar selectivamente solo los datos empresariales (Enterprise Wipe) dejando intactas las fotos y apps personales.
+- **Despliegue de Software:**
+- Las herramientas centralizadas permiten la distribución automatizada de aplicaciones ("push") o la publicación en un portal de autoservicio para que el usuario las instale según demanda, gestionando las licencias y versiones de forma centralizada.
+
+### Fundamentos de monitorización
+
+**Objetivos de la monitorización**
+
+La monitorización de red es una función operativa continua y vital que proporciona visibilidad integral sobre el estado de la infraestructura, el rendimiento de las aplicaciones y el comportamiento de los flujos de datos. Una vez que una red está instalada y en funcionamiento, es imperativo establecer un periodo de observación y medida sistemática para garantizar que se obtiene el mayor rendimiento y la máxima disponibilidad posibles.
+
+El objetivo fundamental de la monitorización no es únicamente reaccionar ante las caídas del sistema, sino anticiparse a ellas, transformar una red opaca en un entorno transparente y proporcionar los datos necesarios para la toma de decisiones estratégicas.
+
+**Métricas de red (latencia, jitter, pérdida de paquetes)**
+
+El rendimiento de una red de comunicaciones y su Calidad de Servicio (QoS - Quality of Service) se evalúan de forma objetiva mediante un conjunto de métricas técnicas fundamentales. Estas métricas determinan la capacidad de la infraestructura para soportar el tráfico y tienen un impacto directo y proporcional sobre la Calidad de Experiencia (QoE - Quality of Experience), que es la percepción subjetiva de satisfacción por parte del usuario final.
+
+Las arquitecturas modernas, que integran servicios convergentes (datos, voz y vídeo), exigen un control riguroso de las siguientes métricas, ya que las aplicaciones en tiempo real son extremadamente sensibles a sus variaciones.
+
+### Métricas de red (latencia, jitter, pérdida de paquetes)
+
+**Jitter (Fluctuación del retardo)**
+
+El **jitter** se define como la variabilidad o fluctuación en el tiempo de llegada de los paquetes de un mismo flujo de datos; es decir, la desviación del tiempo de recepción de un paquete respecto a su tiempo esperado. 
+- **Comportamiento:** En una red ideal, si un origen envía paquetes cada 10 ms, el destino debería recibirlos exactamente cada 10 ms. Sin embargo, debido a las variaciones en las colas de procesamiento de los enrutadores intermedios, un paquete puede tardar 20 ms y el siguiente 30 ms. Esa diferencia es el jitter.
+- **Impacto operativo:** Aunque la latencia media global de una red sea baja, un jitter elevado introduce una inestabilidad severa en la entrega de datos. Esto degrada gravemente las comunicaciones en vivo, provocando cortes en el audio (audio dropouts) o artefactos visuales y saltos en la reproducción de vídeo (choppy media playback).
+- **Mitigación:** Para compensar el jitter, los dispositivos receptores implementan "búferes de jitter" (jitter buffers) que almacenan temporalmente los paquetes entrantes para reproducirlos a un ritmo constante, a costa de añadir una ligera latencia general a la comunicación.
+
+### Indicadores de rendimiento (KPIs)
+
+**Evolución del Rendimiento: KQI y MOS (De QoS a QoE)**
+
+La evolución de las redes y los servicios multimedia (como streaming o videoconferencias) ha demostrado que unos KPIs técnicos (QoS) excelentes no siempre garantizan que el usuario perciba un buen servicio. Por ello, las métricas han evolucionado hacia la **Calidad de Experiencia (QoE - Quality of Experience)**.
+
+Para medir la QoE se utilizan indicadores de nivel superior:
+- **KQI (Key Quality Indicators):** Indicadores Clave de Calidad. Traducen los KPIs técnicos a métricas de percepción del servicio. Por ejemplo, en navegación web, un KQI sería el "tiempo de primera visualización de la página", independientemente del rendimiento exacto del enlace.
+- **MOS (Mean Opinion Score):** Puntuación Media de Opinión. Es la métrica estándar por excelencia para evaluar la QoE de forma subjetiva, especialmente en Voz sobre IP (VoIP) y vídeo. Se mide en una escala del 1 (Malo) al 5 (Excelente). Tradicionalmente se obtenía mediante encuestas de usuarios en entornos controlados, pero hoy en día se estima algorítmicamente a partir de los KPIs de red y factores de decodificación mediante mapeos de QoS a QoE.
+
+**Cuellos de Botella y Líneas Base (Baselines)**
+
+Un concepto esencial en la evaluación de los KPIs es el establecimiento de una **línea base (baseline)** de rendimiento normal. 
+- **Funcionamiento:** Durante la puesta en marcha de la red, las herramientas de monitorización analizan el tráfico en condiciones nominales para establecer patrones normales.
+- **Detección de anomalías:** Una vez establecida la línea base, cualquier desviación significativa en los KPIs (un pico inusual de tráfico, un aumento brusco en el uso de CPU, etc.) sugiere la aparición de un "cuello de botella", un fallo de configuración o, potencialmente, un ataque informático (ej. DDoS).
+
+### SNMP
+
+**Operaciones y Puertos (UDP)**
+
+SNMP está diseñado para generar una sobrecarga de red mínima. Por ello, utiliza el protocolo de transporte no orientado a conexión **UDP** (User Datagram Protocol). Emplea dos puertos estándar diferenciados según el tipo de comunicación:
+- **UDP 161 (Consultas):** Utilizado por el Agente para escuchar las peticiones del NMS.
+- **UDP 162 (Notificaciones):** Utilizado por el NMS para escuchar las alertas enviadas autónomamente por los agentes.
+
+Los mensajes básicos (PDU - Protocol Data Units) que rigen la comunicación son:
+- **GET:** El gestor solicita el valor de un OID específico al agente.
+- **GET-NEXT:** El gestor solicita el siguiente valor secuencial en la MIB (útil para recorrer tablas).
+- **GET-BULK:** Introducido en **SNMPv2**, permite solicitar grandes bloques de datos en una sola petición, reduciendo drásticamente el tráfico de polling en la red.
+- **SET:** El gestor ordena al agente modificar un valor (se usa para configuración remota, no solo monitorización).
+- **TRAP:** A diferencia de los anteriores, es un mensaje **asíncrono** iniciado por el agente. Se envía al gestor (puerto 162) para notificar un evento extraordinario o crítico (ej. caída de una interfaz o temperatura alta) sin esperar a ser interrogado.
+
+### Herramientas de análisis de tráfico
+
+**Sistemas de Monitorización Continua e Infraestructura (NMS)**
+
+Mientras que los sniffers analizan a nivel microscópico (paquete a paquete), los Sistemas de Gestión de Red (NMS) proporcionan una visión macroscópica, monitorizando el estado general, la disponibilidad y las métricas de rendimiento a lo largo del tiempo.
+- **Nagios:** Es un estándar de la industria (de código abierto) para la monitorización de infraestructuras de Tecnologías de la Información (equipos, servicios, ancho de banda). Trabaja alertando a los administradores cuando los sistemas fallan y cuando se recuperan, basándose de manera habitual en el protocolo **SNMP**.
+- **PRTG Network Monitor (Paessler):** Es una solución integral que permite visualizar el tráfico de la red en tiempo real. Utiliza un enfoque basado en sensores (SNMP, NetFlow, sFlow, WMI, Ping) distribuidos estratégicamente para recolectar estadísticas. Destaca por sus cuadros de mando (dashboards) que facilitan la identificación de patrones y cuellos de botella.
+- **Sistemas basados en RRD (Round Robin Database):** Herramientas como **Cacti** u **Observium** recogen datos periódicamente (usualmente vía SNMP) y utilizan bases de datos de tamaño constante (RRD) para generar representaciones gráficas visuales de tendencias (por ejemplo, picos de uso de CPU o tráfico) a lo largo del tiempo.
+
+### Detección de anomalías
+
+**Técnicas y Algoritmos de Detección**
+
+La evolución desde el análisis manual hacia sistemas automatizados ha introducido diferentes enfoques técnicos para la clasificación e identificación de anomalías:
+
+1.  **Detección Estadística:** 
+    Utiliza fórmulas matemáticas para determinar si el tráfico actual se desvía de la norma. Se basan en el cálculo de medias, desviaciones estándar, valores mínimos y máximos. Los métodos más avanzados utilizan medias móviles exponenciales (EMA) o análisis basados en la distribución de datos para ser menos sensibles a picos puntuales y reducir los falsos positivos.
+2.  **Detección basada en Inteligencia Artificial y Machine Learning (ML):**
+    Las redes modernas dependen de la analítica impulsada por IA para procesar grandes volúmenes de datos en tiempo real. Estos sistemas integran algoritmos supervisados y no supervisados (como Random Forest, K-Nearest Neighbors, máquinas de vectores de soporte o redes neuronales profundas) para clasificar patrones de red, identificar tráfico irregular y predecir posibles fallos de forma proactiva.
+3.  **Analítica de Comportamiento de Usuarios y Entidades (UEBA):**
+    Es un componente esencial en arquitecturas modernas como Zero Trust (ZTA). UEBA mejora la detección de amenazas al monitorizar actividades inusuales no solo a nivel de paquete de red, sino a nivel de la identidad del usuario y del comportamiento del dispositivo (entidad).
+
+**Gestión del Ruido y Falsos Positivos**
+
+Uno de los mayores desafíos en la detección de anomalías es la generación de **falsos positivos** (alertas sobre comportamientos que, aunque inusuales estadísticamente, son legítimos y benignos).
+- **Fatiga de Alertas (Alert Fatigue):** Una tasa elevada de falsos positivos obliga a los administradores a realizar costosos análisis manuales, lo que reduce la eficacia operativa del sistema y provoca que alertas críticas puedan ser ignoradas.
+- **Mitigación:** Los sistemas modernos de detección (como los integrados en ZTA o en plataformas SIEM/XDR) priorizan las alertas según su urgencia y severidad, aplicando técnicas de reducción de ruido y agrupando eventos relacionados para permitir a los defensores centrarse en las amenazas reales.
+
+### Identificación de cuellos de botella
+
+**Cuellos de Botella a Nivel de Servidor (Hardware)**
+
+Los servidores de red son máquinas altamente consumidoras de recursos de procesamiento. Cuando la demanda de los clientes supera la capacidad del hardware, el servidor completo se ralentiza, afectando al rendimiento general.
+
+Los principales cuellos de botella a nivel de nodo se concentran en tres componentes críticos:
+- **Procesador (CPU):** Si un servidor tiene que brindar múltiples servicios distintos o atender a numerosos usuarios simultáneamente, la velocidad de proceso de la CPU puede llegar a su límite, situando allí el cuello de botella. Las medidas correctoras incluyen sustituir el procesador, incorporar más procesadores (SMP) o incrementar el número de servidores para distribuir la carga.
+- **Memoria Principal y Paginación:** Los sistemas operativos actuales necesitan grandes cantidades de memoria para ejecutar aplicaciones. Cuando un servidor está escaso de memoria RAM, el sistema operativo recurre masivamente al disco duro (memoria virtual), volcando los datos residentes que prevé no utilizar de inmediato. Este proceso se denomina **paginación**. Si la escasez es crítica, el sistema entra en un estado de **hiperpaginación** (thrashing), donde el tiempo de acceso se dispara (el acceso a memoria se mide en nanosegundos, mientras que a disco es en milisegundos), desplomando el rendimiento. La solución directa es incorporar más memoria RAM.
+- **Entrada/Salida (I/O) de Discos:** Un elevado número de usuarios realizando operaciones de lectura/escritura, la propia paginación del sistema o el disparo de aplicaciones remotas generan saturación en los discos. Aunque la CPU sea muy rápida, si hay demasiadas operaciones de E/S, la CPU entrará en estado de espera. Para corregirlo, se recomienda mejorar los controladores (Fibre Channel, SCSI), incrementar el número de discos (técnicas RAID) o repartir los accesos entre varios volúmenes. En redes muy exigentes, se recomienda segregar el tráfico implementando arquitecturas SAN (Storage Area Network) para evitar que la transferencia masiva de datos sature la red local.
+
+### Análisis forense de red
+
+**El Proceso de Respuesta a Incidentes**
+
+El análisis forense no es una actividad aislada, sino que se enmarca dentro de un ciclo integral de **Respuesta a Incidentes** (Incident Response). La metodología estándar para abordar un incidente de seguridad en la red consta de las siguientes fases,,:
+
+1.  **Preparación (Preparation):** Planificación previa de la estrategia de respuesta mediante análisis de riesgos e integración en la política de seguridad.
+2.  **Notificación (Notification):** Alerta inicial tras la detección de un evento anómalo.
+3.  **Respuesta (Response):** Actuación inicial del equipo de seguridad.
+4.  **Contramedidas y Contención (Countermeasures):** Acciones como el aislamiento de sistemas, subredes o sitios. A menudo, el aislamiento físico o virtual es preferible a la interrupción de la alimentación eléctrica para no destruir la evidencia en la memoria volátil.
+5.  **Recuperación (Recovery):** Restauración segura de los servicios (asegurando no restaurar desde copias de seguridad infectadas) y monitorización continua.
+6.  **Seguimiento (Follow-Up):** Evaluación del impacto, documentación y lecciones aprendidas para mejorar la prevención futura.
+
+**Fases de la Investigación Forense**
+
+Dentro de la respuesta técnica al incidente, la investigación forense sobre la red debe seguir un protocolo estricto para garantizar que la información obtenida sea válida (incluso con fines legales). Este proceso se divide en tres acciones fundamentales:
+- **Adquirir (Acquire):** Capturar la evidencia de red (trazas de tráfico, logs de Syslog o registros de NetFlow). Es crítico **establecer y mantener la cadena de custodia** (chain of custody) y verificar la integridad de la evidencia recopilada.
+- **Analizar (Analyse):** Examinar los datos capturados de forma documentada, repetible y explicable, manteniendo la independencia del proceso.
+- **Atestiguar e Informar (Attest):** Reportar los hallazgos basándose de forma estricta y exclusiva en la evidencia recolectada.
+
+**Retención de Datos y Análisis Offline (NetFlow y PCAP)**
+
+Dado que es inviable almacenar el 100% de la carga útil (payload) de todos los paquetes de una red corporativa durante largos periodos (formato `.pcap`), los administradores confían en el almacenamiento a largo plazo de datos estadísticos y metadatos, principalmente mediante tecnologías como **NetFlow**.
+
+El almacenamiento de estos datos de flujo permite realizar un análisis diferido (off-line analysis) de vital importancia forense, posibilitando:
+- **Observar tendencias** e identificar eventos pasados de forma retrospectiva.
+- **Revisar el desarrollo de incidentes** (ej. cómo se propagó un malware lateralmente).
+- **Trazabilidad inversa (Reverse-tracing):** Rastrear la secuencia de ataque hacia atrás hasta descubrir el vector de entrada inicial del atacante o el "paciente cero".
+- **Re-ejecución del análisis:** Permite aplicar nuevas firmas o indicadores de compromiso (IoC) sobre el tráfico almacenado del pasado para comprobar si la red fue vulnerada antes de que la amenaza fuera de dominio público.
+
+### Control de tráfico
+
+**Priorización de tráfico**
+
+La priorización de tráfico es el mecanismo fundamental dentro de las arquitecturas de Calidad de Servicio (QoS) que permite a los dispositivos de red (enrutadores y conmutadores) tratar los distintos flujos de datos de manera diferenciada. Su objetivo es asegurar que las aplicaciones críticas para el negocio o altamente sensibles al retardo (como la voz sobre IP o la videoconferencia) reciban los recursos necesarios, incluso en situaciones de congestión de red.
+
+Dado que la capacidad de transmisión no es infinita y los enlaces pueden sufrir sobresuscripción o cuellos de botella por diferencias de velocidad (ej. pasar de un enlace de 40G a uno de 10G), la red debe disponer de estrategias para decidir qué paquetes se envían primero y cuáles pueden retrasarse o descartarse.
+
+### Calidad de Servicio (QoS)
+
+**Relación con las Métricas de Red (QoS vs QoE)**
+
+La QoS se fundamenta en la medición, control y garantía objetiva de parámetros técnicos fundamentales:
+- **Latencia (Delay):** El tiempo total de tránsito de un paquete. Es un factor restrictivo para aplicaciones de tiempo real.
+- **Jitter:** La variabilidad en el tiempo de llegada de los paquetes. Un jitter elevado provoca una experiencia deficiente en tráfico de voz y vídeo.
+- **Pérdida de Paquetes (Packet Loss):** La proporción de datos descartados, habitualmente por saturación de los búferes de red.
+- **Rendimiento (Throughput):** La tasa de transferencia de datos efectiva lograda.
+
+Es imperativo para el administrador de sistemas distinguir técnicamente entre **QoS** y **QoE**. Mientras que la QoS es una métrica puramente técnica y objetiva (medible mediante herramientas de red), la **QoE (Calidad de Experiencia)** es una medida subjetiva que refleja la percepción y la satisfacción general del usuario final con el servicio entregado. Una red puede presentar métricas de QoS excelentes pero ofrecer una mala QoE si las expectativas del usuario no se cumplen por factores de la aplicación o del entorno.
+
 **Fuentes:** [RFC 2131: DHCP](https://www.rfc-editor.org/info/rfc2131); [RFC 3411: SNMP](https://www.rfc-editor.org/info/rfc3411); [RFC 5424: syslog](https://www.rfc-editor.org/info/rfc5424); [Microsoft AD DS](https://learn.microsoft.com/windows-server/identity/ad-ds/); [IEEE 802](https://www.ieee802.org/); [Wireshark: documentación](https://www.wireshark.org/docs/). Casos y redes de ejemplo propios.

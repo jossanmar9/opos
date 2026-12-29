@@ -403,5 +403,386 @@ Un cursor permite recorrer resultado fila a fila. En aplicaciones se usa para co
 
 Las diferencias dependen de versión y configuración. Un script SQL portátil usa tipos estándar, nombres no reservados, lista explícita de columnas, semántica clara de NULL, transacciones verificadas y pruebas en motores objetivos. No basta con pasar la sintaxis por un formateador.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_3](https://github.com/gabrilov/tai/blob/main/md/b3_3.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### El ciclo de vida de una consulta: Parseo, optimización y ejecución
+
+**Análisis y Parseo (Parsing)**
+
+Es la primera etapa del ciclo. Cuando el motor de base de datos recibe una sentencia SQL, realiza las siguientes validaciones:
+
+1.  **Análisis Sintáctico**: Verifica que la sentencia cumpla con las reglas gramaticales del lenguaje SQL (palabras clave correctas, estructura válida).
+2.  **Análisis Semántico**: Comprueba que los objetos referenciados (tablas, columnas, vistas) existan realmente en el diccionario de datos y que la operación tenga sentido (por ejemplo, no sumar un campo de texto).
+3.  **Verificación de Permisos**: Asegura que el usuario tenga los privilegios necesarios para acceder a los objetos solicitados.
+
+El resultado de esta fase suele ser una representación interna de la consulta, a menudo en forma de árbol de consulta o árbol algebraico.
+
+**Optimización de consultas**
+
+Esta es la fase crítica para el rendimiento. El **optimizador de consultas** analiza los posibles planes de ejecución para determinar cuál es el más eficiente en términos de coste (tiempo de CPU, E/S de disco).
+
+El optimizador utiliza información estadística almacenada en el catálogo del sistema para tomar decisiones. Estas estadísticas se recolectan mediante comandos como `ANALYZE`.
+
+**Factores que evalúa el optimizador:**
+- **Índices disponibles**: Decide si es más rápido utilizar un índice (acceso directo o rango) o realizar un escaneo completo de la tabla (Full Table Scan).
+- **Orden de los JOINs**: Si hay múltiples tablas, determina en qué orden deben unirse para reducir el conjunto de resultados intermedios lo antes posible.
+- **Algoritmos de unión**: Elige entre diferentes métodos (Nested Loops, Hash Join, Merge Join) según el volumen de datos.
+
+El resultado de esta fase es el **Plan de Ejecución** (Query Plan). Herramientas como `EXPLAIN` (en PostgreSQL o MySQL) o `EXPLAIN PLAN` (en Oracle) permiten visualizar este plan para tareas de tunning.
+
+### Evolución y versiones clave
+
+**SQL-86 y SQL-89: La base del estándar**
+
+La primera estandarización formal del lenguaje ocurrió en **1986** por parte de ANSI (SQL-86), siendo ratificada por la ISO en **1987**. Esta versión inicial definió la estructura básica del lenguaje que persiste hoy en día.
+- **SQL-86**: Estableció la sintaxis fundamental para las operaciones de manipulación de datos (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) y definición básica.
+- **SQL-89**: Fue una revisión menor publicada tres años después (también conocida como FIPS 127-1). Su aporte más significativo fue la introducción de la **integridad referencial** (claves foráneas) y una mayor rigurosidad en la definición de los tipos de datos.
+
+**SQL-92 (SQL2): Consolidación y niveles de conformidad**
+
+La revisión de **1992**, conocida como **SQL-92** o **SQL2**, supuso una ampliación mayor del lenguaje y es, a día de hoy, la base de compatibilidad mínima que soportan la mayoría de los SGBD comerciales.
+
+**Características principales:**
+- Introducción de nuevos tipos de datos como `DATE`, `TIME` y `TIMESTAMP`.
+- Estandarización del esquema de información (**Information Schema**) para el acceso a metadatos.
+- Soporte para la expresión `CASE` y nuevas operaciones de conjunto como `UNION JOIN`, `INTERSECT` y `EXCEPT`.
+
+**Niveles de conformidad:**
+Una novedad crítica de SQL-92 fue la definición de niveles de cumplimiento para certificar a los fabricantes:
+1.  **Entry Level (Nivel de entrada)**: El mínimo requerido.
+2.  **Intermediate Level (Nivel intermedio)**.
+3.  **Full Level (Nivel completo)**.
+
+**SQL:1999 (SQL3): El salto a Objeto-Relacional**
+
+Publicado a finales de 1999, este estándar (originalmente llamado SQL3) marcó la transición del modelo puramente relacional al modelo **objeto-relacional**.
+
+**Innovaciones clave:**
+- **Soporte de Objetos**: Introducción de tipos de datos abstractos (ADTs), tipos definidos por el usuario (UDTs), y estructuras como arreglos.
+- **Procedimientos y Disparadores**: Se estandarizaron los **Triggers** y el módulo SQL/PSM (Persistent Stored Modules) para lógica procedimental.
+- **Consultas Recursivas**: Capacidad de realizar consultas sobre estructuras jerárquicas.
+- **Cambio en la conformidad**: Se abandonó el sistema de niveles (Entry/Intermediate/Full) en favor de un "Core SQL" obligatorio y paquetes de características opcionales.
+
+**Revisiones del siglo XXI: XML, JSON y Temporalidad**
+
+Las revisiones posteriores se han centrado en integrar el lenguaje SQL con nuevas tecnologías y formatos de datos emergentes.
+- **SQL:2003**:
+- Introdujo características relacionadas con **XML** (SQL/XML) para importar y guardar datos XML en la base de datos.
+- Estandarización de las **secuencias** (generadores de valores) y columnas autonuméricas.
+- Introducción de **funciones de ventana** (cláusula `OVER`).
+- **SQL:2006**:
+- Se centró casi exclusivamente en ampliar la funcionalidad **XML**, definiendo cómo SQL interactúa con XQuery y permitiendo el acceso concurrente a datos SQL y documentos XML.
+- **SQL:2008**:
+- Añadió la sentencia **`TRUNCATE TABLE`** al estándar.
+- Incorporó los disparadores de tipo **`INSTEAD OF`**.
+- Mejoras en la sentencia `MERGE` y en el diagnóstico de errores.
+- **SQL:2011**:
+- Introducción de **bases de datos temporales**: soporte para gestionar versiones históricas de los datos mediante `PERIOD FOR` y tablas bitemporales (tiempo de sistema y tiempo de aplicación).
+- **SQL:2016**:
+- Soporte nativo para **JSON**: Funciones para ingestar, consultar y generar datos en formato JSON, reconociendo su importancia en el desarrollo web moderno.
+- Funciones de tabla polimórficas (PTF).
+
+### Niveles de conformidad del estándar (Core, Enhanced)
+
+**El modelo jerárquico (SQL-92)**
+
+En la norma **SQL-92** (ISO/IEC 9075:1992), la conformidad se definía mediante una escala jerárquica estricta. Un nivel superior incluía todas las funcionalidades de los niveles inferiores (era un superconjunto).
+
+Los niveles definidos eran:
+
+1.  **Entry Level (Nivel de Entrada)**:
+- Era el requisito mínimo para declarar conformidad con el estándar.
+- Incluía la definición de esquemas básica, DML (SELECT, INSERT, UPDATE, DELETE), integridad referencial básica y restricciones `CHECK`.
+- Corregía defectos de la versión de 1989 y añadía identificadores delimitados.
+
+2.  **Intermediate Level (Nivel Intermedio)**:
+- Incluía todo el nivel de entrada más características importantes como: cambio de esquemas (`ALTER`), niveles de aislamiento de transacciones, integridad referencial en cascada, uniones (`JOIN`), expresiones `CASE` y funciones de cadenas.
+
+3.  **Full Level (Nivel Completo)**:
+- Incluía todo el nivel intermedio más características avanzadas como: restricciones de comprobación diferida (deferred constraint checking), cursores desplazables (scrolled cursors), subconsultas en restricciones `CHECK` y tablas temporales.
+
+**Nivel Transicional (NIST):**
+Es importante notar que el **NIST** (National Institute of Standards and Technology) de EE.UU. definió un nivel adicional llamado **Transitional SQL** entre el Entry y el Intermediate para facilitar la certificación de productos en compras gubernamentales, aunque este no era parte de la norma ISO original.
+
+**El modelo modular (SQL:1999 y posteriores)**
+
+A partir de **SQL:1999** (SQL3), el comité de estandarización abandonó el modelo jerárquico estricto (Entry/Intermediate/Full) debido a que la norma se había vuelto demasiado grande para que un solo vendedor la implementara en su totalidad de manera monolítica.
+
+Se adoptó un nuevo modelo basado en un núcleo obligatorio y paquetes opcionales:
+
+1.  **SQL Core (Núcleo)**:
+- Es el nivel mínimo obligatorio. Para que un fabricante pueda afirmar que su producto es "compatible con SQL:1999" (o posteriores), debe implementar **todas** las características del Core.
+- Incluye el antiguo nivel Entry de SQL-92, elementos del nivel Intermediate y Full, y algunas características nuevas introducidas en 1999.
+
+2.  **Enhanced / Optional Packages (Paquetes de características)**:
+- Son módulos adicionales que los fabricantes pueden decidir implementar o no. El estándar divide estas funcionalidades en partes (Parts) o paquetes.
+- No es necesario implementar todos los paquetes para cumplir con el estándar, pero si se implementa una característica (ej. XML), debe hacerse conforme a la norma.
+
+**Clasificación de las partes del estándar (Enhanced Features):**
+
+El estándar moderno se divide en documentos o "Partes" que agrupan estas funcionalidades extendidas:
+
+| Parte | Nombre | Descripción |
+| --- | --- | --- |
+| **Part 1** | **SQL/Framework** | Define conceptos, terminología y reglas de conformidad. |
+| **Part 2** | **SQL/Foundation** | Contiene el **Core** (núcleo) del lenguaje, tipos básicos, y sintaxis esencial. Es la parte más crítica. |
+| **Part 3** | **SQL/CLI** | Call-Level Interface. Define la interfaz para invocar SQL desde programas externos sin precompilación (base de ODBC). |
+| **Part 4** | **SQL/PSM** | Persistent Stored Modules. Estandariza los **procedimientos almacenados**, funciones y control de flujo procedimental (IF, LOOP), similar a PL/SQL. |
+| **Part 9** | **SQL/MED** | Management of External Data. Gestiona datos fuera de la base de datos (datalinks, wrappers). |
+| **Part 11** | **SQL/Schemata** | Define el **Information Schema** (vistas de metadatos del sistema). |
+| **Part 13** | **SQL/JRT** | Rutinas y tipos usando el lenguaje **Java** (SQLJ). |
+| **Part 14** | **SQL/XML** | Define tipos de datos XML y funciones para publicar/consultar XML desde SQL. |
+
+**El mecanismo de "Flagger" (Marcador)**
+
+Para garantizar la portabilidad del código, el estándar (especialmente en SQL-92 y requisitos FIPS) exige la presencia de un **SQL Flagger**.
+- **Definición**: Es una facilidad que debe proveer la implementación para identificar sentencias SQL que son extensiones propietarias o que violan el nivel de conformidad estándar declarado.
+- **Función**: Permite al programador verificar si su código es portable ("conforme al estándar") o si está utilizando comandos específicos del fabricante que fallarán en otro sistema.
+- **Opciones**: El Flagger debe permitir seleccionar qué nivel se desea comprobar (ej. "Avísame si uso algo que no sea Entry Level").
+
+### Portabilidad vs. Rendimiento: Extensiones propietarias (Oracle, SQL Server, PostgreSQL, MySQL)
+
+**El mito de la portabilidad**
+
+Aunque SQL es un estándar, la portabilidad total del código entre diferentes SGBD es difícil de alcanzar en aplicaciones complejas. Las diferencias, conocidas como **dialectos**, surgen porque el estándar a menudo deja comportamientos como "definidos por la implementación" y porque los vendedores añaden características para competir en el mercado.
+
+Los principales obstáculos para la portabilidad incluyen:
+- **Tipos de datos**: Diferencias en el manejo de fechas, horas y tipos binarios.
+- **Códigos de error**: Cada fabricante devuelve códigos distintos ante fallos.
+- **Funciones internas**: Nombres distintos para funciones idénticas (ej. manejo de nulos o cadenas).
+- **Secuenciación y paginación**: La forma de limitar resultados (`TOP`, `LIMIT`, `ROWNUM`) varía drásticamente.
+
+### Extensiones propietarias y rendimiento
+
+**C. PostgreSQL (PL/pgSQL)**
+
+PostgreSQL se caracteriza por su fuerte adherencia al estándar ANSI, aunque incluye potentes extensiones, especialmente en tipos de datos.
+- **Lenguaje Procedimental**: Utiliza **PL/pgSQL**, muy similar al PL/SQL de Oracle.
+- **Tipos de datos avanzados**: Destaca por soporte nativo de tipos geométricos/espaciales (`POINT`, `POLYGON`), direcciones de red (`INET`, `CIDR`) y arrays, que no siempre tienen equivalente directo en el estándar.
+- **Paginación**: Utiliza la sintaxis **`LIMIT`** y **`OFFSET`**, que se ha convertido en un estándar de facto en el mundo del código abierto, aunque el estándar ANSI SQL:2008 introdujo `FETCH FIRST`.
+- **Autonuméricos**: Tradicionalmente usa el pseudotipo **`SERIAL`** (o `BIGSERIAL`), que crea implícitamente una secuencia asociada.
+
+### Gestión de parámetros: Entrada (IN), Salida (OUT) y Entrada/Salida (INOUT)
+
+**Parámetros de Entrada (IN)**
+
+Es el mecanismo estándar para pasar información a la rutina. Se utiliza para proporcionar los valores necesarios para filtros `WHERE`, cálculos o inserciones.
+- **Protección de datos**: Garantiza que el procedimiento no altere accidentalmente los datos de la aplicación cliente. Aunque se modifique la variable dentro del procedimiento, el cambio es local y se pierde al terminar la ejecución.
+- **Sintaxis**: `CREATE PROCEDURE Nombre(IN nombre_parametro TipoDato) ...`
+
+**Ejemplo:**
+Un procedimiento que recibe una marca de coche (IN) para listar vehículos. El procedimiento lee `Parametro_marca` pero no necesita modificarlo.
+
+```sql
+CREATE PROCEDURE Listar_vehiculos(IN Parametro_marca VARCHAR(8))
+BEGIN
+    SELECT Matricula, Marca, Modelo
+    FROM VEHICULOS
+    WHERE marca = Parametro_marca;
+END
+```
+
+### Gestión de cursores: Procesamiento fila a fila
+
+**Recuperación (FETCH) y Cierre (CLOSE)**
+
+Estas son las operaciones que ocurren durante el procesamiento y finalización.
+
+**3. Recuperación (`FETCH`)**
+Extrae los valores de la fila a la que apunta el cursor y los carga en variables locales previamente declaradas, avanzando el puntero a la siguiente fila.
+- **Sintaxis**: `FETCH NombreCursor INTO lista_variables;`.
+- **Correspondencia**: Debe haber una correspondencia exacta (en número y tipo de datos) entre las columnas del `SELECT` del cursor y la lista de variables del `FETCH`.
+
+**4. Cierre (`CLOSE`)**
+Finaliza el uso del cursor y libera la memoria asociada.
+- **Sintaxis**: `CLOSE NombreCursor;`.
+- **Importancia**: Todo cursor abierto debe cerrarse. Si no se cierra explícitamente, el SGBD lo cerrará automáticamente al finalizar el bloque (`END`) donde se declaró, pero es mala práctica no hacerlo manualmente.
+
+**Control del flujo y manejo de fin de fichero**
+
+Dado que el `FETCH` avanza fila a fila, debe colocarse dentro de una estructura repetitiva (`LOOP`, `WHILE`, `REPEAT`). El desafío técnico es saber cuándo detener el bucle (cuando se acaban las filas).
+
+Para esto, se utiliza un **Manipulador de Error (Handler)** asociado al evento "No hay más datos".
+- **Condición de salida**: Cuando `FETCH` intenta leer y no hay más filas, MySQL lanza un error o advertencia con el **SQLSTATE '02000'** o la condición **NOT FOUND**.
+- **Implementación**: Se declara una variable bandera (ej. `v_finalizado`) y un handler que la modifica cuando ocurre el evento `NOT FOUND`.
+
+**Ejemplo de estructura completa:**
+
+```sql
+CREATE PROCEDURE ProcesarFilas()
+BEGIN
+    -- 1. Declarar variables
+    DECLARE v_nombre VARCHAR(50);
+    DECLARE v_fin INT DEFAULT 0;
+
+    -- 2. Declarar Cursor (DESPUÉS de variables)
+    DECLARE cursor_clientes CURSOR FOR SELECT nombre FROM clientes;
+
+    -- 3. Declarar Handler (DESPUÉS de cursores)
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_fin = 1;
+
+    -- 4. Abrir
+    OPEN cursor_clientes;
+
+    -- 5. Bucle
+    bucle_lectura: LOOP
+        FETCH cursor_clientes INTO v_nombre;
+        
+        IF v_fin = 1 THEN
+            LEAVE bucle_lectura;
+        END IF;
+
+        -- Lógica de negocio con v_nombre
+    END LOOP;
+
+    -- 6. Cerrar
+    CLOSE cursor_clientes;
+END
+```
+[Fuente: Basado en estructura descrita en 333, 334]
+
+### Definición y sintaxis del Manejador (DECLARE HANDLER)
+
+**Tipos de Manejador (handler_action)**
+
+El `tipo_manejador` determina el comportamiento del flujo de ejecución una vez que se ha disparado el error y se ha ejecutado la sentencia del manejador. Existen principalmente dos tipos:
+
+| Tipo | Comportamiento | Descripción |
+| --- | --- | --- |
+| **CONTINUE** | Continuar | Tras ejecutar la sentencia del manejador, el programa **continúa** su ejecución en la línea siguiente a la que provocó el error. |
+| **EXIT** | Salir | Tras ejecutar la sentencia del manejador, el programa **termina** la ejecución del bloque `BEGIN ... END` actual (donde se declaró el manejador). |
+| **UNDO** | Deshacer | (Teórico en el estándar, no soportado en MySQL). Desharía los cambios de la transacción actual y saldría. |
+
+**Condiciones del Manejador (condition_value)**
+
+La `condición_valor` especifica qué tipo de evento activará el manejador. Puede ser un código específico o una clase general de errores:
+
+1.  **`SQLSTATE 'valor'`**: Un código estándar de 5 caracteres (ej. `'23000'` para violación de integridad).
+2.  **`Códigos de error del fabricante`**: Un número entero específico del SGBD (ej. `1062` en MySQL para clave duplicada).
+3.  **Condiciones con nombre**: Definidas previamente con `DECLARE nombre CONDITION FOR...`.
+4.  **Clases genéricas** (Mnemotécnicos):
+- **`SQLEXCEPTION`**: Captura cualquier error SQL (códigos `SQLSTATE` que no empiezan por '00', '01' o '02').
+- **`SQLWARNING`**: Captura advertencias (códigos `SQLSTATE` que empiezan por '01').
+- **`NOT FOUND`**: Captura eventos donde no se encuentran filas (cursores o `SELECT INTO`). Corresponde a códigos `SQLSTATE` que empiezan por '02'.
+
+### Manejo de excepciones y errores (DECLARE HANDLER, SQLSTATE)
+
+**El estándar SQLSTATE**
+
+El `SQLSTATE` es un código alfanumérico de 5 caracteres definido por el estándar ANSI/ISO SQL para comunicar el resultado de una operación. Es preferible usar `SQLSTATE` frente a códigos numéricos propietarios (como SQLCODE) para maximizar la portabilidad.
+
+**Estructura del SQLSTATE:**
+- **Clase (primeros 2 caracteres)**: Indica la categoría general del resultado.
+- **Subclase (últimos 3 caracteres)**: Indica el detalle específico del error.
+
+**Clases principales de SQLSTATE:**
+
+| Clase SQLSTATE | Categoría | Significado | Ejemplo |
+| --- | --- | --- | --- |
+| **'00'** | Éxito | Ejecución correcta (Successful completion). | `'00000'` |
+| **'01'** | Advertencia | Ejecución correcta pero con avisos (Warning). | `'01003'` (Nulos eliminados en agregado) |
+| **'02'** | Sin datos | No se encontraron filas (No Data). | `'02000'` (Fin de cursor o Select vacío) |
+| **'23'** | Integridad | Violación de restricción de integridad. | `'23000'` (Clave duplicada o FK fallida) |
+| **'22'** | Datos | Excepción de datos. | `'22001'` (Cadena truncada / dato muy largo) |
+| **'42'** | Sintaxis | Error de sintaxis o violación de acceso. | `'42000'` |
+
+**Ejemplo práctico de estructura de manejo de error**
+
+A continuación se muestra un ejemplo de un procedimiento que intenta insertar un registro y maneja el error de clave duplicada (SQLSTATE '23000') para no detenerse abruptamente.
+
+```sql
+CREATE PROCEDURE InsertarSeguro(IN p_id INT, IN p_dato VARCHAR(50))
+BEGIN
+    -- Declaración del manejador para clave duplicada (Integridad)
+    DECLARE EXIT HANDLER FOR SQLSTATE '23000'
+    BEGIN
+        -- Acción: Si falla, devolvemos un mensaje o log
+        SELECT 'Error: Clave duplicada intentando insertar' AS Mensaje;
+    END;
+
+    -- Intento de inserción
+    INSERT INTO Tabla (id, dato) VALUES (p_id, p_dato);
+    
+    -- Si la inserción es correcta, el código llega aquí.
+    -- Si falla por duplicado, salta al HANDLER y luego hace EXIT (sale del proc).
+END;
+```
+
+### Tipos de funciones: Escalares vs. Tabulares (*Table-Valued*)
+
+**Funciones Escalares (*Scalar Functions*)**
+
+Las funciones escalares son aquellas que devuelven un **único valor** (un dato atómico) por cada invocación. Operan sobre una sola fila o un conjunto de parámetros de entrada y producen un resultado singular para cada fila del conjunto de resultados procesado.
+
+**Características principales:**
+- **Retorno:** Devuelven un tipo de dato simple (como `INTEGER`, `VARCHAR`, `DATE`, `DECIMAL`).
+- **Uso:** Pueden utilizarse en cualquier lugar donde sea válida una expresión o constante dentro de una sentencia SQL, como en la lista de selección (`SELECT`), en la cláusula `WHERE`, o en asignaciones `SET`.
+- **Comportamiento:** Operan fila por fila (row-by-row). Si se aplican a una consulta que devuelve 1.000 filas, la función se ejecutará 1.000 veces.
+
+**Tipología común de funciones escalares:**
+- **De conversión:** Transforman datos de un tipo a otro (ej. `CAST`, `CONVERT`).
+- **De fecha y hora:** Manipulan valores temporales (ej. `GETDATE`, `DATEDIFF`).
+- **Matemáticas:** Realizan cálculos numéricos (ej. `ABS`, `POWER`, `SQRT`).
+- **De cadena:** Operan sobre texto (ej. `SUBSTRING`, `UPPER`, `LEN`).
+- **De metadatos:** Devuelven información sobre la base de datos o el entorno (ej. `USER`, `DATABASE`).
+
+**Funciones Tabulares (*Table-Valued Functions - TVF*)**
+
+Las funciones tabulares son aquellas que devuelven un **conjunto de resultados** completo (una tabla) en lugar de un único valor. Conceptualmente, actúan como "vistas parametrizadas".
+
+**Características principales:**
+- **Retorno:** Devuelven un tipo de dato `TABLE` o un conjunto de registros (`SETOF` en PostgreSQL). El resultado tiene una estructura definida de columnas y filas.
+- **Uso:** Se invocan principalmente en la cláusula **`FROM`** de una sentencia `SELECT`, como si fueran una tabla física o una vista.
+- **Potencia:** Permiten encapsular lógica compleja que genera múltiples filas (por ejemplo, descomponer una cadena de texto en filas o realizar cálculos complejos que requieren devolver varios registros asociados a un parámetro).
+
+**Variantes de implementación:**
+Dependiendo del SGBD (como SQL Server o PostgreSQL), pueden clasificarse en:
+1.  **En línea (Inline):** Contienen una única sentencia `SELECT` y el SGBD trata el cuerpo de la función como una vista, optimizándola fácilmente.
+2.  **Multisentencia:** Contienen un bloque `BEGIN...END` con lógica procedimental compleja que va llenando una variable de tipo tabla que finalmente se retorna.
+
+### Sintaxis de creación y planificación (EVERY, AT)
+
+**Planificación de ejecución recurrente (EVERY)**
+
+Se utiliza la cláusula **`EVERY`** para eventos que deben repetirse periódicamente a intervalos regulares.
+- **Sintaxis**: `ON SCHEDULE EVERY cantidad unidad [STARTS timestamp] [ENDS timestamp]`.
+- **Intervalo**: Se define mediante un número y una palabra clave de unidad de tiempo.
+- **Unidades válidas**: `YEAR`, `QUARTER`, `MONTH`, `DAY`, `HOUR`, `MINUTE`, `WEEK`, y `SECOND` [Fuente: 880].
+
+**Componentes adicionales de la recurrencia:**
+1.  **`STARTS`**: Define la fecha y hora de la primera ejecución. Si no se especifica, empieza inmediatamente (al crearse el evento) [Fuente: 878].
+2.  **`ENDS`**: Define cuándo dejará de ejecutarse el evento. Si se omite, el evento se ejecutará indefinidamente.
+
+**Ejemplo de evento diario:**
+```sql
+CREATE EVENT paxarchive
+ON SCHEDULE EVERY 1 DAY  -- Se repite cada día
+STARTS '2009-01-01 00:00:00'
+DO
+    -- Lógica del evento (ej. limpieza de tablas)
+    CALL ArchivarPasajeros();
+```
+[Fuente: 878]
+
+### Estado del planificador y gestión de eventos
+
+**Eliminación y Persistencia (DROP, ON COMPLETION)**
+
+La gestión del ciclo de vida del evento incluye su eliminación manual o automática.
+
+1.  **Eliminación Manual (`DROP`)**:
+    Para borrar un evento permanentemente del servidor:
+    ```sql
+    DROP EVENT nombre_evento;
+    ```
+   .
+
+2.  **Comportamiento al finalizar (`ON COMPLETION`)**:
+- **Borrado Automático (Por defecto)**: Cuando un evento de ejecución única (`AT`) o un evento recurrente (`EVERY`) que ha alcanzado su fecha fin (`ENDS`) termina su ejecución, el servidor lo borra automáticamente del esquema.
+- **Preservación (`PRESERVE`)**: Si se desea mantener la definición del evento en el sistema (por ejemplo, para auditoría o para reactivarlo manualmente en el futuro) después de que haya expirado, se debe incluir la cláusula **`ON COMPLETION PRESERVE`** en su creación o modificación.
 
 **Fuentes:** [PostgreSQL: lenguaje SQL](https://www.postgresql.org/docs/current/sql.html); [rutinas y triggers](https://www.postgresql.org/docs/current/triggers.html); [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html); [MySQL: eventos](https://dev.mysql.com/doc/refman/en/events.html); [Microsoft: Transact-SQL](https://learn.microsoft.com/sql/t-sql/). Dataset, consultas y explicaciones originales.

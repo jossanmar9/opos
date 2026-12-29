@@ -157,4 +157,290 @@ En Windows: ipconfig /all, Get-NetIPConfiguration, Get-NetRoute, Get-NetNeighbor
 
 **Autoevaluación razonada:** /28 ofrece 14 hosts convencionales; una ruta /24 prevalece sobre /16 si ambas aplican; ARP no cruza routers de forma ordinaria; ICMP no tiene puerto; TCP no conoce límites de mensajes; IPv6 no utiliza broadcast; UDP no implica ausencia de seguridad, la aplicación puede cifrar; una MAC no identifica de manera global una aplicación; NAT cambia direcciones/puertos según modalidad, no reemplaza firewall.
 
+## Análisis de paquetes y resolución de problemas TCP/IP
+
+### Encapsulación: tamaños y unidades de datos
+
+La comunicación TCP/IP se puede visualizar siguiendo un mensaje desde una aplicación hasta el medio físico. Una aplicación entrega datos al transporte. Si usa TCP, se añade una cabecera de segmento con puertos, números de secuencia, confirmaciones, indicadores y otros campos. IP incorpora direcciones de origen y destino, longitud y datos de control. En Ethernet, una trama transporta el paquete IP entre dispositivos del enlace local. Cuando el paquete cruza un router, la trama del enlace entrante no se copia sin cambios al enlace saliente: se construye una nueva trama con las direcciones correspondientes al siguiente salto.
+
+Con una MTU Ethernet de 1.500 bytes, cabeceras IPv4 y TCP mínimas de 20 bytes cada una, quedan 1.460 bytes de carga TCP dentro del paquete IP. Este valor no incluye las cabeceras y tránsito de la aplicación. Opciones TCP o IP, encapsulaciones y protocolos de seguridad pueden cambiar el espacio disponible. La MTU se refiere al tamaño máximo del paquete que puede transportar el enlace en las condiciones consideradas; MSS es una característica de TCP que limita el tamaño de datos en un segmento. No son dos nombres del mismo valor.
+
+En IPv4 existen mecanismos de fragmentación sujetos a sus reglas y a los indicadores de cabecera. En IPv6 los routers no fragmentan paquetes en tránsito; la fragmentación, cuando se utiliza, la realiza el origen mediante la cabecera de fragmentación. El descubrimiento de la MTU del camino evita enviar paquetes que no pueden alcanzar el destino de forma adecuada. Bloquear indiscriminadamente mensajes ICMP puede interferir con mecanismos necesarios de diagnóstico y notificación de errores. Una aplicación que establece conexión pero se bloquea cuando transmite mensajes grandes puede presentar un problema de MTU, aunque también existan otras causas.
+
+### Ejercicio de encaminamiento por prefijo más largo
+
+Un router ficticio tiene las siguientes rutas:
+
+| Prefijo de destino | Siguiente salto |
+|---|---|
+| 0.0.0.0/0 | R1 |
+| 10.0.0.0/8 | R2 |
+| 10.40.0.0/16 | R3 |
+| 10.40.20.0/24 | R4 |
+| 10.40.20.96/27 | R5 |
+
+Para enviar un paquete destinado a 10.40.20.110, coinciden todos los prefijos de la tabla. El /27 cubre las direcciones de 10.40.20.96 a 10.40.20.127, por lo tanto se elige R5 como coincidencia más específica. Una dirección 10.40.20.200 coincide con la ruta /24, pero no con el /27, así que se elige R4. La dirección 10.40.33.20 coincide con /16 y /8, y su siguiente salto será R3. Una ruta por defecto es una alternativa cuando no existe una ruta más específica.
+
+La comparación de prefijos se realiza antes de elegir entre rutas igualmente específicas mediante los criterios del sistema de encaminamiento. La ruta con menor número de saltos no tiene por qué prevalecer frente a una ruta más específica. Una red directamente conectada, una ruta estática y una ruta aprendida por un protocolo dinámico tienen diferentes orígenes, pero la selección observa las reglas de prefijo y preferencias correspondientes.
+
+### TCP: secuencias, confirmaciones y ventanas
+
+En TCP, los números de secuencia se refieren a posiciones en el flujo de bytes. Supón que un segmento lleva 300 bytes y comienza con número de secuencia 1.000; los bytes ocupan posiciones 1.000 a 1.299. Una confirmación acumulativa con ACK 1.300 indica que el receptor espera el byte 1.300 como siguiente posición consecutiva. Si llega un segmento posterior antes que uno anterior, el receptor puede conservarlo y mantener una confirmación acumulativa que señale el hueco; los mecanismos de confirmación selectiva permiten informar de bloques recibidos cuando se han negociado.
+
+La ventana anunciada por el receptor se relaciona con el control de flujo, que evita enviar más datos de los que este puede admitir. La ventana de congestión es una estimación del emisor para limitar datos en vuelo de acuerdo con las condiciones del camino. La ventana efectiva depende de ambos límites y del estado de la conexión. Un receptor con poca capacidad temporal y una red congestionada son problemas distintos, aunque ambos reduzcan el rendimiento.
+
+La retransmisión se produce cuando el emisor determina que ciertos datos requieren reenvío. La pérdida de segmentos, reordenamiento y retardo variable pueden influir en los mecanismos de detección. TCP proporciona un flujo fiable de bytes, no preserva necesariamente las fronteras entre llamadas de escritura de la aplicación. Una aplicación que envía dos mensajes mediante dos llamadas no puede suponer que el receptor hará exactamente dos lecturas del mismo tamaño. Debe emplear su propio mecanismo de delimitación, como longitud explícita o un formato definido.
+
+UDP mantiene la naturaleza de datagrama y no incluye en el protocolo mecanismos equivalentes de conexión, confirmación y reordenamiento fiable. Una aplicación puede construir sus propias garantías sobre UDP. QUIC es un ejemplo de protocolo que utiliza UDP como transporte subyacente y aporta sus propias funciones de conexión, fiabilidad y seguridad. Por ello, afirmar que «todo tráfico sobre UDP es intrínsecamente no fiable a nivel de aplicación» es incorrecto.
+
+### Diagnóstico con un flujo de ejemplo
+
+Un usuario indica que no puede acceder a una aplicación HTTPS. Desde su equipo se comprueba la dirección IP y la ruta prevista. DNS devuelve una dirección del servidor. Una prueba al puerto TCP 443 falla. Esto permite descartar, de momento, un problema simple de resolución de nombres, pero no demuestra que todos los registros DNS sean correctos ni que el destino responda a otros protocolos.
+
+Si se observa una solicitud SYN sin respuesta, existen varias posibles explicaciones: filtrado en la ruta, host no disponible, encaminamiento asimétrico o ausencia de respuesta por otra causa. Si se recibe RST, puede indicar que no hay un proceso escuchando o que un dispositivo rechaza activamente la conexión. Si el establecimiento TCP termina correctamente y después se produce un error de TLS, conviene investigar certificados, versiones, nombre del servidor y negociación, más que la conectividad IP básica.
+
+| Evidencia | Capa o cuestión principal |
+|---|---|
+| No existe enlace físico | Medio, interfaz y enlace |
+| No hay configuración IP válida | Configuración local, DHCP |
+| No hay ruta hacia el destino | Encaminamiento IP |
+| Se resuelve el nombre pero el puerto no responde | Transporte, filtrado o servicio |
+| TCP conecta y TLS falla | Seguridad de la sesión |
+| TLS conecta y HTTP devuelve 403 | Autorización en el servicio o intermediario |
+
+Las pruebas deben realizarse exclusivamente en sistemas propios o autorizados, con herramientas y permisos adecuados. La captura de tráfico puede contener información personal o confidencial; almacenar únicamente las evidencias necesarias y protegerlas conforme a los procedimientos aplicables.
+
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_4](https://github.com/gabrilov/tai/blob/main/md/b4_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Modelos de referencia: OSI y TCP/IP
+
+**Modelo de referencia OSI (Open Systems Interconnection)**
+
+El modelo OSI, definido por la ISO (Organización Internacional de Normalización), divide la comunicación en **siete capas** verticales. Cada capa ofrece servicios a la superior y utiliza los de la inferior, comunicándose con su capa homóloga en el sistema remoto mediante un **protocolo**.
+
+A continuación se detallan las capas, desde la más cercana al medio físico hasta la más cercana al usuario:
+
+- Nivel: **7**; Nombre: **Aplicación**; Unidad de Datos (PDU): Datos; Función Principal y Características: Interfaz directa con el usuario y las aplicaciones. Ofrece servicios de red (correo, transferencia de archivos).; Protocolos/Estándares Típicos: HTTP, FTP, SMTP, DNS, Telnet, SNMP.
+- Nivel: **6**; Nombre: **Presentación**; Unidad de Datos (PDU): Datos; Función Principal y Características: Se encarga de la sintaxis y semántica de la información. Funciones de **cifrado**, compresión y formateo de datos.; Protocolos/Estándares Típicos: ASCII, EBCDIC, JPEG, MPEG.
+- Nivel: **5**; Nombre: **Sesión**; Unidad de Datos (PDU): Datos; Función Principal y Características: Establece, gestiona y finaliza las sesiones entre aplicaciones. Control de diálogo y sincronización.; Protocolos/Estándares Típicos: RPC, SQL, NFS, NetBIOS.
+- Nivel: **4**; Nombre: **Transporte**; Unidad de Datos (PDU): **Segmento**; Función Principal y Características: Comunicación extremo a extremo. Fiabilidad, control de flujo y reensamblado de mensajes. **Puede reordenar paquetes**.; Protocolos/Estándares Típicos: TCP, UDP, SPX.
+- Nivel: **3**; Nombre: **Red**; Unidad de Datos (PDU): **Paquete**; Función Principal y Características: Direccionamiento lógico (IP) y **enrutamiento** (determinación de la mejor ruta). Control de congestión.; Protocolos/Estándares Típicos: IP, IPX, ICMP, IGMP, OSPF, RIP.
+- Nivel: **2**; Nombre: **Enlace de Datos**; Unidad de Datos (PDU): **Trama**; Función Principal y Características: Acceso al medio, direccionamiento físico (MAC), detección de errores y control de flujo en el enlace.; Protocolos/Estándares Típicos: Ethernet (802.3), HDLC, Frame Relay, ATM.
+- Nivel: **1**; Nombre: **Físico**; Unidad de Datos (PDU): Bit; Función Principal y Características: Transmisión de flujos de bits no estructurados por el medio físico. Especificaciones mecánicas y eléctricas.; Protocolos/Estándares Típicos: Cables (UTP, Coaxial, Fibra), Conectores (RJ45), Hubs.
+
+**Subcapas del Nivel de Enlace (Nivel 2):**
+El estándar IEEE 802 divide el nivel de enlace en dos subcapas, frecuentemente preguntadas en exámenes técnicos:
+- **LLC (Logical Link Control - 802.2):** Interfaz con la capa de red; control de errores y flujo.
+- **MAC (Media Access Control):** Controla el acceso al medio físico y el direccionamiento físico (Dirección MAC).
+
+**Arquitectura TCP/IP**
+
+La arquitectura TCP/IP, base de Internet, es un modelo más pragmático y simplificado que suele describirse en **cuatro capas** (a veces cinco, si se desglosa el acceso a red).
+
+```text
+Comparativa de Capas
+OSI (7 Capas)                  TCP/IP (4 Capas)
+────────────────────────       ────────────────────────
+7. Aplicación           │
+6. Presentación         ├────>  Aplicación
+5. Sesión               │
+────────────────────────       ────────────────────────
+4. Transporte           ─────>  Transporte (Host-to-Host)
+────────────────────────       ────────────────────────
+3. Red                  ─────>  Internet
+────────────────────────       ────────────────────────
+2. Enlace de Datos      │       Acceso a Red
+1. Físico               ├────>  (Network Interface)
+────────────────────────       ────────────────────────
+```
+
+**Descripción de las capas TCP/IP:**
+
+1.  **Capa de Aplicación:** Agrupa las funciones de las capas 5, 6 y 7 de OSI. Incluye protocolos como HTTP (web), FTP (archivos), SMTP (correo) y DNS (nombres).
+2.  **Capa de Transporte:** Proporciona comunicación entre programas de aplicación. Define dos protocolos principales:
+- **TCP (Transmission Control Protocol):** Orientado a conexión, fiable, garantiza la entrega y el orden de los datos.
+- **UDP (User Datagram Protocol):** No orientado a conexión, no fiable (best-effort), sin control de flujo, utilizado para transmisiones rápidas (streaming, DNS).
+3.  **Capa de Internet:** Equivale a la capa de red OSI. Su protocolo núcleo es **IP** (Internet Protocol), encargado del direccionamiento y enrutamiento de datagramas sin garantía de entrega. Incluye protocolos de control como **ICMP** (diagnóstico, ping) y **ARP** (resolución de direcciones IP a MAC).
+4.  **Capa de Acceso a Red:** Engloba los niveles físico y de enlace de OSI. No especifica protocolos estrictos, sino que se adapta a estándares como Ethernet, Token Ring, ATM, etc.
+
+### Direccionamiento IP y planificación de subredes
+
+**Direccionamiento IPv4: Estructura y Clases**
+
+La versión 4 del protocolo IP (IPv4) utiliza direcciones de **32 bits** (4 bytes), representadas habitualmente en formato decimal punteado (cuatro números del 0 al 255 separados por puntos, ej. `192.168.1.10`).
+
+Cada dirección IP consta de dos partes diferenciadas mediante la máscara de subred:
+1.  **Identificador de Red (NetID):** Identifica la subred lógica.
+2.  **Identificador de Host (HostID):** Identifica al nodo específico dentro de esa subred.
+
+**Clasificación tradicional (Classful addressing)**
+Aunque en la práctica actual se utiliza CIDR (Classless Inter-Domain Routing), el temario y los exámenes siguen preguntando por las clases originales definidas por los primeros bits de la dirección:
+
+- Clase: **A**; Bits de inicio: `0...`; Rango 1er Octeto: **1 - 126**; Máscara por defecto: /8 (255.0.0.0); Uso Típico: Grandes redes (ISP, Gobiernos); N.º Redes/Hosts: Pocas redes, muchos hosts (16M)
+- Clase: **B**; Bits de inicio: `10...`; Rango 1er Octeto: **128 - 191**; Máscara por defecto: /16 (255.255.0.0); Uso Típico: Redes medianas (Universidades); N.º Redes/Hosts: Equilibrio (16k redes / 65k hosts)
+- Clase: **C**; Bits de inicio: `110...`; Rango 1er Octeto: **192 - 223**; Máscara por defecto: /24 (255.255.255.0); Uso Típico: Redes pequeñas (LAN); N.º Redes/Hosts: Muchas redes (2M), pocos hosts (254)
+- Clase: **D**; Bits de inicio: `1110...`; Rango 1er Octeto: **224 - 239**; Máscara por defecto: N/A; Uso Típico: **Multicast** (Multidifusión); N.º Redes/Hosts: No asignable a hosts individuales
+- Clase: **E**; Bits de inicio: `1111...`; Rango 1er Octeto: **240 - 255**; Máscara por defecto: N/A; Uso Típico: Experimental / I+D; N.º Redes/Hosts: Reservado
+
+**Direcciones Especiales y Reservadas:**
+Es vital memorizar estos rangos, ya que aparecen frecuentemente como "trampas" en preguntas de identificación de direcciones válidas:
+- **Loopback (Bucle local):** La red `127.0.0.0/8`. La dirección `127.0.0.1` se usa para pruebas internas de la pila TCP/IP. El tráfico no sale de la máquina.
+- **Direcciones Privadas (RFC 1918):** No son enrutables en Internet.
+- Clase A: `10.0.0.0` a `10.255.255.255`
+- Clase B: `172.16.0.0` a `172.31.255.255`
+- Clase C: `192.168.0.0` a `192.168.255.255`
+- **APIPA (Automatic Private IP Addressing):** `169.254.x.x`. Asignada automáticamente por Windows cuando no encuentra servidor DHCP.
+
+**Subnetting y Máscaras de Subred**
+
+La planificación de subredes (subnetting) consiste en tomar bits prestados de la parte de host para crear subredes adicionales. La **máscara de subred** indica qué parte de la dirección IP corresponde a la red y cuál al host (poniendo a 1 los bits de red y a 0 los de host).
+
+**Conceptos de cálculo binario para el examen:**
+
+1.  **Dirección de Red:** Se obtiene realizando una operación **AND lógica** entre la dirección IP y la máscara. Todos los bits de host son `0`.
+2.  **Dirección de Broadcast (Difusión):** Es la última dirección del rango. Todos los bits de host son `1`. Se usa para enviar datos a todos los equipos de esa subred.
+3.  **Hosts utilizables:** Es el rango entre la dirección de red y la de broadcast.
+- Fórmula: 2^n - 2 (donde n es el número de bits de host). Se restan 2 porque la primera es la red y la última el broadcast.
+
+**Ejemplo de cálculo (Frecuente en examen):**
+Dado `192.168.1.0/26` (Máscara `255.255.255.192`):
+- Bits de host: 6 (32 total - 26 red).
+- Saltos de red: 2^6 = 64.
+- Subredes: `.0`, `.64`, `.128`, `.192`.
+- Hosts por subred: 64 - 2 = 62.
+
+**Direccionamiento IPv6**
+
+IPv6 surge por el agotamiento de direcciones IPv4. Utiliza direcciones de **128 bits** (16 bytes), representadas en 8 grupos de 4 dígitos hexadecimales separados por dos puntos (`:`).
+
+**Características clave de IPv6 frente a IPv4:**
+- **Simplificación de cabecera:** Tiene un tamaño fijo (40 bytes) y menos campos para agilizar el procesamiento en routers.
+- **Sin Broadcast:** IPv6 **no utiliza broadcast**. Sus funciones son asumidas por direcciones **Multicast**.
+- **Autoconfiguración:** Capacidad Stateless Address Autoconfiguration (SLAAC).
+
+**Tipos de direcciones IPv6:**
+- **Unicast:** Identifica una interfaz única.
+- Global Unicast: Equivalente a públicas IPv4 (empiezan por `2000::/3`).
+- Link-Local: Válidas solo en el enlace local. Empiezan siempre por **`FE80::/10`**.
+- Loopback: **`::1`** (equivalente a 127.0.0.1).
+- **Multicast:** Uno a varios. Empiezan por **`FF00::/8`**.
+- **Anycast:** Uno al más cercano. Misma dirección asignada a múltiples interfaces; el enrutamiento entrega el paquete a la más cercana topológicamente.
+
+### Servicio DHCP
+
+**Definición y propósito**
+
+El **DHCP (Dynamic Host Configuration Protocol)**, o Protocolo de Configuración Dinámica de Host, es un estándar de la familia de protocolos TCP/IP diseñado para simplificar y automatizar la gestión de la configuración IP de los dispositivos de una red.
+
+Su función principal es permitir que un servidor centralizado asigne direcciones IP y otros parámetros de configuración de red a los clientes (nodos) de forma automática y dinámica, eliminando la necesidad de configurar manualmente cada dispositivo.
+
+**Características fundamentales:**
+- **Modelo Cliente-Servidor:** El servidor DHCP posee un rango de direcciones disponibles (ámbito) y las asigna a los clientes que las solicitan.
+- **Asignación Dinámica:** La dirección IP se "arrienda" (lease) por un tiempo determinado. Cuando el nodo se apaga o cambia de red, la dirección queda liberada y puede ser reasignada a otro dispositivo.
+- **Parámetros suministrados:** Además de la dirección IP, el servidor DHCP proporciona información crítica para la conectividad, como:
+- Máscara de subred.
+- Puerta de enlace predeterminada (Gateway).
+- Servidores DNS.
+
+**Mecanismos de seguridad: DHCP Snooping**
+
+Dado que el protocolo DHCP original no incluye mecanismos fuertes de autenticación, es vulnerable a ataques como la suplantación de servidor (Rogue DHCP) o el agotamiento de direcciones. Para mitigar estos riesgos, en el diseño de redes de campus se implementa la técnica de **DHCP Snooping** en la capa de acceso (switches).
+
+**Conceptos clave del DHCP Snooping:**
+
+1.  **Clasificación de Interfaces:**
+- **Puertos de Confianza (Trusted):** Puertos conectados a servidores DHCP legítimos o enlaces troncales (uplinks) hacia el núcleo de la red. Se permite el tráfico de respuestas DHCP (Offer, Ack).
+- **Puertos No Confiables (Untrusted):** Puertos conectados a usuarios finales o dispositivos desconocidos. El switch bloquea cualquier paquete de respuesta de servidor DHCP proveniente de estos puertos, impidiendo que un usuario conecte un router doméstico o servidor malicioso que asigne IPs incorrectas a otros usuarios (Rogue DHCP Server).
+
+2.  **Tabla de Vinculación (Binding Table):**
+    El switch construye dinámicamente una base de datos de dispositivos legítimos rastreando las transacciones DHCP exitosas en los puertos no confiables. Esta tabla almacena la relación: `[ Dirección MAC | Dirección IP | VLAN | Interfaz ]`.
+
+    Esta tabla es fundamental para otras funciones de seguridad como **Dynamic ARP Inspection (DAI)** e **IP Source Guard**, que utilizan estos datos para validar el tráfico posterior.
+
+3.  **Limitación de Tasa (Rate Limiting):**
+    Se configura en las interfaces para restringir la cantidad de solicitudes DHCP por segundo, protegiendo al servidor DHCP contra ataques de Denegación de Servicio (DoS) por agotamiento de recursos.
+
+### Servicio DNS
+
+**Definición y arquitectura del sistema**
+
+El **DNS (Domain Name System)** o Sistema de Nombres de Dominio es una base de datos jerárquica y distribuida a través de Internet que permite la resolución de nombres legibles por humanos en direcciones IP numéricas (y viceversa), facilitando la localización de servicios como servidores web y de correo electrónico.
+
+Este servicio es fundamental para la usabilidad de la red, ya que elimina la necesidad de que los usuarios memoricen direcciones IP (p. ej., `192.0.34.163`), permitiendo el uso de nombres de dominio (p. ej., `icann.org`).
+
+**Estructura Jerárquica:**
+El espacio de nombres de dominio se organiza en una estructura de árbol invertido, similar a la estructura de directorios de un sistema de archivos UNIX o el árbol MIB de SNMP.
+
+```text
+Estructura Jerárquica del DNS
+│
+├── Raíz (Root) "."
+│   ├── Top-Level Domains (TLDs)
+│   │   ├── Genéricos (gTLD): .com, .org, .net
+│   │   └── Geográficos (ccTLD): .es, .uk, .fr
+│   │
+│   └── Dominios de Segundo Nivel (Organizaciones)
+│       ├── ejemplo.com
+│       └── uned.es
+│           │
+│           └── Subdominios (Hosts/Servicios)
+│               ├── www.uned.es
+│               └── correo.uned.es
+```
+
+1.  **Dominio Raíz:** Representado por un punto final (aunque habitualmente implícito). Gestionado por ICANN.
+2.  **Dominios de Nivel Superior (TLD):** Clasifican los dominios por tipo de organización o geografía.
+3.  **Dominios de Segundo Nivel:** Registrados por organizaciones e individuos para alojar sus servicios.
+
+**Funcionamiento y Protocolo**
+
+El protocolo DNS opera en la **Capa de Aplicación** (Capa 7 del modelo OSI) y utiliza el modelo cliente-servidor.
+
+**Características técnicas:**
+- **Puerto:** Utiliza el puerto **53**.
+- **UDP 53:** Para consultas estándar y respuestas (menores a 512 bytes).
+- **TCP 53:** Para transferencias de zona (replicación entre servidores) o respuestas grandes (mayores a 512 bytes).
+- **Resolución de Nombres:**
+    1.  **Búsqueda Directa:** Convierte un nombre de dominio (FQDN) en una dirección IP (A o AAAA).
+    2.  **Búsqueda Inversa:** Convierte una dirección IP en un nombre de dominio (usando el dominio especial `in-addr.arpa` para IPv4).
+
+**Tipos de Servidores:**
+- **Servidor Autoritativo:** Posee la información original y definitiva de una zona específica. Es la fuente de verdad.
+- **Servidor Recursivo (Resolver):** Recibe las consultas de los clientes y recorre la jerarquía DNS (preguntando a raíces y TLDs) hasta obtener la respuesta.
+
+**Tipos de Registros de Recursos (RR)**
+
+La información en la base de datos DNS se almacena en forma de Registros de Recursos (Resource Records). Es imprescindible para el examen dominar los tipos principales:
+
+| Tipo de Registro | Descripción y Función |
+| --- | --- |
+| **A** (Address) | Asocia un nombre de dominio a una dirección **IPv4** (32 bits). |
+| **AAAA** | Asocia un nombre de dominio a una dirección **IPv6** (128 bits). |
+| **CNAME** (Canonical Name) | Define un alias para un nombre canónico (verdadero). Permite que múltiples nombres apunten al mismo host. |
+| **MX** (Mail Exchange) | Especifica el servidor de intercambio de correo para el dominio. Es crítico para el protocolo SMTP. |
+| **SOA** (Start of Authority) | Identifica al servidor autoritativo principal de la zona y contiene parámetros vitales como el **correo del administrador**, número de serie y tiempos de refresco. |
+| **PTR** (Pointer) | Utilizado en zonas de resolución inversa para mapear una IP a un nombre. |
+| **TXT** | Almacena texto arbitrario. Muy usado para verificación de dominios y seguridad (SPF para correo). |
+| **NS** (Name Server) | Indica los servidores de nombres autorizados para la zona delegada. |
+
+**Herramientas de diagnóstico y gestión**
+
+El administrador de sistemas dispone de comandos específicos para interactuar con el servicio DNS y solucionar problemas de resolución.
+- **nslookup:** Herramienta de línea de comandos disponible en Windows y UNIX para consultar servidores DNS. Permite realizar búsquedas directas e inversas y especificar el servidor al que se consulta.
+- Comportamiento: Si se ejecuta `nslookup IP_Objetivo IP_Servidor`, la herramienta interroga al `IP_Servidor` para resolver la `IP_Objetivo`. Si el servidor no tiene autoridad o no puede resolver (por ejemplo, una IP privada en un DNS público), puede fallar o devolver error.
+- **ipconfig /flushdns:** Comando específico de sistemas Windows para purgar (vaciar) la caché de resolución DNS del cliente. Es el primer paso para solucionar problemas cuando se ha cambiado una IP pero el equipo sigue "recordando" la antigua.
+- **dig (Domain Information Groper):** Herramienta potente en entornos Linux/UNIX para realizar consultas DNS detalladas.
+
+**Seguridad en DNS**
+
+El DNS original no fue diseñado con seguridad robusta, lo que ha llevado al desarrollo de extensiones y concienciación sobre ataques específicos.
+- **Amenazas comunes:**
+- **DNS Spoofing / Poisoning:** El atacante introduce datos falsos en la caché de un servidor DNS para redirigir el tráfico a sitios maliciosos.
+- **DNS Sinkholing:** Técnica defensiva utilizada por administradores para redirigir el tráfico destinado a dominios maliciosos (como botnets) hacia una IP controlada (sumidero) para su análisis y bloqueo.
+- **DNSSEC (DNS Security Extensions):** Conjunto de extensiones que añaden autenticación criptográfica a las respuestas DNS para garantizar su integridad y autenticidad (evitando el spoofing), aunque no cifran el tráfico (no garantizan confidencialidad).
+
 **Fuentes:** [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122), [RFC 791](https://www.rfc-editor.org/rfc/rfc791), [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632), [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200), [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861), [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293), [RFC 768](https://www.rfc-editor.org/rfc/rfc768), [IANA: puertos](https://www.iana.org/assignments/service-names-port-numbers/), [IANA: registros de direcciones](https://www.iana.org/numbers). Explicaciones y ejercicios originales.

@@ -157,5 +157,240 @@ La transformación tiene dimensiones técnicas y organizativas. Digitalizar cons
 4. ¿Se exige siempre firma para consultar expediente? No; regla general es identificación suficiente salvo casos legales.
 5. ¿Un PIN y una contraseña forman MFA de dos factores? No, ambos son conocimiento.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b1_6](https://github.com/gabrilov/tai/blob/main/md/b1_6.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Conceptos fundamentales de la Ley 34/2002: El servicio de la sociedad de la información y el pres...
+
+**El Servicio de la Sociedad de la Información (SSI)**
+
+El concepto de SSI es el eje central que determina el ámbito de aplicación de la ley. Se define de forma amplia en el **Anexo de Definiciones** de la propia norma:
+
+Para que un servicio sea considerado SSI, debe cumplir simultáneamente cuatro requisitos técnicos y económicos:
+
+1.  **A distancia**: Sin presencia física simultánea de las partes.
+2.  **Por vía electrónica**: Enviado y recibido mediante equipos de tratamiento y almacenamiento de datos conectados a redes de telecomunicaciones.
+3.  **A petición individual**: El destinatario decide cuándo y qué recibe (excluyendo, por ejemplo, la televisión convencional).
+4.  **Actividad económica**: Debe representar un negocio para el prestador, aunque el usuario final no pague directamente (ej. servicios financiados por publicidad).
+
+| Ejemplos de SSI incluidos | Servicios excluidos de la LSSI |
+| --- | --- |
+| Contratación de bienes o servicios online. | Telefonía vocal, fax o télex. |
+| Gestión de subastas y mercados virtuales. | Intercambio de correo electrónico sin fin económico. |
+| Suministro de información por vía telemática. | Radiodifusión televisiva o sonora tradicional. |
+| Envío de comunicaciones comerciales (publicidad). | Teletexto y guías electrónicas de programas. |
+
+**El Prestador de Servicios**
+
+La ley define al prestador en función del servicio que ofrece:
+
+**Criterios de establecimiento en España (Artículo 2):**
+Un prestador está sujeto a la ley española cuando su residencia o domicilio social se encuentre en territorio español, siempre que coincida con el lugar donde se centralice la gestión administrativa. Se presume el establecimiento si el prestador está inscrito en el Registro Mercantil u otro registro público español necesario para su personalidad jurídica.
+
+**Importante para el examen**: El mero uso de servidores o medios tecnológicos situados en España **no determina por sí solo** que el prestador esté establecido en el país.
+
+### Protección en la contratación electrónica y comunicaciones comerciales (spam)
+
+**Comunicaciones comerciales por vía electrónica**
+
+La LSSI-CE busca un equilibrio entre el impulso de la actividad comercial y la protección de la privacidad del usuario, estableciendo requisitos estrictos para la identificación y envío de publicidad.
+
+**Requisitos de identificación (Artículo 20):**
+
+En el caso de ofertas promocionales (descuentos, premios) o concursos, deben estar claramente identificados y sus condiciones de acceso deben ser fáciles y claras.
+
+**Prohibición de comunicaciones no solicitadas (Artículo 21 - Spam):**
+
+Es uno de los artículos más importantes para el examen. Establece el modelo de **"Opt-in"** (consentimiento previo) como regla general.
+
+**Estructura de requisitos para el envío de publicidad:**
+
+```ascii
+Requisitos del envío publicitario
+│
+├── Identificación: Debe incluir la palabra "publicidad" o "publi".
+│
+├── Transparencia: Identificar claramente al anunciante.
+│
+├── Derecho de Oposición: Incluir una dirección de correo válida para darse de baja.
+│
+└── Gratuidad: El procedimiento para revocar el consentimiento debe ser gratuito.
+```
+
+**Derechos de los destinatarios y uso de Cookies**
+
+El artículo 22 regula el derecho de revocación y el uso de dispositivos de almacenamiento de datos, aspecto técnico crítico para el perfil TAI.
+
+**Derecho de revocación:** El destinatario puede revocar su consentimiento en cualquier momento mediante una simple notificación. El prestador debe habilitar procedimientos sencillos y gratuitos, incluyendo obligatoriamente una dirección electrónica para este fin.
+
+**Uso de Cookies (Artículo 22.2):**
+
+**Excepción técnica:** No se requiere consentimiento para el almacenamiento de índole técnica con el solo fin de efectuar la transmisión de una comunicación o para prestar un servicio expresamente solicitado por el usuario.
+
+**Contratación por vía electrónica**
+
+La Ley garantiza que los contratos celebrados por medios digitales tengan la misma validez que los tradicionales, siempre que concurran los elementos esenciales del contrato (consentimiento, objeto y causa).
+
+**Validez y eficacia (Artículo 23):**
+
+**Obligaciones previas a la contratación (Artículo 27):**
+
+Antes de iniciar el proceso, el prestador debe informar de forma permanente, fácil y gratuita sobre:
+
+1.  Los trámites que deben seguirse para celebrar el contrato.
+2.  Si va a archivar el documento electrónico y si será accesible.
+3.  Los medios técnicos para identificar y corregir errores en la introducción de datos.
+4.  La lengua o lenguas en que podrá formalizarse.
+
+**Información posterior a la celebración (Artículo 28):**
+
+Es un foco de examen recurrente debido al plazo temporal establecido.
+
+**Lugar de celebración del contrato (Artículo 29):**
+
+Es vital distinguir si interviene o no un consumidor.
+
+| Tipo de contrato | Lugar de celebración |
+| --- | --- |
+| **Con Consumidor** | Lugar en que el consumidor tenga su residencia habitual. |
+| **Entre Empresas/Profesionales** | En defecto de pacto, lugar en que esté establecido el prestador de servicios. |
+
+### Formatos de firma electrónica: Estándares CAdES (binario), XAdES (XML) y PAdES (PDF)
+
+En el ámbito de la Administración Pública española, los formatos de firma electrónica se rigen por la **Norma Técnica de Interoperabilidad (NTI) de Política de Firma y Sello Electrónicos**, la cual asegura que las firmas basadas en certificados sean seguras e interoperables entre distintas organizaciones. Estos formatos están alineados con la Decisión de Ejecución (UE) 2015/1506 y el Reglamento eIDAS.
+
+```ascii
+Formatos de Firma AdES (Advanced Electronic Signatures)
+│
+├── CAdES: Basado en CMS. Ideal para datos binarios y ficheros grandes.
+│
+├── XAdES: Basado en XML. Estructura flexible para documentos estructurados.
+│
+└── PAdES: Basado en PDF. El más usable para el ciudadano y documentos legibles.
+```
+
+**Formato CAdES (CMS Advanced Electronic Signatures)**
+
+El formato CAdES amplía las especificaciones del estándar **CMS** (Cryptographic Message Syntax) para permitir firmas avanzadas con información adicional de validación.
+- **Uso principal**: Es el formato natural para objetos de datos binarios. Es especialmente apropiado para firmar ficheros de gran tamaño.
+- **Tipos según la ubicación del contenido**:
+- **CAdES attached/implicit (implícita)**: El fichero de firma envuelve el contenido original; para acceder a este último es necesario interpretar la firma.
+- **CAdES detached/explicit (explícita)**: El contenido firmado y la firma constituyen ficheros independientes.
+- **Algoritmos**: Soporta la familia SHA-2, siendo el recomendado por la Suite @firma el algoritmo **SHA512withRSA**.
+
+**Formato XAdES (XML Advanced Electronic Signatures)**
+
+XAdES amplía el estándar XML-DSig, definiendo estructuras que incorporan información adicional para facilitar la validación técnica y legal del documento XML.
+- **Uso principal**: Es el formato natural para documentos con sintaxis XML y procesos de intercambio automático (B2B).
+- **Modalidades de ubicación (Artículo III.4.4 NTI)**:
+
+    1.  **XAdES enveloped**: La firma se inserta dentro de la propia estructura XML del documento firmado.
+    2.  **XAdES enveloping**: Los datos firmados se encapsulan dentro del objeto de firma (normalmente codificados en Base64).
+    3.  **XAdES internally detached**: Firma y contenido comparten la misma estructura XML como nodos independientes al mismo nivel.
+    4.  **XAdES externally detached**: La firma hace referencia a un documento externo mediante una URL, aunque este modo no se recomienda por problemas de interoperabilidad.
+- **Estructuras Manifest**: Permiten firmar una lista de referencias externas sin incluir los datos en la firma, lo que optimiza el manejo de grandes volúmenes de información.
+
+### Infraestructura de Clave Pública (PKI): Jerarquía de autoridades de certificación, CA Raíz y cert...
+
+**Autoridades de Certificación (AC) y Roles**
+
+La **Autoridad de Certificación (AC)** es el órgano competente para la expedición y gestión de certificados electrónicos, actuando como prestador cualificado de servicios de confianza.
+- **AC Raíz (Ancla de confianza):** Es el punto de confianza máximo del sistema. Su certificado es autofirmado y permite que terceros reconozcan la eficacia de todos los certificados de la jerarquía. En la DGP, la "AC Raíz 2" solo emite certificados para sí misma, para sus AC subordinadas y para las autoridades de validación.
+- **AC Subordinadas:** Son las encargadas de la emisión directa de los certificados a los titulares finales (funcionarios, dispositivos o entidades externas).
+- **Autoridad de Registro (AR):** Actúa como intermediario entre el usuario final y la AC. Su función principal es comprobar exhaustivamente la identidad del solicitante y garantizar que la información de la solicitud sea veraz y completa.
+- **Autoridad de Validación (AV):** Provee información sobre la vigencia de los certificados emitidos (estado de revocación) sin necesidad de acceder a las listas de certificados revocados (CRL), generalmente mediante el protocolo OCSP.
+
+### El certificado electrónico X.509 v3
+
+**Campos principales de un certificado X.509 v3**
+
+| Campo | Descripción |
+| --- | --- |
+| **Versión** | Indica la versión del estándar (V3 para los certificados actuales). |
+| **Número de serie** | Identificador único y no secuencial asignado por la AC emisora. |
+| **Algoritmo de firma** | El algoritmo usado por la AC para firmar el certificado (ej. sha256WithRSAEncryption). |
+| **Emisor (Issuer)** | Nombre distintivo (DN) de la AC que ha emitido el certificado. |
+| **Validez** | Periodo de tiempo (inicio y fin) durante el cual el certificado es válido. |
+| **Sujeto (Subject)** | Identificación unívoca del titular del certificado (incluye nombre, NIF/DNI). |
+| **Clave Pública** | La clave del titular y el algoritmo asociado (RSA de 2048 bits para usuarios). |
+| **Extensiones** | Campos adicionales como Key Usage (uso de la clave) o Certificate Policies. |
+
+### Protocolos de validación del estado de certificados: OCSP y CRL
+
+**Listas de Revocación de Certificados (CRL)**
+
+La **CRL** (Certificate Revocation List) es una lista firmada electrónicamente por el prestador que contiene de forma exclusiva las relaciones de certificados que han sido revocados o suspendidos, pero que aún no han alcanzado su fecha de caducidad.
+- **Estándar técnico**: Se utiliza comúnmente el formato **X.509 versión 2**.
+- **CRL Indirectas**: En infraestructuras complejas como la de la DGP, se emite una CRL indirecta completa que identifica todos los certificados revocados no caducados de toda la infraestructura.
+- **Frecuencia de actualización**: Es vital para la seguridad. En la DGP, las AC subordinadas actualizan su CRL cada **23 horas** (incluso si no hay cambios) y la AC Raíz cada **3 meses**.
+
+**Online Certificate Status Protocol (OCSP)**
+
+El protocolo **OCSP** permite determinar el estado actual de un certificado electrónico a solicitud de un tercero sin necesidad de procesar las CRL completas.
+- **Funcionamiento técnico**: Un cliente OCSP envía una petición a la Autoridad de Validación (AV) sobre un certificado específico. La AV consulta su base de datos y responde vía **HTTP (Puerto 80)**.
+- **Respuestas posibles (RFC 6960)**:
+    1.  **Good (Válido)**: Respuesta positiva; indica que el certificado no está revocado (aunque no garantiza que fuera emitido o esté en plazo).
+    2.  **Revoked (Revocado)**: El certificado no es válido.
+    3.  **Unknown (Desconocido)**: La petición corresponde a una AC emisora no reconocida por el respondedor.
+- **Ligereza**: A diferencia de las CRL, los mensajes OCSP son de muy pequeño tamaño (unas pocas decenas de bytes), lo que los hace ideales para validaciones rápidas.
+
+### Seguridad hardware: Módulos de Seguridad Hardware (HSM) y Dispositivos Cualificados de Creación d...
+
+**Módulos de Seguridad Hardware (HSM)**
+
+Un **HSM** (Hardware Security Module) es un dispositivo físico especializado que realiza funciones criptográficas y almacena claves en modo seguro. En la Infraestructura de Clave Pública (PKI) de la Dirección General de la Policía (DGP), los HSM son el corazón del sistema.
+
+**Características y usos de los HSM en la PKI:**
+- **Generación de claves de Autoridad**: Los pares de claves de la AC Raíz y las AC Subordinadas se generan obligatoriamente en módulos de hardware criptográficos.
+- **Protección física**: Están diseñados para ser resistentes a la manipulación física (tamper-resistant) y detectan intentos de intrusión.
+- **Control Multipersona (k de n)**: La activación de la clave privada de una AC en un HSM requiere la intervención simultánea de varios operadores (por ejemplo, 3 de un grupo de administradores) para evitar acciones malintencionadas individuales.
+- **Estándares de certificación**: Deben cumplir perfiles de protección normalizados como **FIPS 140-2 Nivel 3** o superior, o **Common Criteria** (ISO 15408).
+
+**Dispositivos Cualificados de Creación de Firma (QSCD)**
+
+El QSCD (Qualified Signature Creation Device) es el hardware que utiliza el firmante final (como el chip del DNIe) para aplicar sus datos de creación de firma.
+
+**Reproducción literal del Artículo 3 del Reglamento eIDAS:**
+
+**Requisitos de seguridad (Anexo II eIDAS):**
+Un QSCD debe garantizar por medios técnicos y de procedimiento que:
+
+1.  La **confidencialidad** de los datos de creación de firma está asegurada.
+2.  Los datos de creación de firma solo aparecen **una vez** en la práctica.
+3.  Los datos no pueden ser hallados por **deducción** y la firma está protegida contra la falsificación con la tecnología disponible.
+4.  El firmante legítimo puede proteger los datos de forma fiable frente a su utilización por otros.
+5.  El dispositivo **no alterará los datos** que deben firmarse ni impedirá que se muestren al firmante antes de firmar.
+
+**Gestión de dispositivos a distancia (Firma en la nube)**
+
+Una de las grandes novedades de la Ley 6/2020 y el Reglamento eIDAS 2 es la regulación de la firma remota.
+- **Firma a distancia**: El QSCD es gestionado por un prestador cualificado de servicios de confianza en nombre del firmante.
+- **Control exclusivo**: El prestador debe aplicar mecanismos que garanticen que el entorno es fiable y que el usuario mantiene el control exclusivo de sus claves.
+- **Duplicación**: A diferencia de las tarjetas físicas, en la firma remota el prestador puede duplicar los datos de creación de firma únicamente para **copia de seguridad**, siempre que mantenga el mismo nivel de seguridad.
+
+### Software y Middleware: Librerías PKCS#11, proveedores CSP y el sistema operativo del chip
+
+**El Sistema Operativo del Chip (DNIeOS)**
+
+La funcionalidad de la tarjeta se desarrolla e implementa a través de su sistema operativo, el cual gestiona los recursos de hardware y las operaciones de bajo nivel del chip.
+- **Versión actual**: El DNIe utiliza el sistema operativo **DNIe v4.0** (correspondiente a la versión comercial DNIe 3.0).
+- **Funciones principales**: Implementa el sistema de archivos (jerarquía de directorios DF y EF), gestiona el control de acceso mediante PIN/biometría y ejecuta los algoritmos criptográficos (RSA, SHA, AES).
+- **Arquitectura de archivos**: El sistema operativo prevé una estructura de ficheros acorde a la recomendación **PKCS#15** de RSA, lo que facilita la interoperabilidad con aplicaciones estándar.
+
+**Librerías PKCS#11 y Proveedores CSP**
+
+Dependiendo del sistema operativo, el DNIe utiliza diferentes interfaces de programación (API) para integrarse en el almacén de certificados.
+- **PKCS#11 (Public-Key Cryptography Standards #11)**:
+- Es el estándar internacional (Cryptoki) para la interfaz de dispositivos criptográficos.
+- Es el módulo utilizado obligatoriamente en entornos **UNIX, Linux y macOS**.
+- En Windows, es utilizado principalmente por aplicaciones que gestionan su propio almacén de certificados, como **Mozilla Firefox**.
+- **CSP (Cryptographic Service Provider) / Minidriver**:
+- Es el modelo de controlador específico para sistemas **Microsoft Windows**.
+- Permite que el DNIe sea reconocido como un dispositivo **Plug & Play** a través de la arquitectura CAPI (Cryptography Application Programming Interface).
+- Facilita la integración nativa con Internet Explorer, Microsoft Edge y Google Chrome.
+
 **Fuentes:** [Ley 34/2002](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758); [Ley 6/2020](https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046); [eIDAS](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0910); [Reglamento 2024/1183](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1183); [RD 255/2025](https://www.boe.es/eli/es/rd/2025/04/01/255); [DNI electrónico](https://www.dnielectronico.es/); [España Digital](https://espanadigital.gob.es/).
 

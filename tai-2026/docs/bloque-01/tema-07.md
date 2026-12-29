@@ -166,5 +166,217 @@ Los requisitos de alto riesgo se articulan en ciclo de vida: gestión documentad
 5. ¿Toda IA administrativa es alto riesgo? No, depende de finalidad y clasificación legal.
 6. ¿El proyecto español caducado es ley vigente? No.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b1_7](https://github.com/gabrilov/tai/blob/main/md/b1_7.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Principio de limitación de la finalidad
+
+**Definición literal y análisis (Artículo 5.1.b RGPD)**
+
+Debes memorizar el contenido del **artículo 5.1.b) del RGPD**, ya que define los límites funcionales del tratamiento. Los datos personales serán:
+
+**Desglose didáctico para el examen:**
+
+1.  **Fines determinados:** El propósito debe estar claramente definido **antes** de comenzar el tratamiento. No valen finalidades genéricas o vagas como "mejorar la experiencia" o "futuros usos comerciales" sin concreción.
+2.  **Fines explícitos:** Deben estar expresados y comunicados (normalmente a través de las cláusulas informativas o el Registro de Actividades de Tratamiento). Si no está escrito, no existe.
+3.  **Fines legítimos:** Deben basarse en alguna de las causas de licitud del artículo 6 del RGPD (consentimiento, contrato, obligación legal, etc.).
+
+**Excepción por fines de investigación y estadística**
+
+El propio artículo 5.1.b) del RGPD introduce una **excepción crítica** que suele ser pregunta de examen.
+
+El tratamiento ulterior de datos **NO se considerará incompatible** con los fines iniciales si se realiza con fines de:
+1.  Archivo en interés público.
+2.  Investigación científica e histórica.
+3.  Fines estadísticos.
+
+Esto debe hacerse conforme al **artículo 89.1 del RGPD**, que exige garantías adecuadas (como la seudonimización) para proteger los derechos de los interesados.
+
+**Nota sobre la LOPDGDD:**
+La ley española aclara en su disposición adicional decimoséptima que la **reutilización** de datos personales con fines de investigación en salud y biomédica se considera lícita y compatible si se utilizan para áreas de investigación relacionadas con el estudio inicial.
+
+### Principio de minimización de datos
+
+**Definición y literalidad normativa**
+
+El principio se encuentra recogido en el **Artículo 5.1.c) del RGPD**. Debes memorizar los tres adjetivos clave que definen este principio, ya que son objeto frecuente de preguntas tipo test donde se cambian por sinónimos incorrectos.
+
+**Análisis de los tres requisitos:**
+
+1.  **Adecuados:** El dato debe servir eficazmente para la finalidad perseguida. Si el dato no ayuda a cumplir el objetivo, no es adecuado.
+2.  **Pertinentes:** Debe existir una relación lógica y directa entre el tipo de dato y la finalidad.
+3.  **Limitados a lo necesario:** Es el núcleo del principio. Si la finalidad se puede conseguir con menos datos (o sin datos personales), no se deben recabar más.
+
+**Cambio respecto a la normativa anterior (Nota para el examen):**
+La antigua LOPD 15/1999 utilizaba la expresión "no excesivos". El RGPD endurece el requisito con la expresión "limitados a lo necesario". Si en el examen ves "no excesivos", es una referencia a la norma derogada; la respuesta correcta actual es "limitados a lo necesario".
+
+**Aplicación práctica: La Protección de Datos por Defecto**
+
+El principio de minimización no es solo una teoría abstracta, se operacionaliza técnicamente a través del **Artículo 25.2 del RGPD** (Protección de datos desde el diseño y por defecto).
+
+Esta obligación se aplica a:
+- La cantidad de datos personales recogidos.
+- La extensión de su tratamiento.
+- Su plazo de conservación.
+- Su accesibilidad.
+
+**Ejemplo para TAI:**
+Al diseñar un formulario web de registro, por defecto, solo deben marcarse como obligatorios los campos imprescindibles para prestar el servicio. Si pides la fecha de nacimiento para suscribirse a un boletín de noticias por email, estarías violando el principio de minimización (salvo que sea necesario verificar la edad del menor, Art. 8 RGPD).
+
+### Principio de exactitud
+
+**Definición y alcance en el RGPD**
+
+El marco general lo establece el **Artículo 5.1.d) del RGPD**. Debes conocer los componentes de esta obligación, ya que el responsable no solo debe "querer" que sean exactos, sino adoptar medidas activas para ello.
+
+**Análisis para el examen:**
+1.  **Obligación de exactitud:** Los datos deben corresponderse con la realidad actual del interesado.
+2.  **Obligación de actualización:** No es absoluta ("si fuera necesario"). Depende de la finalidad.
+- Ejemplo: Para un historial médico es necesario actualizar el estado de salud. Para un archivo histórico, no se actualizan los datos del pasado.
+3.  **Medidas razonables:** La norma exige diligencia, no un resultado imposible. Si el responsable pone los medios para verificar y el dato sigue siendo erróneo por causas ajenas, podría no ser sancionado (ver desarrollo en LOPDGDD).
+4.  **Consecuencia de la inexactitud:** Supresión o rectificación **sin dilación**.
+
+### Principio de responsabilidad proactiva (*accountability*)
+
+Este principio representa el cambio de paradigma más importante del RGPD respecto a la normativa anterior (Directiva 95/46 y LOPD 15/1999). Se pasa de un modelo basado en el control administrativo previo (como la antigua inscripción de ficheros) a un modelo de **autogestión y compromiso**, donde las organizaciones deben analizar qué datos tratan, qué riesgos implican y qué medidas necesitan.
+
+Para el examen de TAI, es fundamental entender que este principio invierte la carga de la prueba: no basta con cumplir la ley, el responsable debe **estar en condiciones de demostrar** que la cumple.
+
+**Mecanismos de demostración de cumplimiento**
+
+El RGPD establece herramientas específicas que ayudan al responsable a probar que cumple con la norma (principio de presunción de cumplimiento).
+
+Según el **Artículo 24.3 del RGPD**, pueden servir como elemento para demostrar el cumplimiento:
+- La adhesión a **Códigos de Conducta** aprobados (Art. 40).
+- La adhesión a mecanismos de **Certificación** (Art. 42).
+
+**Tabla: Enfoque reactivo vs. Enfoque proactivo**
+
+| Enfoque Anterior (LOPD 1999) | Enfoque Actual (RGPD - Accountability) |
+| --- | --- |
+| **Burocrático**: Inscribir ficheros en la AEPD. | **Activo**: Llevar un Registro de Actividades (RAT) interno actualizado. |
+| **Formalista**: Cumplir medidas de seguridad rígidas (nivel básico, medio, alto). | **Basado en Riesgo**: Analizar el riesgo específico y aplicar medidas apropiadas al mismo. |
+| **Reactivo**: Actuar cuando hay sanción o denuncia. | **Preventivo**: Privacidad desde el diseño y por defecto. |
+| **Carga de la prueba**: La AEPD debía probar la infracción. | **Inversión carga prueba**: El responsable debe probar el cumplimiento. |
+
+**Determinación de las medidas en la LOPDGDD (Art. 28)**
+
+La ley española (Art. 28 LOPDGDD) detalla qué factores de riesgo obligan a extremar estas medidas de responsabilidad activa.
+
+Los responsables y encargados deberán tener en cuenta, en particular, los **mayores riesgos** en los siguientes supuestos:
+1.  Tratamientos que puedan generar discriminación, usurpación de identidad o pérdidas financieras.
+2.  Tratamientos de **categorías especiales de datos** (Art. 9) o datos penales.
+3.  Tratamientos que impliquen evaluación de aspectos personales (**perfilado**) para predecir rendimiento, situación económica, salud, etc.
+4.  Tratamientos de datos de **grupos vulnerables** (especialmente menores y personas con discapacidad).
+5.  Tratamientos **masivos** que impliquen a un gran número de afectados.
+
+### Deber de información al interesado. Artículos 13 y 14 RGPD.
+
+**Modalidades de la información (Artículo 11 LOPDGDD y 12 RGPD)**
+
+El **artículo 12 del RGPD** establece que la información debe facilitarse de forma:
+- Concisa, transparente, inteligible y de fácil acceso.
+- Con un lenguaje claro y sencillo (especialmente si se dirige a niños).
+- Por escrito o por otros medios (electrónicos), o verbalmente si se solicita.
+- **Gratuita**.
+
+**La información por capas (Artículo 11 LOPDGDD):**
+La normativa española permite facilitar la información en dos niveles para evitar la "fatiga informativa":
+
+1.  **Primera Capa (Información básica):** Se facilita en el momento de la recogida. Debe contener al menos:
+- Identidad del responsable del tratamiento y representante.
+- Finalidad del tratamiento.
+- Posibilidad de ejercer los derechos (Arts. 15-22 RGPD).
+- Si los datos **no** se obtienen del interesado, se añaden: categorías de datos y fuentes.
+
+2.  **Segunda Capa (Información adicional):** Se indica una dirección electrónica u otro medio para acceder de forma sencilla e inmediata al resto de la información detallada en los artículos 13 y 14 del RGPD.
+
+### Notificación de violaciones de seguridad de los datos personales a la AEPD y, en su caso, a los i...
+
+**Régimen Sancionador (LOPDGDD)**
+
+El incumplimiento de estas obligaciones está tipificado en la LOPDGDD, siendo importante para el opositor conocer la graduación de la infracción:
+- **Infracción Grave (Art. 73.r):** El incumplimiento del deber de notificación a la AEPD (Art. 33 RGPD).
+- **Infracción Grave (Art. 73.q):** El incumplimiento del deber del encargado de notificar al responsable.
+- **Infracción Grave (Art. 73.s):** El incumplimiento del deber de comunicación al afectado cuando haya alto riesgo (Art. 34 RGPD), si el responsable hubiera sido requerido por la AEPD para hacerlo.
+- **Infracción Leve (Art. 74.m):** La notificación incompleta, tardía o defectuosa a la AEPD.
+- **Infracción Leve (Art. 74.ñ):** El incumplimiento de comunicar al afectado (sin requerimiento previo de la AEPD) cuando sea exigible.
+
+### El Delegado de Protección de Datos: designación, funciones y posición dentro de la organización
+
+**Supuestos de designación obligatoria**
+
+La obligación de nombrar un DPD se regula en dos niveles: los criterios generales del RGPD y el listado específico de la normativa española (LOPDGDD).
+
+**A) Criterios del RGPD (Artículo 37.1):**
+El responsable y el encargado del tratamiento designarán un DPD siempre que:
+1.  El tratamiento lo lleve a cabo una **autoridad u organismo público** (excepto tribunales en su función judicial).
+2.  Las actividades principales requieran una **observación habitual y sistemática** de interesados a gran escala.
+3.  Las actividades principales consistan en el tratamiento a gran escala de **categorías especiales de datos** o datos relativos a condenas e infracciones penales.
+
+**B) Supuestos específicos de la LOPDGDD (Artículo 34.1):**
+La Ley Orgánica española detalla un listado taxativo de entidades obligadas a tener DPD. Es un **Foco de Examen prioritario** conocer estos sectores, ya que suelen aparecer en preguntas tipo "Señale cuál de las siguientes entidades está obligada a designar un DPD":
+
+1.  Colegios profesionales y sus consejos generales.
+2.  Centros docentes (niveles regulados) y Universidades (públicas y privadas).
+3.  Entidades que exploten redes y presten servicios de comunicaciones electrónicas (tratamiento a gran escala).
+4.  Prestadores de servicios de la sociedad de la información (perfilado a gran escala).
+5.  Entidades de crédito, establecimientos financieros de crédito.
+6.  Aseguradoras y reaseguradoras.
+7.  Empresas de servicios de inversión.
+8.  Distribuidores y comercializadores de energía eléctrica y gas natural.
+9.  Entidades responsables de ficheros de solvencia patrimonial y prevención del fraude.
+10. Entidades de publicidad y prospección comercial (basadas en preferencias/perfilado).
+11. **Centros sanitarios** obligados al mantenimiento de historias clínicas (se exceptúan los profesionales a título individual).
+12. Entidades que emiten informes comerciales.
+13. Operadores de juego online.
+14. Empresas de seguridad privada.
+15. Federaciones deportivas (cuando traten datos de menores).
+
+**Comunicación del nombramiento:**
+Los responsables y encargados deben comunicar a la AEPD (o autoridad autonómica) los nombramientos y ceses en el plazo de **diez días**.
+
+**Posición dentro de la organización**
+
+El RGPD garantiza que el DPD pueda actuar con total independencia y sin conflictos de intereses. El **artículo 38 del RGPD** establece las garantías de su posición:
+- **Independencia:** No recibirá ninguna instrucción en lo que respecta al desempeño de sus funciones.
+- **Reporte:** Rendirá cuentas directamente al **más alto nivel jerárquico** del responsable o encargado.
+- **Protección:** No será destituido ni sancionado por desempeñar sus funciones.
+- Matiz LOPDGDD (Art. 36.2): En España, solo podrá ser removido o sancionado en supuestos de **dolo o negligencia grave**.
+- **Recursos:** La organización debe facilitarle los recursos necesarios y el acceso a los datos y operaciones de tratamiento.
+- **Confidencialidad:** Está obligado a mantener el secreto o la confidencialidad en el desempeño de sus funciones.
+
+**Conflicto de intereses:**
+El DPD puede desempeñar otras funciones, pero el responsable debe garantizar que dichas funciones **no den lugar a conflicto de intereses** (Art. 38.6 RGPD). Por ejemplo, un Director de IT o de Marketing generalmente no puede ser DPD porque determinan los fines y medios del tratamiento que el DPD debe supervisar.
+
+**Modalidad de contratación:**
+Puede formar parte de la plantilla (interno) o desempeñar sus funciones mediante un contrato de servicios (externo).
+
+**Funciones del Delegado de Protección de Datos**
+
+Las funciones mínimas están tasadas en el **artículo 39 del RGPD** y pueden resumirse en la siguiente tabla:
+
+| Función | Descripción |
+| --- | --- |
+| **Informar y Asesorar** | Al responsable, al encargado y a los empleados sobre sus obligaciones legales en protección de datos. |
+| **Supervisar el cumplimiento** | Monitorizar el cumplimiento del RGPD, de la LOPDGDD y de las políticas internas (incluyendo asignación de responsabilidades, concienciación y formación del personal). |
+| **Asesorar sobre EIPD** | Ofrecer asesoramiento cuando se le solicite acerca de la Evaluación de Impacto (EIPD) y supervisar su aplicación. |
+| **Cooperar con la Autoridad** | Ser el punto de contacto con la AEPD para cuestiones relativas al tratamiento. |
+| **Punto de contacto para interesados** | Atender a los ciudadanos que ejerciten sus derechos o tengan consultas sobre el tratamiento de sus datos. |
+
+**Nota Didáctica**: El DPD **supervisa**, pero la responsabilidad última del cumplimiento (accountability) recae sobre el **Responsable del Tratamiento**, no sobre el DPD.
+
+**Intervención en caso de reclamación (Procedimiento LOPDGDD)**
+
+El **artículo 37 de la LOPDGDD** otorga al DPD un rol de "mediador" previo o de resolución amistosa:
+
+1.  **Reclamación voluntaria previa**: El afectado puede dirigirse al DPD antes de reclamar ante la AEPD. El DPD debe comunicar la decisión en un plazo máximo de **dos meses**.
+2.  **Remisión por la AEPD**: Si el afectado reclama directamente a la AEPD, esta puede remitir la reclamación al DPD para que responda en el plazo de **un mes**. Si no responde o la respuesta no es satisfactoria, la AEPD continúa el procedimiento sancionador.
+
+**Esquema de relaciones del DPD:**
+
 **Fuentes:** [RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679); [LO 3/2018](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673); [Reglamento IA](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689); [Reglamento 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj); [RD 729/2023](https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911); [proyecto 121/000096](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF); [AEPD](https://www.aepd.es/).
 

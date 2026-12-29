@@ -10,7 +10,7 @@
 
 | Recurso | Licencia declarada | Decisión |
 | --- | --- | --- |
-| [Gabrilov / tai](https://github.com/gabrilov/tai) | MIT, Copyright (c) 2026 Gabrilov, comprobada en [LICENSE](https://github.com/gabrilov/tai/blob/main/LICENSE) | Consultados índice y comienzos de los capítulos I.1–I.7. Lectura complementaria. No se ha copiado texto; contrastar errores según aviso del repositorio. |
+| [Gabrilov / tai](https://github.com/gabrilov/tai) | MIT, Copyright (c) 2026 Gabrilov, comprobada en [LICENSE](https://github.com/gabrilov/tai/blob/main/LICENSE) | En la edición del 29/12/2026 se incorporan selecciones adaptadas de sus capítulos técnicos y conceptuales, con atribución individual y aviso MIT completo en los PDF. Fuente abierta complementaria; sus afirmaciones requieren contraste independiente. |
 | [Neojugador](https://forocoches.com/foro/index.php/showthread.php?p=523879666) | GNU FDL, declarada por el autor | Enlace de consulta; pendiente de verificar documento, licencia y condiciones de incorporación. |
 | [JMPastor2](https://github.com/jmpastor2/oposicion-informatica) | Pendiente de comprobación | Enlace de consulta; no copiar sin permiso verificado. |
 | [TAI Obsidian](https://github.com/victorseguragarcia/OPOSICIONES-TAI-OBSIDIAN) | Pendiente de comprobación | Enlace de consulta; no copiar sin permiso verificado. |
@@ -97,3 +97,9 @@ Se emplearon cinco PDF aportados por el usuario como referencia de formato y dif
 ## Entrenamiento generado (28/12/2026)
 
 Base de 680 asociaciones redactadas a partir de la estructura del temario y sus fuentes. Cuestionarios con reconocimiento, comparación y contraste, y casos parametrizados de SQL y sistemas. Las referencias apuntan al tema, no a una fuente primaria individual por ítem. Consultas SQL de lectura verificadas en SQLite y cálculos IPv4 mediante ipaddress. No se han probado todos los comandos ni revisado independientemente todos los datos.
+
+## Edición ampliada del 29/12/2026
+
+- Se conservan los 34 epígrafes del BOE y todos los capítulos anteriores. Se amplían con casos de aplicación propios y selecciones adaptadas de Gabrilov / tai. Revisión de selección, estructura y presentación, no auditoría jurídica o técnica exhaustiva de cada afirmación. Los ejemplos incorporados no se han ejecutado íntegramente.
+- Fuente complementaria: [Gabrilov / tai, revisión consultada](https://github.com/gabrilov/tai/tree/4816330bb82946680afcd9e6c6238fed73736b38), Copyright (c) 2026 Gabrilov. [Aviso íntegro MIT](https://github.com/jossanmar9/opos/blob/main/tai-2026/LICENSE-MIT-GABRILOV.txt). Los apartados adaptados se identifican en cada tema, sin atribuirlos al material oficial. No se han incorporado las imágenes de ese repositorio.
+- Las referencias normativas y técnicas originales se conservan; contrastar versiones y vigencia con fuentes primarias antes del examen.

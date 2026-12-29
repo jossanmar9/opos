@@ -150,5 +150,116 @@ Una sede pública requiere ratón y presenta códigos de error que no lee un lec
 4. ¿La accesibilidad universal sustituye ajustes razonables? No, se complementan.
 5. ¿Qué ley regula específicamente derechos LGTBI y de personas trans? Ley 4/2023.
 
+## Diseño de servicios públicos digitales que garantizan la igualdad de trato
+
+### Identificación de barreras en formularios y trámites
+
+Las barreras pueden estar en el entorno físico, en el contenido de la información, en la interacción con una aplicación o en la forma de organizar el procedimiento. Un formulario que solo se puede completar arrastrando objetos con el ratón crea una barrera para quien utiliza teclado u otras tecnologías de apoyo. Un sistema que presenta información exclusivamente en color puede impedir distinguir errores y estados a determinadas personas. Un documento escaneado como imagen sin una alternativa textual impide una lectura adecuada mediante tecnologías de apoyo. Estos fallos son problemas de accesibilidad y pueden tener consecuencias en el ejercicio efectivo de derechos.
+
+No todas las necesidades de apoyo son permanentes ni iguales. Una persona con baja visión puede necesitar ampliar el texto y mantener el contenido visible sin desplazamientos innecesarios. Una persona con dificultades de movilidad puede utilizar un dispositivo de entrada alternativo. Una persona sorda puede necesitar subtítulos o transcripción de información audiovisual. La accesibilidad cognitiva se relaciona con claridad, comprensión y orientación. Diseñar para diversos escenarios beneficia también a personas que utilizan dispositivos móviles, conexiones lentas o pantallas pequeñas.
+
+Una solución basada en diseño universal incorpora desde el principio requisitos de uso por el mayor número de personas posible. Los ajustes razonables atienden a necesidades concretas en los términos del marco aplicable; no son idénticos al diseño universal. La existencia de una ayuda individual no elimina la necesidad de corregir las barreras generales que afectan a otros usuarios.
+
+### Protección de información en procedimientos sensibles
+
+En procedimientos que pueden incluir información sobre situaciones de violencia, salud o circunstancias familiares, es imprescindible analizar la finalidad del acceso y el impacto de una divulgación. Los permisos no deben concederse por comodidad ni por pertenecer a un departamento si las funciones de ese empleado no los requieren. Para el técnico, un expediente sensible no es un conjunto de datos de prueba. En laboratorios se utilizan datos sintéticos, evitando copiar información real de producción a equipos personales o a servicios sin autorización.
+
+Si un sistema de notificaciones incluye datos de contacto o contenido que pudiera revelar una situación protegida, la configuración debe responder a las reglas y decisiones de los órganos responsables. El técnico no decide unilateralmente qué información se muestra en un asunto de correo ni cambia los medios de comunicación al margen del procedimiento. En una solicitud de soporte, debe recogerse la información imprescindible para diagnosticar el problema y canalizar las necesidades de acceso a través de los responsables autorizados.
+
+La implantación de controles técnicos puede combinar autenticación robusta, autorización de mínimo privilegio, separación de entornos, cifrado, trazabilidad y revisión periódica de accesos. Ningún control aislado sustituye la evaluación del tratamiento de datos. El cifrado de una base de datos no impide que un usuario autorizado de forma excesiva consulte información indebida desde la aplicación.
+
+### Igualdad en el proceso de selección y gestión del personal
+
+Un sistema de gestión de procesos selectivos debe distinguir los requisitos establecidos legalmente de los criterios que simplemente resultan fáciles de implementar. Si un formulario impide presentar una solicitud a una persona por usar caracteres válidos en su nombre, el defecto informático puede convertirse en una barrera real de acceso. Los campos necesarios deben definirse conforme al procedimiento y validarse de forma inclusiva. Los nombres, apellidos y datos identificativos requieren especial cuidado: no todas las personas presentan la misma estructura nominal.
+
+En los procesos de selección y en la organización del trabajo, las medidas de igualdad no consisten en sustituir los procedimientos legales de mérito, capacidad y acceso. Su finalidad es prevenir discriminaciones, asegurar condiciones adecuadas y eliminar barreras. Cuando la norma prevé medidas específicas, los sistemas informáticos deben permitir su correcta aplicación y evitar que el dato se publique o utilice fuera de la finalidad habilitada.
+
+### Atención a la dependencia y coordinación de servicios
+
+La valoración de una situación de dependencia y la determinación de prestaciones corresponden a los órganos competentes, no al personal que mantiene la aplicación. La función técnica puede incluir la disponibilidad del sistema, el intercambio autorizado de información, la identificación de errores de integración y la protección de datos. El sistema ha de reflejar las decisiones administrativas de forma trazable.
+
+Una persona solicita información sobre su expediente y descubre que un dato figura de manera distinta en dos sistemas. Hay que comprobar qué sistema es responsable del dato, qué tipo de intercambio se ha realizado y si existe una modificación o sincronización pendiente. No modificar ambos registros por iniciativa propia para que coincidan. Cuando la discrepancia depende de un acto administrativo, el órgano competente debe valorar la situación y determinar la actuación que procede.
+
+### Supuesto integrado
+
+Una unidad va a actualizar un portal de atención ciudadana y propone incorporar un asistente automático que explique requisitos y derive solicitudes. El diseño debe contemplar accesibilidad, información clara, posibilidad de obtener atención por los cauces previstos, tratamiento limitado de datos y supervisión de las respuestas. Debe impedir que el sistema solicite datos especialmente sensibles cuando no sean necesarios. Las pruebas deben incluir distintos dispositivos, tecnologías de apoyo, estados de error y usuarios representativos.
+
+| Criterio | Evidencia que debe revisarse |
+|---|---|
+| Igualdad de acceso | Pruebas que incluyan distintas necesidades de interacción |
+| Confidencialidad | Revisión de permisos, datos transmitidos y registros |
+| Calidad de la información | Contenido coherente con las fuentes vigentes |
+| Atención y apoyo | Procedimientos que permitan resolver barreras e incidencias |
+| Seguimiento | Registro de problemas y verificación de las correcciones |
+
+La respuesta de examen debe vincular la barrera concreta con el principio o derecho afectado, la medida adecuada y la evidencia de que funciona. No basta con afirmar que la aplicación «cumple la accesibilidad» sin comprobar su uso real.
+
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b1_5](https://github.com/gabrilov/tai/blob/main/md/b1_5.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Conceptos clave: Discriminación directa e indirecta
+
+**Aplicación transversal en otras normativas**
+
+Aunque el epígrafe se centra en la LO 3/2007, el opositor debe saber que estos conceptos se repiten de forma casi idéntica en otras leyes del programa, lo que demuestra la coherencia del bloque jurídico:
+- **Ley 15/2022 (Igualdad de trato):** Amplía la definición a otros motivos (edad, discapacidad, orientación sexual, etc.) e introduce conceptos como la **discriminación por asociación** (trato discriminatorio por relación con una persona protegida) y la **discriminación por error** (basada en una apreciación incorrecta).
+- **RDL 1/2013 (Discapacidad):** Considera discriminación directa la denegación de **ajustes razonables**.
+- **Ley 4/2023 (LGTBI):** Define la discriminación directa e indirecta en función de la orientación e identidad sexual, expresión de género o características sexuales.
+
+### Acoso sexual y acoso por razón de sexo
+
+**Consideración jurídica y efectos**
+
+La ley otorga a estas conductas una calificación jurídica máxima para evitar cualquier ambigüedad en su persecución:
+- **Actos de discriminación**: Tanto el acoso sexual como el acoso por razón de sexo se consideran, en todo caso, **actos de discriminación por razón de sexo**.
+- **Condicionamiento de derechos**: El condicionamiento de un derecho (o una expectativa de derecho) a la aceptación de una situación de acoso se considera también un acto de discriminación por razón de sexo.
+- **Nulidad**: Al ser actos discriminatorios, cualquier disposición o cláusula de un negocio jurídico que los cause será **nula y sin efecto**.
+
+### Ámbitos de aplicación y definiciones: discriminación por asociación, por error, múltiple e inters...
+
+**Definiciones fundamentales (Art. 6)**
+
+El examen de TAI suele requerir precisión técnica para no confundir estas categorías. A continuación, se detalla la literalidad y explicación didáctica de los tipos de discriminación específicos solicitados:
+- **Discriminación por asociación**: Existe cuando una persona o grupo es objeto de un trato discriminatorio debido a su **relación** con otra persona en la que concurre alguna de las causas del artículo 2.1.
+- Ejemplo: Despedir a un trabajador no por su salud, sino porque su hijo padece una enfermedad crónica grave.
+- **Discriminación por error**: Es aquella que se funda en una **apreciación incorrecta** acerca de las características de la persona o personas discriminadas.
+- Ejemplo: Denegar un servicio a una persona creyendo erróneamente que pertenece a una etnia determinada o que padece una enfermedad infectocontagiosa.
+- **Discriminación múltiple**: Se produce cuando una persona es discriminada de manera **simultánea o consecutiva** por dos o más causas de las previstas en la ley.
+- Ejemplo: Una mujer que sufre discriminación por ser mujer y, en un evento distinto, por su edad.
+- **Discriminación interseccional**: Se produce cuando **concurren o interactúan** diversas causas, generando una **forma específica de discriminación** que no es la simple suma de ambas.
+- Ejemplo: Una mujer migrante en situación de pobreza que sufre una exclusión que un hombre migrante o una mujer autóctona no sufrirían de la misma forma.
+
+### Principios: autonomía, accesibilidad universal y diseño para todas las personas
+
+**Accesibilidad Universal: Enfoque TAI**
+
+Este es el concepto más preguntado en los exámenes técnicos, ya que vincula directamente la normativa con las pautas de accesibilidad web (WCAG) y el Esquema Nacional de Interoperabilidad.
+
+**Puntos clave para el test sobre accesibilidad:**
+- **Inclusión de la accesibilidad cognitiva:** Tras la última reforma, se especifica que la accesibilidad universal **incluye la accesibilidad cognitiva** para permitir la fácil comprensión, comunicación e interacción.
+- **Medios de despliegue:** Se hace efectiva a través de la lectura fácil, sistemas alternativos de comunicación, pictogramas y medios tecnológicos.
+- **Relación con el diseño:** Presupone la estrategia de **diseño universal** y se entiende sin perjuicio de los **ajustes razonables**.
+
+| Concepto Relacionado | Definición Legal |
+| --- | --- |
+| **Accesibilidad Cognitiva** | Conjunto de exigencias para asegurar la comprensión y comunicación con entornos y procesos. |
+| **Ajustes Razonables** | Modificaciones necesarias que no impongan una carga desproporcionada para garantizar la igualdad. |
+| **Criterios de carga excesiva** | Se valoran costes, efectos de no adoptarlos, tamaño de la empresa y ayudas públicas disponibles. |
+
+**Garantías y exigibilidad (Art. 23)**
+
+Las condiciones básicas de accesibilidad y no discriminación establecen medidas para cada ámbito, incluyendo:
+
+1.  Exigencias de accesibilidad de edificios, equipos y tecnologías (incluyendo señalización apropiada).
+
+2.  Apoyos complementarios: ayudas económicas, dispositivos multimedia, sistemas de apoyo a la comunicación oral y lengua de signos.
+
+3.  Adopción de normas internas en las empresas para eliminar desventajas generales.
+
+**Nota TAI sobre plazos**: La disposición adicional tercera marca fechas de exigibilidad para entornos y servicios nuevos o existentes. En informática, los productos y servicios nuevos relacionados con la sociedad de la información son exigibles bajo estos criterios desde **2009**.
+
 **Fuentes:** [IV Plan AGE, BOE-A-2025-22252](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-22252); [LO 3/2007](https://www.boe.es/buscar/act.php?id=BOE-A-2007-6115); [LO 1/2004](https://www.boe.es/buscar/act.php?id=BOE-A-2004-21760); [Ley 4/2023](https://www.boe.es/buscar/act.php?id=BOE-A-2023-5366); [Ley 15/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589); [RDL 1/2013](https://www.boe.es/buscar/act.php?id=BOE-A-2013-12632); [Ley 39/2006](https://www.boe.es/buscar/act.php?id=BOE-A-2006-21990).
 

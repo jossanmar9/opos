@@ -213,4 +213,250 @@ Las cámaras pueden usar sensor CMOS u otra tecnología; exposición, iluminaci�
 8. ¿Una videollamada cifrada en tránsito tiene necesariamente cifrado de extremo a extremo? No.
 9. ¿Formatear un SSD borra de manera segura todos sus datos? No necesariamente.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b2_2](https://github.com/gabrilov/tai/blob/main/md/b2_2.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Métodos de transferencia y sincronización (UCP-Periférico)
+
+**E/S Programada (Sondeo, Polling o Espera activa)**
+
+En este método, la CPU asume el control absoluto de la operación de entrada/salida. Es el procesador quien, mediante la ejecución de un programa (software), se encarga tanto de la sincronización como de la transferencia de los datos.
+- **Funcionamiento**: El procesador lee constantemente el registro de estado del controlador del periférico para comprobar si el dispositivo está listo para transferir. Si no lo está, permanece en un bucle de espera (espera activa) hasta que el bit de estado cambie.
+- **Ventajas**: Requiere muy poco hardware adicional. Es sencillo de implementar para tareas simples y permite transferencias a gran velocidad si el periférico es rápido.
+- **Desventajas**: Ineficiencia extrema para sistemas multitarea, ya que bloquea la CPU impidiendo que realice otras tareas mientras espera al periférico.
+
+**E/S por Interrupciones**
+
+Este método delega la sincronización en el hardware, liberando a la CPU de la espera activa.
+- **Funcionamiento**: Cuando un periférico está listo para transmitir, activa una línea física llamada "Línea de Petición de Interrupción" (IRQ). Al recibir la señal, la CPU suspende temporalmente la ejecución del programa actual, guarda su contexto y salta a ejecutar una rutina específica denominada Rutina de Tratamiento de Interrupciones (RTI). Una vez finalizada la transferencia en la RTI, el procesador retoma el programa donde lo dejó.
+- **Tipos de Interrupciones**:
+- **Hardware Externas**: Generadas por dispositivos periféricos (teclado, ratón, disco).
+- **Hardware Internas**: Producidas por la propia CPU ante eventos anómalos.
+- **Software**: Producidas por la ejecución de instrucciones específicas (trap o llamadas al sistema).
+
+**Acceso Directo a Memoria (DMA)**
+
+El DMA (Direct Memory Access) es un método avanzado donde un controlador especializado (DMAc) gestiona la transferencia de datos directamente entre el periférico y la Memoria Principal (RAM) sin intervención constante de la CPU.
+- **Funcionamiento**: La CPU solo interviene al principio (para inicializar el controlador con la dirección de memoria y el número de bytes) y al final de la transferencia de un bloque completo de datos.
+- **Modos de operación del DMA**:
+- **Modo Ráfaga**: El controlador de DMA toma el control del bus del sistema y no lo libera hasta que se completa la transferencia de todo el bloque de datos.
+- **Robo de Ciclo**: El DMA solicita el control del bus por un único ciclo de reloj para transferir una palabra y luego lo libera, repitiendo el proceso según sea necesario.
+- **Modo Transparente**: El DMA accede al bus de datos únicamente en los ciclos en los que la CPU no lo está utilizando, evitando interferir en el procesamiento.
+
+### Interfaces serie y paralelo clásicas
+
+**Puerto Serie (RS-232 / COM)**
+
+El puerto serie es una interfaz de comunicaciones de datos digitales en la que la información se transmite **bit a bit** de forma secuencial. En los sistemas operativos Windows, estos puertos se identifican lógicamente como **COM1, COM2, etc.**.
+- **Características técnicas**:
+- **Transmisión**: Asíncrona (no requiere una señal de reloj externa compartida).
+- **Conector físico**: Habitualmente un conector **DB-9 macho** en el chasis del PC, aunque antiguamente se utilizaba el DB-25 macho.
+- **Uso**: Periféricos que manejan pocos datos, como módems externos antiguos, ratones serie o consolas de administración de routers.
+- **El controlador UART (Universal Asynchronous Receiver/Transmitter)**:
+    Es el circuito integrado encargado de gestionar la transmisión. Sus funciones principales son manejar las interrupciones, delimitar las tramas, controlar la paridad y realizar la conversión serie-paralelo (y viceversa).
+
+```ascii
+Evolución de la UART
+│
+├── Sin Buffer (Más lentas)
+│   ├── 8250
+│   └── 16450
+│
+└── Con Buffer (Mejor rendimiento)
+    ├── 16550A (Buffer de 16 bytes)
+    └── 16750 (Buffer de 64 bytes)
+```
+
+### FireWire (IEEE 1394): versiones 400, 800, s1600 y s3200
+
+**Características fundamentales para el examen**
+
+Para superar las preguntas de este bloque, debes memorizar las capacidades que lo distinguían del USB tradicional:
+- **Arquitectura Peer-to-Peer**: A diferencia del USB (maestro-esclavo), FireWire permite la conexión de dispositivos entre sí sin necesidad de un host o procesador central.
+- **Conexión en caliente (Hot-plug)**: Permite conectar y desconectar periféricos sin necesidad de reiniciar el equipo.
+- **Suministro de energía**: Los dispositivos FireWire pueden consumir o proporcionar hasta 45 vatios de potencia eléctrica.
+- **Topología**: Permite la conexión de hasta 63 dispositivos en la misma cadena o bus.
+- **Isocronismo**: Garantiza la distribución de datos en sintonía, lo que la convirtió en la interfaz preferida para audio y vídeo digital.
+
+**Clasificación de versiones y velocidades**
+
+La normativa ha evolucionado a través de diferentes estándares, aumentando la tasa de transferencia en cada revisión:
+
+```ascii
+FireWire (IEEE 1394)
+│
+├── 1394a (FireWire 400)
+│   └── Velocidad: 400 Mbps
+│
+└── 1394b (FireWire 800 y sucesores)
+    ├── FireWire 800: 800 Mbps
+    ├── s1600: 1.6 Gbps
+    └── s3200: 3.2 Gbps
+```
+
+| Versión | Estándar IEEE | Tasa de Transferencia (Teórica) | Características |
+| --- | --- | --- | --- |
+| **FireWire 400** | 1394a | 400 Mbps (50 MB/s) | Utiliza cables de hasta 4.5 metros. |
+| **FireWire 800** | 1394b | 800 Mbps (100 MB/s) | Introducido en 2002; compatible hacia atrás con 1394a. |
+| **s1600** | 1394b | 1.6 Gbps (200 MB/s) | Utiliza el mismo conector de 9 pines que el FW800. |
+| **s3200** | 1394b | 3.2 Gbps (400 MB/s) | Máxima evolución del estándar antes de su obsolescencia. |
+
+### Thunderbolt: tecnología óptica y evolución
+
+**Características técnicas fundamentales**
+
+Para un opositor de TAI, es esencial identificar Thunderbolt no solo por su velocidad, sino por sus capacidades de gestión de bus:
+- **Multidifusión y protocolos múltiples**: Permite la transmisión simultánea de datos y video (basado en el protocolo **DisplayPort**) a través de un único canal físico.
+- **Conexión en serie (Daisy-Chaining)**: Permite conectar varios dispositivos periféricos en serie compartiendo un mismo canal físico de gran ancho de banda.
+- **Transferencia bidireccional y Full Duplex**: Los datos viajan en ambos sentidos de forma simultánea sin pérdida de rendimiento.
+- **Sustitución en caliente (Hot-swap)**: Permite la conexión y desconexión de dispositivos sin necesidad de reiniciar el equipo.
+- **Implementación de Calidad de Servicio (QoS)**: Prioriza el tráfico según la necesidad del periférico conectado.
+
+### Hot-plug y Hot-swap (Conexión en caliente)
+
+**Concepto de Hot-swap**
+
+El **Hot-swap** o "sustitución en caliente" va un paso más allá, refiriéndose a la capacidad de reemplazar componentes que están fallando o que necesitan ser actualizados mientras el sistema continúa procesando datos. Es una característica vital en el mantenimiento de arreglos **RAID**, donde un disco averiado puede ser extraído y sustituido por uno nuevo sin apagar el servidor.
+- **Hot-spare**: Un concepto relacionado es el disco de reserva (hot-spare), que son unidades preinstaladas en el sistema que se activan de forma automática e inmediata tras el fallo de un disco en el RAID para iniciar la reconstrucción de los datos.
+
+### Parámetros técnicos: resolución, velocidad y memoria intermedia
+
+**Resolución (ppp/dpi)**
+
+La resolución es el parámetro que indica la calidad y nitidez con la que se imprimen los datos en el papel. 
+- **Definición técnica**: Se define como el número de puntos de una imagen que el dispositivo es capaz de captar o representar en un área determinada. 
+- **Unidades de medida**: Se expresa habitualmente en **ppp** (puntos por pulgada cuadrada) o su equivalente en inglés, **dpi** (dots per inch). 
+- **Formatos de expresión**: Una resolución indicada como "HxV ppp" señala que existen H puntos por cada pulgada en horizontal y V puntos en vertical; si solo aparece una cifra, ambas resoluciones coinciden. 
+- **Valores por tecnología**: Mientras que las impresoras matriciales oscilan entre los 150 y 300 ppp, las de inyección de tinta alcanzan habitualmente los 600 dpi, y las láser ofrecen las mayores resoluciones del mercado.
+
+**Memoria intermedia (Buffer)**
+
+El buffer es una memoria interna de la impresora fundamental para la gestión de la comunicación con el ordenador. 
+- **Propósito principal**: Sirve para compensar la diferencia de velocidad entre el ordenador (que envía los datos rápidamente) y la impresora (que los procesa y plasma lentamente). 
+- **Ventaja operativa**: Una vez que el buffer está lleno, el ordenador queda liberado para realizar otras tareas mientras el periférico termina el trabajo de impresión. 
+- **Overflow**: En impresoras de altas prestaciones como las láser, el buffer puede ser de varios MB, pero si la cantidad de información enviada es excesiva, puede producirse un error de desbordamiento o overflow. 
+- **Flujo de datos**: En el proceso de impresión, los códigos (como los ASCII) se almacenan primero en el buffer para que el procesador interno de la impresora los interprete y ejecute.
+
+### Impresión 3D: tecnologías FDM, SLA y SLS
+
+**Otras tecnologías de fabricación aditiva**
+
+Para ser exhaustivos, es importante mencionar otras variantes tecnológicas recogidas en el temario técnico,,:
+- **DLP (Digital Light Processing)**: Similar a la SLA, pero utiliza un proyector de luz digital en lugar de un láser para curar la resina, lo que suele ser más rápido.
+- **SLM (Selective Laser Melting)**: Variante de SLS que utiliza metales en polvo para crear piezas metálicas muy resistentes.
+- **EBM (Electron Beam Melting)**: Emplea un haz de electrones en vacío para fundir polvo metálico, técnica usada en la industria aeroespacial.
+- **LOM (Laminated Object Manufacturing)**: Construye objetos cortando y uniendo capas de material laminado, como papel o plástico.
+
+### Almacenamiento Óptico: CD, DVD y Blu-Ray
+
+El almacenamiento óptico se basa en la utilización de un haz láser para leer o grabar marcas físicas en la superficie de un disco plástico con una capa reflectante. En el examen de TAI, es fundamental dominar la evolución de estas tecnologías, centrándose en la densidad de los datos y las longitudes de onda de los láseres empleados.
+
+```ascii
+Almacenamiento Óptico
+│
+├── CD (Compact Disc)
+│   ├── Láser infrarrojo (780 nm)
+│   └── Capacidad: ~700 MB
+│
+├── DVD (Digital Versatile Disc)
+│   ├── Láser rojo (650 nm)
+│   └── Capacidad: 4,7 GB - 17 GB
+│
+└── Blu-Ray Disc
+    ├── Láser azul-violeta (405 nm)
+    └── Capacidad: 25 GB - 128 GB
+```
+
+**Digital Versatile Disc (DVD)**
+
+El DVD es una evolución del CD que aumenta la densidad de datos reduciendo el tamaño de los pits y la distancia entre pistas. Requiere un láser de menor longitud de onda y mayor precisión.
+- **Velocidad de transferencia (1x)**: Equivale a **1350 KBps** (aproximadamente 9 veces la velocidad de un CD 1x).
+- **Configuraciones de capas y caras**:
+
+| Formato | Caras | Capas | Capacidad Total |
+| --- | --- | --- | --- |
+| **DVD-5** | 1 | 1 | 4,7 GB |
+| **DVD-9** | 1 | 2 | 8,5 GB |
+| **DVD-10** | 2 | 1+1 | 9,4 GB |
+| **DVD-14** | 2 | 1+2 | 13,24 GB |
+| **DVD-18** | 2 | 2+2 | 17 GB |
+
+**Blu-Ray Disc y el Láser Azul**
+
+El Blu-Ray es el sucesor del DVD y utiliza un haz de **láser azul-violeta**. Su menor longitud de onda (405 nm) permite un enfoque mucho más preciso, logrando una densidad de almacenamiento masiva en el mismo tamaño físico de 12 cm.
+- **Capacidad por capa**: Almacena **25 GB** por cada capa.
+- **Variantes**:
+- **Capa simple**: 25 GB.
+- **Doble capa**: 50 GB.
+- **Triple capa (XL)**: 100 GB.
+- **Cuádruple capa**: 128 GB.
+- **Resistencia**: Incorpora capas protectoras más robustas contra ralladuras para evitar errores de lectura por la alta densidad de los datos.
+
+### La tarjeta gráfica (GPU)
+
+La tarjeta de vídeo o tarjeta gráfica es el componente hardware, compuesto por un conjunto de circuitos electrónicos, encargado de procesar los datos de salida provenientes de la CPU y convertirlos en información visual representable en un monitor. Actualmente, estas tarjetas se consideran sistemas computacionales en sí mismos, ya que disponen de su propia unidad de procesamiento, memoria y sistemas de refrigeración.
+
+```ascii
+Componentes de la Tarjeta Gráfica
+│
+├── GPU (Unidad de Procesamiento Gráfico)
+│   └── Aceleración y coprocesamiento de datos.
+│
+├── Memoria de Vídeo (VRAM)
+│   └── Almacenamiento de la imagen a mostrar.
+│
+├── Convertidores de Señal
+│   ├── RAMDAC (Digital a Analógico).
+│   └── LUTDAC (Tablas de color).
+│
+└── Interfaces de Salida
+    └── VGA, DVI, HDMI, DisplayPort.
+```
+
+**El RAMDAC y la conversión de señal**
+
+El **RAMDAC** (Random Access Memory Digital To Analog Converter) es el componente crítico encargado de transformar las señales digitales con las que trabaja el ordenador en señales analógicas que puedan ser interpretadas por monitores antiguos o de tecnología analógica.
+- **Funcionamiento**: Los niveles de tensión generados por los convertidores (uno para cada color básico RGB) se determinan comparando la señal digital con una tabla de voltajes. 
+- **Rendimiento**: Se recomienda un RAMDAC con una frecuencia superior a 135 MHz para garantizar una buena calidad de imagen.
+- **Fórmula técnica**: El ancho de banda necesario para el RAMDAC se puede estimar mediante:
+    Ancho\ de\ Banda\ (MHz) = Píxeles\ (X) × Píxeles\ (Y) × Frecuencia\ de\ refresco × 1.5.
+- **LUTDAC**: Complementa al RAMDAC seleccionando el color de una tabla de colores (Look Up Table) y convirtiéndolo a información analógica mediante un transformador.
+
+**Interfaces y buses de conexión**
+
+La evolución de los puertos para tarjetas gráficas busca aumentar el ancho de banda para satisfacer las demandas multimedia.
+- **AGP (Accelerated Graphics Port)**: Es un puerto de 32 bits diseñado **exclusivamente** para tarjetas gráficas. Se conecta directamente al chipset de la placa base, dándole prioridad frente a otros dispositivos. Alcanza hasta 2 GB/s en su modo 8X.
+- **PCI Express (PCIe)**: Es el estándar actual. Utiliza un sistema de interconexión serie punto a punto. El modo **PCIe x16** es el utilizado por las tarjetas gráficas, ofreciendo anchos de banda de hasta 8000 MB/s (bidireccional en versión 1.0) y superiores en versiones 2.0, 3.0 y 4.0.
+
+### Escáner y digitalización
+
+**Fundamentos técnicos y funcionamiento**
+
+El proceso de digitalización sigue una cadena de transformación desde la captura física hasta la entrega de datos al bus del sistema:
+
+1.  **Iluminación**: Una fuente luminosa (tradicionalmente un tubo de xenón) ilumina progresivamente el original situado sobre el cristal.
+
+2.  **Proyección**: La imagen reflejada se conduce a través de espejos y lentes de precisión hacia el sensor.
+
+3.  **Captación (CCD)**: El dispositivo CCD (Charge-Coupled Device) contiene sensores que cuantifican la intensidad y calidad de la luz reflejada.
+
+4.  **Conversión (DAC)**: Un conversor analógico-digital transforma los valores de intensidad eléctrica en bits.
+
+5.  **Fusión de color**: El software del sistema realiza la fusión de los canales primarios (Rojo, Verde y Azul - RGB) para formar cada píxel de la imagen final.
+
+**Clasificación de tipos de escáner**
+
+Para el examen de TAI, es vital distinguir las aplicaciones específicas de cada tipo, especialmente los de tambor y cama plana:
+
+| Tipo de Escáner | Resolución / Calidad | Uso Principal / Características |
+| --- | --- | --- |
+| **Cama plana (Mesa)** | Doméstico / Profesional | El más común. Capta textos, imágenes y objetos 3D. |
+| **De tambor (Rotativo)** | Muy alta (~4000 PPP) | Ámbito profesional/diseño gráfico. Escaneo por modelos CYMK/RGB punto por punto. |
+| **De mano** | Baja (~400 PPP) | Económicos. Requieren arrastre manual a velocidad uniforme. |
+| **De transparencias** | Especializada | Captación de películas, diapositivas y negativos. |
+| **Digitalizadores de vídeo** | Conversión electrónica | Crean imágenes electrónicas a partir de fuentes de vídeo analógicas. |
+
 **Fuentes:** [USB-IF, especificaciones y documentación](https://www.usb.org/documents); [CUPS](https://openprinting.github.io/cups/); [Microsoft, impresión y dispositivos](https://learn.microsoft.com/en-us/windows-hardware/drivers/print/); [IETF, RTP RFC 3550](https://www.rfc-editor.org/rfc/rfc3550); [W3C, WebRTC](https://www.w3.org/TR/webrtc/); [IETF, ICE RFC 8445](https://www.rfc-editor.org/rfc/rfc8445).

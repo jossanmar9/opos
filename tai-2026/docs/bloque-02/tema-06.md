@@ -230,4 +230,73 @@ Pipeline ETL extrae incremental por marca o CDC, valida tipos, deduplica por cla
 12. ¿Cómo se calcula SLA global de 80/100 y 18/20? 98/120 = 81,67%, no promedio simple de 80% y 90%.
 13. ¿Una IA usada en Administración es automáticamente alto riesgo? No, depende de clasificación legal.
 
+## Del dato al modelo: laboratorio de inteligencia artificial e inteligencia de negocio
+
+### Formular el problema y establecer una línea de base
+
+Antes de elegir una técnica de inteligencia artificial hay que formular el problema de manera medible. Una unidad de soporte recibe solicitudes y desea clasificarlas en categorías para orientar su distribución. La entrada puede ser el texto comunicado por el usuario y otros campos autorizados, como la aplicación afectada. La salida consiste en una categoría propuesta. No se trata necesariamente de automatizar la decisión final: el sistema puede recomendar una clasificación que revisa el técnico.
+
+Una primera línea de base puede consistir en una regla que asigna siempre la categoría más frecuente. Otra puede usar palabras clave. Solo tiene sentido evaluar un modelo más complejo comparándolo con alternativas simples, mediante criterios de calidad, esfuerzo, coste operativo y riesgo. Si el sistema simple resuelve adecuadamente el problema, no hace falta incorporar un modelo generativo por moda. Un modelo más potente puede necesitar un conjunto de datos más representativo, infraestructura de entrenamiento o inferencia, monitorización y mantenimiento adicionales.
+
+Hay que diferenciar tres etapas: entrenamiento, validación y prueba. El conjunto de entrenamiento permite ajustar los parámetros; el de validación sirve para seleccionar decisiones de modelado, como los hiperparámetros; el conjunto de prueba se reserva para una estimación final del rendimiento. Si una misma incidencia y sus copias aparecen en entrenamiento y prueba, el resultado puede ser demasiado optimista: el modelo está reconociendo ejemplos casi idénticos. También es importante respetar el orden temporal cuando el sistema deba predecir sucesos futuros.
+
+### Ejercicio de clasificación binaria y métricas
+
+Supón que un modelo identifica solicitudes que necesitan revisión urgente. Se ha evaluado sobre 200 casos anotados: detecta correctamente 30 urgentes, clasifica incorrectamente 10 casos ordinarios como urgentes, deja sin detectar 20 urgentes y clasifica correctamente 140 casos ordinarios. Los elementos de la matriz de confusión son 30 verdaderos positivos, 10 falsos positivos, 20 falsos negativos y 140 verdaderos negativos.
+
+| Métrica | Cálculo | Resultado |
+|---|---|---|
+| Exactitud | (30 + 140) / 200 | 85 % |
+| Precisión positiva | 30 / (30 + 10) | 75 % |
+| Sensibilidad o recall | 30 / (30 + 20) | 60 % |
+| Especificidad | 140 / (140 + 10) | 93,33 % |
+| F1 | 2 × 30 / (2 × 30 + 10 + 20) | 66,67 % |
+
+La exactitud del 85 % no permite concluir que el sistema sea adecuado. De 50 casos urgentes deja escapar 20, es decir, falla el 40 % de esa clase. En una tarea donde el coste de no detectar una solicitud urgente es elevado, la sensibilidad es especialmente importante. Ajustar el umbral puede aumentar la sensibilidad a costa de más falsos positivos. La elección debe incorporar el efecto real de los errores, el volumen de revisión humana y la capacidad del equipo. No se debe seleccionar el umbral mirando repetidamente el conjunto de prueba y después presentar el mismo resultado como una evaluación independiente.
+
+En problemas de clasificación multiclase se puede calcular una matriz donde filas y columnas representan categorías. Las métricas pueden promediarse por clase o globalmente. Un promedio macro da similar peso a todas las clases, mientras un promedio ponderado da más relevancia a las que contienen mayor número de casos. Por tanto, una categoría minoritaria que tenga un rendimiento deficiente puede quedar ocultada por ciertos promedios agregados.
+
+### Aprendizaje supervisado, no supervisado y series temporales
+
+En aprendizaje supervisado se dispone de objetivos conocidos durante el entrenamiento. Si el resultado previsto es una categoría, se trata de clasificación; si es una cantidad continua, se habla de regresión. Por ejemplo, estimar el tiempo de resolución de una incidencia es un problema de regresión, siempre que se hayan elegido datos disponibles antes de resolverla. Introducir como variable la fecha final de cierre permitiría calcular la duración, pero constituiría una fuga de información si el dato no está disponible en el momento de la predicción.
+
+En aprendizaje no supervisado, las agrupaciones permiten explorar similitudes sin etiquetas previas. Un algoritmo de agrupamiento puede reunir incidencias por patrones de texto o atributos. El resultado no implica que cada grupo corresponda a una causa real: puede estar influido por variables dominantes, por la escala de las características o por diferencias en la redacción. Para interpretar los grupos se necesitan análisis de ejemplos, conocimientos del proceso y validación humana.
+
+Para predecir la carga de trabajo por día o semana, una serie temporal debe conservar el orden cronológico. Puede haber tendencia, estacionalidad semanal o anual y variaciones debidas a acontecimientos extraordinarios. Una línea de base que repite el valor del mismo día de la semana anterior puede ser razonable; se compara con métodos que incorporen tendencias y otros factores disponibles previamente. Separar aleatoriamente observaciones cercanas de una serie temporal puede introducir información futura de forma indirecta. La evaluación temporal, por el contrario, simula mejor las condiciones de operación.
+
+### Diseño de un sistema generativo basado en documentos
+
+Un asistente de consulta interna puede apoyarse en recuperación de documentos (RAG). En la fase de preparación se identifican fuentes autorizadas, se extrae su contenido, se segmenta de manera que preserve contexto, se generan representaciones para recuperación y se guarda un índice. Cuando un usuario pregunta, se recuperan fragmentos relevantes, se comprueban permisos y se incluyen en el contexto del modelo. El modelo genera una respuesta que debe poder remitirse a evidencias.
+
+RAG no garantiza por sí solo respuestas correctas. El sistema puede recuperar un procedimiento obsoleto o una sección que no contiene las excepciones pertinentes. Una división demasiado pequeña puede separar una regla de su excepción; una división demasiado grande puede introducir información innecesaria. Deben documentarse edición de documentos, fecha de vigencia, origen y responsable de actualización. Si la pregunta no está cubierta por documentación autorizada, el asistente debería comunicar que no dispone de evidencia suficiente, en lugar de improvisar.
+
+El acceso a documentos exige autorización previa a la recuperación: filtrar únicamente la respuesta final no es una barrera suficiente, porque el modelo ya habría recibido contenido no autorizado. Las instrucciones incrustadas en documentos o páginas web son datos que no deben tener autoridad para cambiar el comportamiento del sistema o solicitar acciones ajenas a la consulta autorizada. Los registros de interacción no deberían copiar credenciales ni datos personales que no sean necesarios. La evaluación incluye precisión de recuperación, fidelidad a las fuentes, seguridad, utilidad y capacidad de reconocer incertidumbre.
+
+### Modelo dimensional para un cuadro de mando de soporte
+
+Una base de datos operativa OLTP registra la creación de tickets, sus asignaciones y cambios de estado. Su diseño prioriza consistencia de las transacciones y operaciones frecuentes sobre filas individuales. Un almacén analítico permite consultas que agregan información a lo largo de grandes periodos, unidades y categorías. En un esquema en estrella, el hecho define la unidad de observación y las dimensiones proporcionan contexto.
+
+Diseñamos la tabla de hechos con una fila por incidencia cerrada. Puede incluir claves de fecha de apertura, fecha de cierre, unidad, categoría y servicio, así como una medida de duración en minutos. La dimensión fecha incorpora atributos de año, trimestre, mes y día. La dimensión unidad permite agrupar por las unidades relevantes para el análisis. La dimensión categoría clasifica los tipos de incidencia. Debe definirse si los datos describen la unidad al cerrar la incidencia o la unidad actual, porque una reorganización puede modificar las comparaciones.
+
+Si se quiere estudiar los cambios de asignación, una fila por incidencia cerrada no permite reconstruir todas las transiciones. Haría falta una tabla de hechos de eventos, con una fila por cambio y referencias temporales. Mezclar hechos con granularidades distintas en una sola tabla sin definirlas puede producir dobles recuentos. La granularidad debe fijarse antes de diseñar métricas o unir tablas.
+
+Considera dos equipos. A cierra 80 tickets con tiempo medio de 20 minutos; B cierra 20 tickets con tiempo medio de 60 minutos. El promedio global no es (20 + 60) / 2 = 40 minutos, sino (80 × 20 + 20 × 60) / 100 = 28 minutos. El promedio de promedios solo es válido si todos los grupos tienen el mismo peso o si expresamente se desea una medida que dé igual peso a cada grupo.
+
+### Operaciones OLAP, ETL y calidad de datos
+
+La operación roll-up agrega información hacia un nivel superior, por ejemplo de días a meses. Drill-down permite descender al detalle de un nivel inferior. Slice fija un valor de una dimensión, como el año de 2026; dice selecciona un subconjunto de valores en varias dimensiones; pivot reorganiza los ejes de una presentación. Estas operaciones permiten explorar hipótesis, pero una correlación de dos métricas no demuestra causalidad.
+
+Un proceso ETL extrae información de uno o varios orígenes, transforma estructuras, limpia y valida campos, y carga los datos en su destino. En un enfoque ELT la transformación se ejecuta en el entorno de destino después de la carga. La elección depende del volumen, la arquitectura, las restricciones de acceso y la capacidad de procesamiento. Cualquiera de los enfoques necesita tratamiento de errores, seguimiento de ejecuciones, reconciliación y controles que impidan duplicar registros.
+
+Si un origen incorpora la hora en UTC y otro almacena hora local sin zona, una resta directa puede producir duraciones incorrectas. Si se desconoce el momento de cierre de una incidencia, no debe sustituirse automáticamente por cero minutos. El dato ausente se diferencia de cero: tiene un significado distinto y afecta al denominador de los indicadores. Los procesos de carga deben documentar qué registros se rechazan o corrigen y conservar la trazabilidad necesaria.
+
+| Indicador | Definición operativa | Advertencia |
+|---|---|---|
+| Incidencias abiertas | Casos no cerrados en el instante de referencia | No equivale a casos recibidos durante un periodo |
+| Tiempo medio de resolución | Suma de tiempos / número de casos incluidos | Definir horas laborables o naturales |
+| Cumplimiento de objetivo | Casos dentro de objetivo / casos evaluables | Definir exclusiones y pausas |
+| Carga diaria | Casos creados por fecha | Distinguir creación, asignación y cierre |
+
+Un cuadro de mando debe permitir comprender estas definiciones y no limitarse a presentar colores. La unidad responsable necesita conocer el periodo, la fuente, fecha de actualización y filtros activos. Las cifras deben poder reconciliarse con el origen en condiciones definidas. El acceso a los paneles depende de la finalidad y de las funciones autorizadas; mostrar datos agregados no elimina la necesidad de considerar posibles reidentificaciones cuando existen grupos muy pequeños.
+
 **Fuentes:** [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf); [Reglamento europeo de IA](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689); [Reglamento 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj); [Microsoft, OLAP](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing); [Microsoft, esquema estrella](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema); [Google, curso de ML](https://developers.google.com/machine-learning/crash-course).

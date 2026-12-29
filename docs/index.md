@@ -12,7 +12,7 @@ Temarios desarrollados en castellano, PDF de estudio y entrenamiento interactivo
 
 Cuerpo de Técnicos Auxiliares de Informática. Programa de ingreso libre publicado el 26 de noviembre de 2026.
 
-<p class="portal-facts"><strong>34 temas</strong> · 4 bloques · 382 páginas del temario completo</p>
+<p class="portal-facts"><strong>34 temas</strong> · 4 bloques · 643 páginas del temario completo</p>
 
 <div class="portal-actions" markdown="1">
 

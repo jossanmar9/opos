@@ -2,11 +2,11 @@
 
 | Volumen | Estado |
 | --- | --- |
-| [TAI_Bloque_01.pdf](TAI_Bloque_01.pdf) | Disponible: 114 páginas, 9 temas (tercera edición ampliada) |
-| [TAI_Bloque_02.pdf](TAI_Bloque_02.pdf) | Disponible: 81 páginas, 6 temas (segunda edición ampliada) |
-| [TAI_Bloque_03.pdf](TAI_Bloque_03.pdf) | Disponible: 103 páginas, 9 temas |
-| [TAI_Bloque_04.pdf](TAI_Bloque_04.pdf) | Disponible: 89 páginas, 10 temas |
-| [TAI_Temario_Completo.pdf](TAI_Temario_Completo.pdf) | Disponible: 382 páginas, los 34 temas con índice único |
+| [TAI_Bloque_01.pdf](TAI_Bloque_01.pdf) | Disponible: 150 páginas, 9 temas (edición ampliada) |
+| [TAI_Bloque_02.pdf](TAI_Bloque_02.pdf) | Disponible: 115 páginas, 6 temas (edición ampliada) |
+| [TAI_Bloque_03.pdf](TAI_Bloque_03.pdf) | Disponible: 186 páginas, 9 temas |
+| [TAI_Bloque_04.pdf](TAI_Bloque_04.pdf) | Disponible: 199 páginas, 10 temas |
+| [TAI_Temario_Completo.pdf](TAI_Temario_Completo.pdf) | Disponible: 643 páginas, los 34 temas con índice único |
 
 ## Material de práctica
 

@@ -172,5 +172,45 @@ Un técnico que administra expedientes debe respetar igualdad, intimidad y secre
 4. ¿Quién responde del acto regio refrendado? La persona que lo refrenda.
 5. ¿Es obligatorio el referéndum del art. 168? Sí, a diferencia del procedimiento ordinario.
 
+## Aplicación sistemática de los derechos y de la jerarquía constitucional
+
+### Identificación de la norma y de la autoridad competente
+
+En el estudio de una controversia constitucional, hay que separar cuatro cuestiones. Primero, la materia sobre la que se decide; segundo, qué órgano dispone de competencia; tercero, qué rango normativo y procedimiento exige el ordenamiento; finalmente, qué mecanismo permite impugnar la decisión. Una restricción de un derecho no queda legitimada por la mera existencia de una finalidad pública: además debe respetar el marco jurídico y superar, cuando corresponde, las exigencias de proporcionalidad. Una instrucción interna que organiza el trabajo de una oficina no tiene el mismo rango ni alcance que una disposición general.
+
+Un ejemplo práctico consiste en el acceso a un fichero que contiene datos sobre salud. La finalidad del servicio puede justificar que ciertos empleados autorizados consulten los datos indispensables. Sin embargo, la autorización debe limitarse a su función concreta; el hecho de que un empleado pertenezca a la Administración no le confiere una facultad general para examinar cualquier expediente. El acceso indiscriminado sería contrario al principio de protección de la información personal. El técnico debe identificar la unidad responsable, habilitar los permisos conforme al procedimiento, conservar evidencias necesarias y evitar decisiones jurídicas que no le corresponden. La separación entre quien solicita, quien autoriza y quien ejecuta un cambio de permisos facilita el control.
+
+### Derechos, límites y garantías: razonamiento de supuestos
+
+El contenido de los derechos se estudia mejor comparando el objeto protegido. La libertad ideológica protege la esfera de las convicciones; el honor y la propia imagen protegen aspectos de la personalidad; el secreto de las comunicaciones protege la comunicación frente a accesos ilegítimos; la protección de datos se refiere al tratamiento de información relativa a personas identificadas o identificables. No toda divulgación de un dato es una interceptación de comunicaciones y no todo conflicto de intimidad es un problema de secreto de comunicaciones.
+
+Imaginemos que un empleado difunde una captura de pantalla donde aparecen datos de expedientes. Aunque no haya interceptado un correo electrónico, la divulgación puede afectar a los derechos de las personas cuyos datos aparecen en la imagen. Si los destinatarios no estaban autorizados, el problema es también de confidencialidad. En cambio, la publicación de estadísticas agregadas y suficientemente anonimizadas puede satisfacer una finalidad de transparencia sin revelar la información individual. La distinción no depende simplemente de que haya un ordenador de por medio.
+
+Las garantías deben asociarse a su función. La reserva de ley protege frente a decisiones normativas adoptadas sin la cobertura exigida; el control judicial permite revisar actos y disposiciones; el amparo constitucional protege determinados derechos y requiere cumplir sus requisitos procesales; el Defensor del Pueblo supervisa la actuación administrativa dentro de sus atribuciones. El Defensor no anula resoluciones ni condena penalmente a funcionarios. El Tribunal Constitucional no es una oficina de atención a la ciudadanía para revisar cualquier incidencia y no sustituye al sistema ordinario de recursos.
+
+El control de proporcionalidad permite descomponer un problema en tres preguntas: si la medida contribuye a la finalidad que se persigue, si existe una alternativa menos restrictiva con eficacia comparable y si el sacrificio del derecho guarda relación razonable con el beneficio perseguido. La mera comodidad técnica no justifica una recogida excesiva de datos. Una política de seguridad, por ejemplo, puede exigir un segundo factor de autenticación; debe tener en cuenta el contexto de riesgo y ofrecer procedimientos adecuados de atención a quienes encuentren barreras de acceso.
+
+### Reforma: simulación de mayorías
+
+Para comprobar las mayorías conviene traducir las expresiones jurídicas a cantidades enteras. En un órgano con 350 miembros, se necesitan 176 votos para superar la mitad del total; tres quintos son 210 votos y dos tercios requieren al menos 234. La mayoría simple se determina atendiendo a los votos favorables y contrarios conforme a la regla aplicable y no equivale automáticamente a 176. Una votación con 165 votos afirmativos, 150 negativos y 35 abstenciones no alcanza la mayoría absoluta, aunque los afirmativos superen a los negativos.
+
+Supón que se presenta una reforma parcial que afecta directamente al Título II. El primer paso no es calcular sin más tres quintos de cada Cámara: hay que identificar la materia y aplicar el procedimiento agravado del artículo 168. En una reforma ordinaria, distinguir aprobación en las cámaras, posible procedimiento de desbloqueo y posible referéndum a instancia de una décima parte de una Cámara. En la agravada, distinguir aprobación inicial, disolución, intervención de las nuevas Cortes, aprobación final y referéndum obligatorio. No es correcto suponer que la disolución de las Cortes aparece en cualquier reforma de la Constitución.
+
+### La Corona y la responsabilidad institucional
+
+El modelo de monarquía parlamentaria separa la jefatura del Estado y la dirección política del Gobierno. Para resolver un supuesto de refrendo, identifica el acto del Rey, la atribución constitucional que lo ampara y la autoridad que refrenda; después determina quién asume la responsabilidad del acto. En el nombramiento del presidente del Gobierno, por ejemplo, la investidura depende del Congreso y el nombramiento formal corresponde a la Corona. No debe confundirse el acto formal de nombrar con una libre selección política.
+
+La sanción de una ley tampoco supone un nuevo trámite de aprobación parlamentaria. Distingue la elaboración y aprobación legislativa, la sanción y promulgación, la publicación oficial y la entrada en vigor. Para una aplicación informática administrativa, la fecha de publicación de una disposición no implica que todos sus preceptos produzcan efectos desde ese mismo día; se debe revisar su régimen de entrada en vigor y disposiciones transitorias.
+
+| Confusión frecuente | Distinción correcta |
+|---|---|
+| Igualdad implica tratar siempre de forma idéntica | Puede existir un trato diferenciado justificado y proporcionado |
+| Publicación y entrada en vigor son lo mismo | La norma puede determinar una fecha posterior |
+| Todo derecho del Título I tiene recurso de amparo | El ámbito del amparo está constitucionalmente delimitado |
+| La Corona dirige al Gobierno | La dirección política corresponde al Gobierno |
+| El control de constitucionalidad sustituye a los recursos ordinarios | Cada garantía tiene objeto, legitimación y procedimiento propios |
+
+**Ejercicio de aplicación.** Una oficina quiere publicar el nombre, DNI completo y domicilio de todos los solicitantes de un procedimiento para facilitar la transparencia. La respuesta no debe ser simplemente afirmar que Internet está protegido por HTTPS. La cuestión central es la legitimación y la proporcionalidad de la publicación, la finalidad de la publicidad y la información estrictamente necesaria. Deben consultarse las reglas específicas del procedimiento y a la unidad responsable, determinar qué campos pueden publicarse, proteger los demás y verificar el resultado antes de publicar. HTTPS protege el tránsito, no convierte en lícita la publicación de datos.
+
 **Fuente principal:** [Constitución Española, texto consolidado](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229), en especial arts. 1-65 y 166-169.
 

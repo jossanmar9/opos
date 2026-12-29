@@ -259,5 +259,208 @@ Una aplicación puede tener public/ para estáticos, src/ para módulos, tests/,
 
 Separar compilación cliente y backend facilita despliegue, pero dependencias de contrato requieren pruebas. Un cambio de nombre de campo debe coordinar API y UI con compatibilidad durante despliegue. Un framework como React, Vue o Angular gestiona componentes mediante modelos propios; no reemplaza conocimientos de HTML, CSS, DOM y HTTP. SSR/CSR y routing afectan historial, links directos y títulos. Tras navegación SPA, actualizar título y gestionar foco para que usuarios de asistencia perciban cambio; no confiar solo en animación. Las aplicaciones deben soportar errores de recurso: si API falla, mostrar estado distinguible de lista vacía. Una selección vacía puede ser éxito válido; un error exige acción o reintento.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_7](https://github.com/gabrilov/tai/blob/main/md/b3_7.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Frameworks y bibliotecas de desarrollo front-end
+
+**Bibliotecas de JavaScript**
+
+Las bibliotecas de JavaScript consisten típicamente en uno o más archivos que contienen funciones personalizadas diseñadas para acelerar o habilitar la escritura de funcionalidades estandarizadas.
+- **jQuery:** Es una de las bibliotecas más extendidas para el desarrollo front-end. Su propósito principal es simplificar la interacción con los documentos HTML (manipulación del DOM), el manejo de eventos, la ejecución de animaciones y la implementación de peticiones mediante la tecnología AJAX. Permite lograr interactividad compleja escribiendo una cantidad de código significativamente menor al requerido empleando JavaScript puro, al mismo tiempo que soluciona los problemas de compatibilidad cruzada entre diferentes navegadores.
+- **React:** Es una biblioteca fundamentalmente orientada a la creación de interfaces de usuario. Su arquitectura se basa en la creación de componentes reutilizables y en la utilización de un DOM virtual en memoria que optimiza drásticamente el proceso de renderizado y las actualizaciones visuales en la interfaz.
+- **Knockout:** Constituye una biblioteca ligera que facilita la construcción de interfaces dinámicas. Permite minimizar la duplicación de elementos del DOM mediante el uso de plantillas predefinidas y vincula de forma directa los elementos HTML con objetos de datos subyacentes en JavaScript sin requerir de transformaciones adicionales como JSX.
+
+**Frameworks de CSS**
+
+Los frameworks de CSS son bibliotecas preprocesadas destinadas a simplificar y asegurar el cumplimiento de los estándares en el diseño y la maquetación de las páginas web. Se incorporan en el proyecto, de manera análoga a cualquier otro recurso, como hojas de estilo externas referenciadas mediante la etiqueta HTML `<link>`.
+- **Bootstrap:** Es el framework de CSS con mayor implantación en la industria y en el desarrollo de la Administración Pública. Facilita enormemente el Diseño Web Responsivo (RWD) mediante la provisión de un sistema de rejilla (grid system) flexible y a una extensa colección de componentes preestilizados (como botones, formularios o paneles).
+- Otros frameworks o utilidades relevantes en el ámbito de las hojas de estilo incluyen herramientas como Tailwind, Foundation, Blueprint, Cascade Framework y Materialize.
+
+### Diseño adaptable con Flexbox y Grid
+
+**CSS Grid Layout**
+
+CSS Grid Layout (o simplemente Grid) es el primer sistema de maquetación de CSS creado de forma nativa para resolver problemas de diseño bidimensional. Esto implica que posee la capacidad de controlar simultáneamente la disposición de filas y columnas, transformando radicalmente la forma de diseñar interfaces gráficas web.
+
+Un elemento del DOM se convierte en un contenedor de cuadrícula al aplicar la propiedad `display` con el valor `grid` o `inline-grid`. Este sistema incorpora una terminología técnica específica indispensable:
+- **Líneas de cuadrícula (Grid Lines):** Son las líneas divisorias (verticales u horizontales) que estructuran el esqueleto de la cuadrícula.
+- **Pistas de cuadrícula (Grid Tracks):** Representan el espacio delimitado entre dos líneas de cuadrícula adyacentes, concepto equivalente a una fila o una columna.
+- **Celdas de cuadrícula (Grid Cells):** Es la unidad básica y mínima de la cuadrícula, el espacio intersección delimitado por dos líneas de fila y dos líneas de columna adyacentes.
+- **Áreas de cuadrícula (Grid Areas):** Es el espacio total rodeado por cuatro líneas de cuadrícula específicas, pudiendo estar compuesto por la agrupación lógica de cualquier número de celdas de cuadrícula.
+
+Las propiedades fundamentales para la construcción de una cuadrícula en el **contenedor padre** incluyen:
+- `grid-template-columns` y `grid-template-rows`: Definen explícitamente la cantidad y el tamaño de las pistas (columnas y filas). Admiten longitudes convencionales, porcentajes o la unidad fraccional `fr` exclusiva de Grid, que representa el cálculo matemático de una fracción del espacio libre disponible en el contenedor.
+- `gap` (anteriormente `grid-gap`): Establece explícitamente el espacio mínimo de separación estricta entre los elementos de la cuadrícula (el canalón o gutter), incidiendo únicamente en los espacios interiores y no en los bordes exteriores.
+
+El posicionamiento de los **elementos hijos** dentro de la cuadrícula se controla mediante las propiedades `grid-column` y `grid-row`, indicando numéricamente (o por nombre) en qué líneas exactas de cuadrícula comienza y termina la ocupación de dicho elemento.
+
+### Preprocesadores CSS: Sass y Less
+
+**Capacidades y ventajas estructurales**
+
+Tanto Sass como Less comparten un núcleo de funcionalidades diseñadas para agilizar la producción en el front-end y mejorar la mantenibilidad del código.
+- **Variables:** Permiten almacenar información transversal (como códigos de colores hexadecimales, tamaños de fuentes o márgenes) bajo un identificador reutilizable. Si la imagen corporativa cambia, el desarrollador solo debe modificar la variable en un único punto centralizado.
+- **Anidamiento (Nesting):** Facilita la escritura de selectores reflejando visualmente en el código la misma jerarquía y dependencia estructural que posee el documento HTML (el DOM). Esto elimina la necesidad de reescribir continuamente los selectores padre, minimizando la redundancia.
+- **Mixins:** Actúan como plantillas o funciones que agrupan múltiples declaraciones de CSS. Permiten encapsular bloques de propiedades que pueden ser inyectados en diferentes selectores a lo largo del proyecto, aceptando incluso el paso de parámetros para aplicar estilos dinámicos.
+- **Parciales e Importaciones:** Permiten fragmentar el código en múltiples archivos pequeños y manejables (parciales) que posteriormente se ensamblan y compilan en una única hoja de estilo CSS final, reduciendo las peticiones HTTP y organizando el entorno de trabajo.
+- **Operaciones matemáticas y lógicas:** Posibilitan la ejecución de cálculos aritméticos (sumas, divisiones, porcentajes) directamente sobre las unidades de medida en el código.
+
+**SASS (Syntactically Awesome Style Sheets)**
+
+Sass es el preprocesador más popular y consolidado en la industria del diseño web (apoyado oficialmente por entornos de gran envergadura como Bootstrap a partir de su versión 4). Originalmente fue desarrollado sobre el lenguaje Ruby.
+
+Sass destaca técnicamente por ofrecer una lógica de programación completa, incluyendo la capacidad de crear bucles (iteraciones) y realizar distinciones de casos (condicionales if/else), superando las capacidades puramente estéticas.
+
+Arquitectónicamente, Sass soporta el uso de dos sintaxis diferentes, determinando la extensión del archivo según la opción escogida:
+- **Sintaxis SASS (Indentada o extensión `.sass`):** Es la sintaxis original. Prescinde por completo de las llaves `{ }` para crear bloques y de los puntos y comas `;` para finalizar sentencias. Se fundamenta estrictamente en la indentación (tabulaciones) y los saltos de línea para estructurar el código.
+- **Sintaxis SCSS (Sassy CSS o extensión `.scss`):** Nació para facilitar la curva de aprendizaje de los diseñadores acostumbrados a CSS. Es un superconjunto directo de CSS, lo que implica que cualquier código CSS válido es también un código SCSS válido. Utiliza obligatoriamente llaves para las agrupaciones y punto y coma al final de cada declaración.
+
+**LESS**
+
+Less es un potente preprocesador de hojas de estilo que se diferencia de Sass en su entorno de ejecución base, ya que fue diseñado para compilarse utilizando el motor de JavaScript.
+
+El código en Less es intrínsecamente un superconjunto de CSS (de forma análoga a la sintaxis SCSS de Sass), por lo que obliga al uso estándar de la sintaxis basada en llaves y puntos y comas, no ofreciendo una alternativa indentada sin símbolos.
+
+A nivel funcional, aunque soporta la creación de variables y el uso intensivo de mixins, la lógica computacional de Less es más limitada que la de Sass. En lugar de ofrecer bucles y estructuras lógicas explícitas como las de los lenguajes de programación, Less se apoya en habilitar condicionales asociados únicamente a la activación de mixins según la situación requerida.
+
+### Compatibilidad entre navegadores y dispositivos
+
+La compatibilidad cruzada (cross-browser compatibility) es la práctica de la ingeniería de software web orientada a asegurar que una página o aplicación funcione correctamente en la mayor cantidad de dispositivos y motores de renderizado posibles. Garantizar esta compatibilidad constituye uno de los mayores retos técnicos del desarrollo web contemporáneo.
+
+A pesar de los esfuerzos de estandarización promovidos por el W3C, cada navegador web utiliza su propio motor de renderizado para interpretar y visualizar el código, lo que provoca que el soporte de características de lenguajes como CSS o HTML no sea implementado de manera uniforme ni simultánea por todos los fabricantes.
+
+**Estrategias de desarrollo compatibles**
+
+Para hacer frente a la disparidad de soporte tecnológico entre navegadores modernos y antiguos (o entornos con recursos limitados), la industria adopta dos estrategias metodológicas fundamentales e inversas entre sí: la mejora progresiva y la degradación elegante.
+
+| **Estrategia arquitectónica** | **Enfoque de diseño** | **Descripción técnica operativa** |
+| --- | --- | --- |
+| Mejora progresiva (Progressive enhancement) | De abajo hacia arriba (Bottom-up) | Proporciona una base funcional mínima universal y añade características avanzadas si el navegador del cliente lo soporta. |
+| Degradación elegante (Graceful degradation) | De arriba hacia abajo (Top-down) | Construye la experiencia completa para navegadores modernos y ofrece una alternativa simplificada para los antiguos. |
+
+**Detección de características y Polyfills**
+
+Históricamente, los desarrolladores empleaban técnicas de detección del navegador (leyendo la cadena User-Agent) y aplicaban técnicas de programación específicas, conocidas como CSS hacks o filtros, para corregir la visualización en motores problemáticos como Internet Explorer. 
+
+En la actualidad, las mejores prácticas de la ingeniería web establecen el uso de la **detección de características** (feature detection). Este modelo no identifica qué navegador está usando el cliente, sino que evalúa mediante código si el entorno local soporta o no la tecnología que se pretende ejecutar.
+
+Para implementar este modelo se utilizan los siguientes recursos técnicos:
+- **Directiva `@supports` en CSS:** El estándar CSS3 define la directiva `@supports`, la cual permite a los programadores formular consultas de características (feature queries) especificando directamente en la hoja de estilos bloques de reglas que solo se aplicarán si el navegador admite una función CSS concreta.
+- **Polyfills:** Cuando el código CSS o las APIs de HTML5 no son compatibles con versiones antiguas de un navegador, la funcionalidad faltante se inyecta y emula generalmente proporcionando polyfills programados en el lenguaje JavaScript.
+
+### Aplicaciones web progresivas (PWA)
+
+**Características y ventajas arquitectónicas**
+
+El desarrollo de PWA soluciona la fragmentación de mantener códigos fuente distintos para iOS, Android y web de escritorio. Al combinar las virtudes de los ecosistemas web y nativo, proveen una serie de capacidades técnicas muy definidas:
+
+| **Característica / Ventaja** | **Descripción técnica y operativa** |
+| --- | --- |
+| **Independencia de conectividad** | Gracias a los Service Workers, pueden funcionar sin conexión a Internet (offline) o en redes de mala calidad. |
+| **Instalabilidad** | El Web App Manifest permite añadir la aplicación a la pantalla de inicio del dispositivo sin usar un store. |
+| **Actualización continua** | Se actualizan de forma transparente en el servidor sin requerir la descarga manual de parches o versiones. |
+| **Apariencia nativa** | Capacidad de ejecutarse a pantalla completa, ocultando la interfaz y la barra de direcciones del navegador. |
+
+### Validación de documentos: DTD y XML Schema
+
+**Document Type Definition (DTD)**
+
+Un DTD (Document Type Definition) es un metalenguaje clásico que permite definir las características y restricciones de un vocabulario XML, estableciendo qué elementos pueden anidarse dentro de otros, el número de ocurrencias permitidas y los atributos exigidos.
+
+La sintaxis empleada en la construcción de un DTD es propia y difiere radicalmente del lenguaje XML. Esta solución arquitectónica presenta importantes limitaciones estructurales:
+- **Inflexibilidad de validación:** La validación contra un DTD es un proceso de "todo o nada". La validación fallará obligatoria e inmediatamente si cualquier parte del documento XML no coincide con las directrices del DTD.
+- **Carencia de tipos de datos avanzados:** Un DTD trata la inmensa mayoría del contenido y los atributos como cadenas de texto plano (Character Data), siendo incapaz de validar de forma nativa estructuras numéricas complejas, expresiones regulares o formatos de fecha estándar.
+
+### XML Schema (XSD)
+
+**Tipos de datos y derivación**
+
+XML Schema proporciona un soporte exhaustivo para tipos de datos primitivos, tales como `xs:string`, `xs:integer`, `xs:decimal`, `xs:float`, `xs:date` y `xs:duration`. 
+
+El aspecto más potente de esta especificación es la capacidad de crear tipos personalizados (user-defined) mediante dos operaciones fundamentales:
+- **Restricción (Restriction):** Permite acotar el dominio de un tipo de dato base existente. Se emplea habitualmente para fijar un valor mínimo (`minInclusive`), un valor máximo (`maxInclusive`), o para forzar el cumplimiento de una expresión regular o patrón específico (`pattern`).
+- **Extensión (Extension):** Permite añadir nuevas capacidades a un tipo de dato simple, siendo el caso de uso más habitual la incorporación de atributos adicionales a un elemento que únicamente contenía texto.
+
+### Derivaciones relevantes: SVG, MathML y XHTML
+
+**SVG (Scalable Vector Graphics)**
+
+SVG es un lenguaje de marcado derivado de XML diseñado específicamente para la descripción y representación de gráficos vectoriales bidimensionales (2D). Al tratarse de un formato vectorial, las imágenes renderizadas mediante SVG son completamente escalables y no sufren pérdida de calidad al modificar su resolución, a diferencia de los formatos basados en mapas de bits (como JPEG o PNG).
+
+Las características estructurales más importantes de la especificación SVG, estandarizada como recomendación del W3C, son:
+- **Tipos de gráficos básicos:** El lenguaje provee etiquetas nativas para definir primitivas geométricas, incluyendo líneas (`line`), polilíneas (`polyline`), polígonos (`polygon`), trazados complejos (`path`), círculos (`circle`), elipses (`ellipse`) y rectángulos (`rect`).
+- **Capacidades avanzadas:** SVG permite la agrupación de gráficos, texto e imágenes, soportando de forma nativa la aplicación de máscaras, filtros matemáticos, transformaciones espaciales y animaciones.
+- **Integración web:** Los elementos SVG pueden ser estilizados dinámicamente mediante hojas de estilo CSS y su Modelo de Objetos del Documento (DOM) es manipulable en tiempo real a través de rutinas de JavaScript.
+
+### Componentes internos: motor de renderizado, motor JavaScript y gestión de red
+
+**Motor de JavaScript**
+
+El motor de JavaScript (o intérprete de scripts) es el componente encargado de dotar de lógica, interactividad y dinamismo a las aplicaciones web. Su función es transformar el código fuente en JavaScript en código máquina que pueda ser ejecutado rápidamente por el procesador del dispositivo anfitrión.
+
+Históricamente, los navegadores utilizaban intérpretes puros de bajo rendimiento, pero las implementaciones contemporáneas (tales como V8 en la familia Chromium, SpiderMonkey en Firefox y JavaScriptCore en Safari) han abandonado la interpretación directa en favor de la **compilación Just-In-Time (JIT)**. Este enfoque permite que el código se compile a instrucciones nativas en el propio tiempo de ejecución, logrando niveles de rendimiento que se aproximan a los de los lenguajes compilados estáticamente.
+
+Otro aspecto crítico de la arquitectura de este motor es la recolección de basura (Garbage Collection). Motores modernos como V8 emplean recolectores generacionales (como el denominado Orinoco) que ejecutan técnicas de marcado y barrido (mark-and-sweep) de manera concurrente y paralela. Este diseño es vital para minimizar las pausas de ejecución de los scripts y garantizar una experiencia de usuario fluida sin bloqueos visuales.
+
+**Subsistema de gestión de red**
+
+La gestión de red es el módulo del navegador encargado de orquestar todas las comunicaciones externas del agente de usuario mediante la implementación de los protocolos de Internet. Su responsabilidad es amplia y abarca desde la resolución inicial de dominios (DNS) hasta el establecimiento de canales cifrados y la descarga paralela de recursos.
+
+La evolución de la gestión de red en los navegadores ha estado impulsada por el avance drástico de las especificaciones del protocolo HTTP:
+- **HTTP/1.1:** Restringía fuertemente el paralelismo al sufrir de problemas de bloqueo de cabeza de línea (Head-of-Line Blocking), donde una solicitud inicial estancada bloqueaba indefectiblemente las peticiones subsiguientes sobre la misma conexión TCP.
+- **HTTP/2:** Introdujo la multiplexación binaria sobre una misma conexión, permitiendo que múltiples solicitudes y respuestas se intercalen simultáneamente sin bloqueos de espera, además de añadir la compresión obligatoria de cabeceras (HPACK).
+- **HTTP/3:** Representa el rediseño más disruptivo del subsistema de red al abandonar TCP en favor de **QUIC**, un protocolo de transporte eficiente que corre sobre UDP. QUIC integra la seguridad de TLS 1.3 de forma nativa, lo que reduce radicalmente el tiempo de establecimiento de sesión (permitiendo reanudar conexiones con 0-RTT, sin viajes de ida y vuelta de negociación). Su mayor aporte estructural es evitar el Head-of-Line Blocking a nivel de red, dado que la pérdida de un paquete UDP individual solo frena ese flujo de datos en particular, sin colapsar el resto de peticiones simultáneas.
+
+### Estándares web: W3C y WHATWG
+
+**World Wide Web Consortium (W3C)**
+
+El **World Wide Web Consortium (W3C)** es un consorcio internacional fundado en 1994 por Tim Berners-Lee, el creador de la World Wide Web. 
+
+El enfoque histórico del W3C se ha basado en la publicación de versiones definitivas, estáticas y cerradas de las especificaciones (conocidas como snapshots). Bajo este modelo, el W3C generó los estándares clásicos de la web, como HTML 3.2, HTML 4.01 y las especificaciones basadas en XML como XHTML 1.0. 
+
+A principios de la década de los 2000, el W3C decidió centrar sus esfuerzos en el desarrollo de XHTML 2.0, una tecnología que imponía una sintaxis estricta y rompía la retrocompatibilidad con las versiones anteriores de HTML.
+
+**Web Hypertext Application Technology Working Group (WHATWG)**
+
+El **WHATWG** se formó en el año 2004 como una alianza o consorcio promovido por los principales fabricantes de navegadores de la época (Apple, Mozilla y Opera). 
+
+Este grupo surgió como una reacción directa a la decisión del W3C de abandonar el desarrollo de HTML en favor de XHTML 2.0. El WHATWG abogaba por un enfoque diferente basado en dos principios rectores:
+1. **Retrocompatibilidad:** Asegurar que las nuevas tecnologías funcionaran con las implementaciones y el código heredado existente en la Web.
+2. **Evolución continua:** Un desarrollo adaptado a las necesidades reales de los desarrolladores de aplicaciones web.
+
+Para ello, el WHATWG introdujo el concepto de **Living Standard** (Estándar Vivo). A diferencia de las versiones cerradas del W3C, un Living Standard es un documento dinámico que nunca se considera "terminado"; se actualiza y mejora continuamente, añadiendo nuevas características sin eliminar la funcionalidad antigua.
+
+**Evolución del conflicto de estándares**
+
+El conflicto arquitectónico y filosófico entre ambas organizaciones pasó por diferentes fases:
+- **Colaboración inicial (2007):** El W3C reconoció la viabilidad del trabajo del WHATWG y adoptó la especificación "Web Applications 1.0" como punto de partida para su propio grupo de trabajo de HTML5.
+- **Divergencia (2011-2012):** Ambas organizaciones llegaron a la conclusión de que tenían objetivos incompatibles. Mientras el W3C deseaba publicar una versión "terminada" de HTML5 para estandarizarla como Recomendación, el WHATWG quería continuar evolucionando la plataforma mediante su Living Standard.
+- **Bifurcación:** A partir de 2012, existieron dos estándares paralelos y en ocasiones contradictorios: el HTML5 estático del W3C y el HTML Living Standard del WHATWG.
+
+**El Acuerdo de 2019 (Memorandum of Understanding)**
+
+La existencia de dos especificaciones distintas sobre la misma tecnología resultaba perjudicial para la interoperabilidad de la industria. Esta tensión histórica culminó el 28 de mayo de 2019, cuando el W3C y el WHATWG firmaron un **Memorandum of Understanding (MoU)**.
+
+Este acuerdo redefinió por completo el marco normativo de los estándares web, estableciendo las siguientes directrices:
+
+1. **Autoridad del WHATWG:** El "HTML Living Standard" y el "DOM Living Standard" mantenidos por el WHATWG se establecen como las únicas versiones autoritativas.
+2. **Cese de publicación independiente:** El W3C cede el control sobre estas especificaciones y abandona la publicación de documentos independientes (como HTML 5.3 o DOM 4.1).
+3. **Endosos y Recomendaciones:** En lugar de crear sus propios borradores, el grupo de trabajo del W3C se encarga de tomar los Review Drafts periódicos (snapshots) del WHATWG y, mediante su proceso interno, endosarlos para convertirlos en **Recomendaciones (REC)** formales del W3C.
+4. **Revisiones Horizontales:** El W3C aporta un valor añadido al ecosistema realizando "revisiones horizontales" rigurosas sobre las especificaciones del WHATWG, centrándose en áreas críticas como **accesibilidad, internacionalización, privacidad y seguridad**.
+
+A continuación se presenta un resumen comparativo de ambas entidades y su rol tras el acuerdo de 2019:
+
+| **Atributo** | **W3C (World Wide Web Consortium)** | **WHATWG (Web Hypertext Application Technology Working Group)** |
+| --- | --- | --- |
+| **Año de origen** | 1994. | 2004. |
+| **Impulsores iniciales** | Tim Berners-Lee. | Fabricantes de navegadores (Apple, Mozilla, Opera). |
+| **Enfoque de publicación** | Versiones estáticas y cerradas (snapshots). | Evolución continua y retrocompatibilidad (Living Standard). |
+| **Documento principal** | Recomendaciones W3C (REC). | Living Standard de HTML y DOM. |
+| **Rol actual tras MoU de 2019** | Revisiones horizontales (seguridad, accesibilidad) y endosos. | Desarrollo y mantenimiento autoritativo de HTML y DOM. |
 
 **Fuentes:** [HTML Living Standard](https://html.spec.whatwg.org/); [MDN: tecnologías web](https://developer.mozilla.org/docs/Web); [WCAG y recursos WAI](https://www.w3.org/WAI/); [W3C: XML](https://www.w3.org/TR/xml/); [W3C: XML Schema](https://www.w3.org/XML/Schema); [ECMAScript](https://tc39.es/ecma262/).

@@ -254,4 +254,202 @@ Para expedientes con integridad referencial, transacciones y consultas cruzadas,
 9. ¿Replicar equivale a copiar respaldo? No.
 10. ¿Un índice siempre mejora todas las consultas? No.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_1](https://github.com/gabrilov/tai/blob/main/md/b3_1.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Regla 3: Tratamiento sistemático de valores nulos
+
+**Definición y concepto de "Nulo"**
+
+Un valor nulo (**NULL**) representa una marca especial que indica la ausencia de un valor de dato para un atributo en una tupla específica. Según el modelo de Codd, el SGBD debe soportar estos valores de forma sistemática y distinguirlos claramente de otros valores convencionales.
+- **Lo que NO es un nulo**: Un valor nulo es técnicamente distinto de una cadena de caracteres vacía, de una cadena de espacios en blanco o del valor numérico cero.
+- **Significado semántico**: Un nulo puede significar dos cosas en el mundo real:
+    1.  **Información desconocida**: El dato existe pero no se conoce en el momento de la inserción (ej. el teléfono de un cliente que no lo ha facilitado).
+    2.  **Información no aplicable**: El atributo no tiene sentido para esa instancia concreta (ej. el atributo "Fecha de carnet de conducir" para un empleado que no sabe conducir).
+
+**Requisitos técnicos de la regla**
+
+Para cumplir con esta regla, el SGBDR debe garantizar los siguientes puntos:
+
+1.  **Independencia del tipo de dato**: El tratamiento de los nulos debe ser el mismo independientemente de si el atributo es de tipo numérico, carácter o fecha.
+ 
+2.  **Representación uniforme**: El sistema debe proporcionar una forma única de representar la ausencia de información en todo el esquema lógico.
+ 
+3.  **Lógica trivalente**: El sistema debe ser capaz de gestionar comparaciones lógicas donde intervengan nulos, lo que da lugar a una lógica de tres valores: Verdadero, Falso y Desconocido (Unknown).
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_2](https://github.com/gabrilov/tai/blob/main/md/b4_2.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Concepto y Tipología de SGBD
+
+**Concepto de SGBD**
+
+Un Sistema de Gestión de Bases de Datos (SGBD) o DBMS (Database Management System) es una colección de datos interrelacionados y un conjunto de programas diseñados para acceder a esos datos de manera conveniente y eficiente. Su objetivo principal es proporcionar un entorno que sea a la vez conveniente y eficiente para que los usuarios puedan recuperar y almacenar información.
+
+Es fundamental distinguir entre **dato** e **información**, un concepto recurrente en la teoría básica:
+- **Dato**: Hechos conocidos que pueden registrarse y tienen un significado implícito (ej. un número, una imagen).
+- **Información**: Es el resultado de procesar los datos para comunicar un significado preciso y generar conocimiento.
+
+**Tendencias actuales: Bases de datos en memoria y DBaaS**
+
+**Bases de Datos en Memoria (In-Memory Database)**
+
+Aunque las fuentes no profundizan extensamente en la teoría de "In-Memory", se menciona la gestión de memoria como un componente crítico para el rendimiento (SGA y PGA en Oracle). Las bases de datos en memoria almacenan los datos principalmente en la memoria RAM en lugar de en discos duros, lo que elimina la latencia de E/S y proporciona tiempos de respuesta extremadamente rápidos.
+- Ejemplos implícitos en tecnología actual: SAP HANA, Redis (Clave-valor en memoria).
+
+**DBaaS (Database as a Service)**
+
+El modelo DBaaS permite a los usuarios acceder a una base de datos sin necesidad de configurar hardware físico o instalar software manualmente. Es una tendencia clave en la administración moderna.
+- **Características**: El proveedor gestiona la infraestructura, las actualizaciones y el mantenimiento básico.
+- **Arquitectura**: Generalmente se basa en modelos de nube donde la base de datos se ofrece como un servicio escalable bajo demanda.
+- **Tipos de usuarios**: Este modelo facilita el trabajo a los desarrolladores de aplicaciones y analistas, reduciendo la carga operativa del DBA tradicional, quien pasa a enfocarse más en la arquitectura y optimización lógica que en el mantenimiento del hardware.
+
+### Estructura física: Gestión de Tablespaces, Datafiles y Redologs
+
+**Gestión de Datafiles (Ficheros de Datos)**
+
+Los **Datafiles** son los archivos físicos del sistema operativo (normalmente con extensión `.dbf` en Oracle o archivos sin extensión en directorios específicos en PostgreSQL) que contienen los datos reales.
+- **Características**:
+- Tienen un tamaño predefinido en su creación.
+- Pueden crecer automáticamente si se configura la opción `AUTOEXTEND`.
+- Si se llenan y no pueden crecer, la base de datos dejará de aceptar inserciones.
+
+**Gestión del tamaño**
+El administrador (DBA) tiene dos opciones cuando se agota el espacio:
+1.  **Añadir un nuevo datafile** al tablespace existente (`ALTER TABLESPACE ... ADD DATAFILE`).
+2.  **Redimensionar** un datafile existente (`ALTER DATABASE DATAFILE ... RESIZE`).
+
+**Otros Ficheros Físicos Relevantes**
+
+Aunque el enunciado pregunta por los tres anteriores, para el examen es vital conocer la existencia de estos dos:
+
+1.  **Control Files (Ficheros de Control)**:
+- Son archivos binarios pequeños pero críticos.
+- Contienen la estructura física de la BD: nombre de la BD, ubicación de datafiles y redo logs, y la marca de tiempo (timestamp) de sincronización.
+- **Importante**: Sin ellos, la base de datos no puede "montarse" ni abrirse.
+
+2.  **Parameter Files (PFILE / SPFILE)**:
+- Archivos de texto o binarios (`init.ora`, `spfile.ora`) que contienen la configuración de inicio de la instancia (memoria RAM a asignar, ubicación de control files, límites de procesos).
+
+### Monitorización del rendimiento: Optimización de consultas (Query Planner), gestión de memoria y E/S
+
+**Gestión de Entrada/Salida (E/S)**
+
+La E/S de disco suele ser el principal cuello de botella en bases de datos grandes. La optimización busca reducir la E/S física o hacerla más eficiente.
+
+**Tipos de E/S y Costes**
+
+1.  **Lectura Secuencial (`seq_page_cost`)**: Leer bloques contiguos. Es rápida. Típica de escaneos completos de tabla.
+2.  **Lectura Aleatoria (`random_page_cost`)**: Leer bloques dispersos. Es lenta (en discos mecánicos) porque requiere mover el cabezal del disco. Típica de accesos por índice.
+- Nota: En discos SSD, la diferencia entre secuencial y aleatoria se reduce drásticamente, lo que permite ajustar el parámetro `random_page_cost` a valores más bajos (cercanos a 1.0) para favorecer el uso de índices.
+
+**Escritura y Procesos en Segundo Plano**
+
+Para no bloquear a los usuarios, las escrituras en la base de datos suelen ser asíncronas respecto a los archivos de datos, pero síncronas respecto al log de transacciones (para garantizar ACID).
+- **WAL / Redo Logs**: Escritura secuencial y rápida. Todo cambio se anota aquí primero.
+- **Checkpoints**: Procesos que vuelcan los "bloques sucios" (datos modificados en memoria) a los archivos de datos físicos de forma periódica.
+- **Separación de Tablespaces**: Una técnica clásica de optimización física es colocar los índices y las tablas en discos físicos diferentes (o Tablespaces distintos) para paralelizar las operaciones de lectura/escritura y evitar la contención del cabezal del disco.
+
+**Esquema de Flujo de Datos y Rendimiento**
+
+```text
+CLIENTE
+   │
+   ▼
+[ QUERY PLANNER ] ───(Utiliza)──▶ Estadísticas (ANALYZE)
+   │
+   ▼ Plan Elegido
+[ MEMORIA (Buffer Cache) ] ◀───(Lectura Rápida)─── Datos "Calientes"
+   │                                     ▲
+   │ (Fallo de Caché = E/S Física)       │
+   ▼                                     │
+[ DISCO (Datafiles) ] ───────────────────┘
+```
+
+### Tareas programadas: Actualización de estadísticas, reorganización de índices y patching
+
+**Actualización de Estadísticas (ANALYZE)**
+
+El **Planificador de Consultas (Query Planner)** basa sus decisiones en modelos matemáticos de coste. Para que estos modelos sean precisos, necesita conocer la distribución actual de los datos: cuántas filas tiene una tabla, cuántos valores distintos existen en una columna, histogramas de distribución, etc.
+
+**Importancia Crítica**:
+Si las estadísticas están desactualizadas, el optimizador puede elegir un plan de ejecución desastroso (por ejemplo, realizar un escaneo completo de tabla en lugar de usar un índice, pensando que la tabla es pequeña cuando en realidad tiene millones de registros).
+
+**Comandos y Herramientas**:
+- **Comando ANALYZE**: Es la instrucción estándar en SQL (PostgreSQL, Oracle, MariaDB) para forzar la recolección de estadísticas.
+- En PostgreSQL: `ANALYZE [VERBOSE] [tabla [(columna...)]];`. Recopila estadísticas y las almacena en el catálogo del sistema (`pg_statistic`).
+- En Oracle: `ANALYZE` recopila estadísticas sobre los objetos del esquema usados por el optimizador.
+- En MySQL/MariaDB: `ANALYZE TABLE nombre_tabla;`.
+
+**Automatización (Autovacuum)**:
+En sistemas modernos como PostgreSQL, no se suele ejecutar `ANALYZE` manualmente de forma rutinaria. Existe un proceso demonio llamado **Autovacuum** que detecta cuándo una tabla ha cambiado significativamente y lanza el análisis automáticamente.
+- **Umbrales de activación**: Se configuran mediante parámetros como `autovacuum_analyze_threshold` (número mínimo de registros modificados, por defecto 50) y `autovacuum_analyze_scale_factor` (porcentaje de la tabla modificada, por defecto 10%).
+
+**Reorganización y Mantenimiento de Índices**
+
+Los índices son estructuras (generalmente árboles B-Tree) que se desbalancean o fragmentan con las operaciones DML (`INSERT`, `UPDATE`, `DELETE`). Además, los registros borrados pueden dejar "huecos" que ocupan espacio pero no contienen información válida.
+
+**Operaciones de Mantenimiento**:
+
+1.  **Reindexación (`REINDEX`)**:
+- Reconstruye el índice desde cero. Es útil si el índice está corrupto o muy fragmentado ("bloated").
+- En PostgreSQL: `REINDEX { INDEX | TABLE | DATABASE | SYSTEM } nombre;`.
+- **Impacto**: Generalmente bloquea la escritura en la tabla durante la operación (salvo que se usen opciones `CONCURRENTLY` en versiones recientes).
+
+2.  **Compactación y Limpieza (`VACUUM`)**:
+- En PostgreSQL, el comando `VACUUM` recupera el espacio de las filas borradas (tuplas muertas) para que pueda ser reutilizado, evitando que el archivo de la base de datos crezca indefinidamente.
+- **VACUUM FULL**: Reescribe completamente el contenido de la tabla en un nuevo archivo de disco, liberando espacio al sistema operativo, pero requiere un bloqueo exclusivo.
+
+3.  **Reorganización Física (`CLUSTER`)**:
+- Reordena físicamente los datos de la tabla en el disco para que coincidan con el orden de un índice específico. Esto acelera enormemente las consultas de rangos sobre ese índice, pero el orden se pierde con futuras inserciones.
+- Comando: `CLUSTER nombre_tabla USING nombre_indice;`.
+
+**Gestión de Parches (Patching)**
+
+El patching es el proceso de aplicar actualizaciones de software al SGBD para corregir errores (bugs), vulnerabilidades de seguridad o añadir funcionalidades.
+
+**Ciclo de Vida de las Versiones**:
+- **Versiones Mayores (Major Releases)**: Introducen nuevas funcionalidades y pueden cambiar el formato de almacenamiento físico. Actualizar suele requerir un proceso de migración (dump/restore) o herramientas específicas como `pg_upgrade`.
+- Ejemplo PostgreSQL: Pasar de 9.6 a 10.
+- **Versiones Menores (Minor/Revision Releases)**: Incluyen correcciones de errores y parches de seguridad. Generalmente son compatibles a nivel binario y solo requieren reiniciar el servicio.
+- Ejemplo PostgreSQL: Pasar de 10.0 a 10.1.
+- Ejemplo MongoDB: El tercer número indica la revisión (ej. 3.2.**3**).
+
+**Estrategia de Actualización**:
+
+1.  **Entorno de Pruebas**: Nunca aplicar un parche en producción sin probarlo antes en un entorno idéntico.
+2.  **Respaldo**: Realizar un backup completo antes de aplicar cualquier parche.
+3.  **Ventana de Mantenimiento**: Planificar la parada del servicio (downtime) si el parche requiere reinicio.
+4.  **Automatización**: En sistemas Linux (RedHat/CentOS/Debian), las actualizaciones menores suelen gestionarse mediante los gestores de paquetes (`yum update`, `apt-get install`).
+
+**Tabla Resumen de Tareas de Mantenimiento**
+
+| Tarea | Frecuencia Típica | Objetivo | Impacto |
+| --- | --- | --- | --- |
+| **Actualización de Estadísticas** | Diaria / Automática | Mejorar planes de ejecución del optimizador. | Bajo (CPU/IO). |
+| **Backup (Completo/Incremental)** | Diaria / Semanal | Recuperación ante desastres (RPO). | Medio (IO de disco). |
+| **Reconstrucción de Índices** | Mensual / Bajo demanda | Desfragmentar y recuperar rendimiento. | Alto (Bloqueo de tablas). |
+| **Patching (Seguridad)** | Inmediato (Crítico) | Corregir vulnerabilidades. | Alto (Requiere reinicio). |
+
+### Ciclo de vida: Diseño, Explotación y Retirada segura
+
+**Fase de Retirada Segura (Decommissioning)**
+
+Es la fase final donde el sistema deja de prestar servicio. No se trata simplemente de "apagar el servidor", sino de garantizar el cumplimiento legal y la seguridad de los datos remanentes.
+
+**1. Migración y Archivado (ETL)**
+
+Antes de apagar, los datos útiles suelen migrarse a un nuevo sistema o a un Data Warehouse para su consulta histórica.
+- **Procesos ETL (Extract, Transform, Load)**: Se utilizan para extraer datos heterogéneos, transformarlos y cargarlos en un sistema homogéneo o de archivo.
+
+**2. Eliminación Lógica y Física**
+- **Eliminación de Instancias**: Uso de herramientas específicas para borrar limpiamente la configuración y los datos. En PostgreSQL, por ejemplo, `pg_dropcluster` elimina los archivos de datos y configuración asociados.
+- **Borrado Seguro (Sanitización)**: Si los discos físicos van a ser reutilizados o desechados, se debe asegurar que la información no sea recuperable mediante técnicas forenses (sobreescritura de datos).
+
+**3. Gestión de Dependencias**
+- **Revocación de Accesos**: Eliminar usuarios y conexiones para evitar accesos huérfanos.
+- **Documentación**: Registrar la fecha de baja y la ubicación de los archivos históricos para cumplimiento normativo (auditorías).
+
 **Fuentes:** [PostgreSQL, documentación](https://www.postgresql.org/docs/); [PostgreSQL, aislamiento de transacciones](https://www.postgresql.org/docs/current/transaction-iso.html); [SQLite, documentación](https://sqlite.org/docs.html); [MongoDB, modelado de datos](https://www.mongodb.com/docs/manual/data-modeling/); [Apache Cassandra](https://cassandra.apache.org/doc/latest/); [Neo4j, documentación](https://neo4j.com/docs/).

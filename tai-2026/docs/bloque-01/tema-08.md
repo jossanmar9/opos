@@ -170,5 +170,47 @@ La interoperabilidad se trabaja desde diseño, no al final mediante exportación
 5. ¿Interoperabilidad semántica equivale a cifrado? No, se refiere al significado.
 6. ¿Puede el técnico ignorar la firma por llevar CSV? No, debe aplicarse mecanismo y política correspondiente.
 
+## Expediente electrónico de principio a fin: diseño, control y recuperación
+
+### Modelo de datos y trazabilidad administrativa
+
+Una aplicación de tramitación no es únicamente un conjunto de formularios almacenados en una base de datos. Debe representar los elementos del procedimiento: personas interesadas y representantes, solicitudes, asientos de registro, documentos incorporados, actuaciones, informes, resoluciones y comunicaciones. Cada elemento tiene un papel distinto. El asiento de registro acredita la presentación o recepción; la solicitud expresa una pretensión; la resolución contiene la decisión administrativa; la notificación comunica el acto conforme al procedimiento aplicable. Una copia del justificante de registro no acredita necesariamente que la solicitud haya sido estimada.
+
+Para diseñar un expediente electrónico, partir de los identificadores. El expediente necesita una referencia estable; los documentos deben poder identificarse individualmente y relacionarse con el expediente correspondiente; sus metadatos describen contexto, origen y características necesarias para la gestión. Las versiones de un borrador deben distinguirse del documento definitivo. Una vez incorporado un documento firmado, no debe modificarse su contenido firmado mediante una actualización silenciosa de los bytes. Si se requiere otra actuación, debe incorporarse una nueva evidencia con la relación adecuada.
+
+La conservación implica proteger la autenticidad, integridad, disponibilidad y comprensión futura de los documentos. Guardar un fichero PDF en una carpeta compartida no es por sí solo una estrategia de conservación. Se necesitan medidas de control de acceso, identificación, respaldo, gestión de formatos, políticas de retención y procedimientos autorizados para eliminación o transferencia. En particular, el éxito de un proceso de copia no demuestra que todos los documentos sean interpretables y verificables en el futuro.
+
+### Casos de cómputo y fallos de presentación
+
+Para resolver una cuestión sobre plazos, conviene anotar primero la unidad de cómputo, el hecho que inicia el plazo y la regla de calendario aplicable. Una fecha y una hora en la pantalla tienen valor informativo, pero el sistema que soporta el procedimiento debe generar las evidencias fiables correspondientes. En una arquitectura distribuida, diferencias entre la hora del navegador, del servidor, del registro y de la plataforma de firma no deben confundirse con la fecha jurídica de presentación. La sede muestra las referencias de fecha y hora oficiales exigibles; el justificante identifica la presentación reconocida.
+
+Supón que un interesado rellena todos los campos y adjunta un archivo; al confirmar, aparece una pantalla de espera y después un error. Puede haberse producido un fallo antes del registro, después de registrar pero antes de devolver el recibo, o durante el intercambio con otro servicio. No debe indicarse automáticamente que presente de nuevo sin comprobar el estado, porque podría duplicarse la solicitud. Conviene localizar la referencia de transacción o los datos autorizados, consultar la evidencia del registro y distinguir respuesta técnica de confirmación jurídica. Si existe asiento, recuperar el justificante según procedimiento. Si no consta, informar de las vías de presentación y asistencia aplicables y escalar la incidencia.
+
+### Integración segura de documentos
+
+Al recibir un archivo a través de un formulario, el sistema debe verificar tamaño y tipo permitido, procesarlo de forma segura, aplicar los controles establecidos frente a contenido malicioso y asociarlo al expediente correcto. El nombre suministrado por el usuario no puede convertirse en una ruta arbitraria del servidor. Los controles de validación del navegador mejoran la experiencia, pero el servidor debe volver a comprobar la entrada porque una solicitud HTTP puede construirse al margen de la interfaz. Los documentos que no superen validaciones no deben aparecer como correctamente registrados si no se ha completado la actuación correspondiente.
+
+En un intercambio entre administraciones, la interoperabilidad técnica permite transportar la estructura y los documentos; la semántica exige que ambos sistemas interpreten del mismo modo códigos y campos; la organizativa determina qué órganos intervienen y con qué acuerdos, competencias y responsabilidades. El ENI ayuda a evitar integraciones ad hoc que funcionan únicamente cuando el proveedor original sigue disponible. El ENS añade los controles que protegen los activos, canales y servicios. Ambos marcos se complementan sin intercambiar sus funciones.
+
+### Supuesto de categorización y medidas
+
+Considera una aplicación que almacena solicitudes con información personal y facilita su consulta a unidades gestoras. La interrupción durante una hora puede ser tolerable si existe un procedimiento alternativo; una modificación no detectada de resoluciones puede tener un impacto mucho más elevado. El análisis se realiza por dimensiones de seguridad, no por el precio ni por el tamaño del servidor. Las medidas se seleccionan según la categoría y los niveles correspondientes, las amenazas y el contexto de uso. La declaración de aplicabilidad debe documentar la selección y la justificación cuando proceda.
+
+Para revisar las medidas del sistema, dividir la comprobación en organización, operación y protección. En la organización se estudian la política y responsabilidades. En la operación se consideran cambios, acceso, explotación, monitorización, incidentes y continuidad. En la protección se valoran equipos, instalaciones, información, comunicaciones y servicios. La comprobación no consiste en marcar todas las casillas como cumplidas sin evidencia: se requieren registros, configuraciones, pruebas y documentación verificables. Una copia de pantalla de una configuración puede ser útil, pero demuestra el estado de ese elemento en un momento determinado, no la eficacia continua de un control.
+
+| Evidencia | Pregunta de comprobación |
+|---|---|
+| Inventario de activos y responsables | ¿Quién decide y quién opera cada servicio? |
+| Registro de cambios | ¿Se aprobó y verificó la modificación? |
+| Resultado de restauración | ¿Es recuperable la información dentro de los objetivos? |
+| Registro de accesos | ¿Puede atribuirse una actuación a la identidad pertinente? |
+| Prueba de intercambio | ¿El destinatario interpreta correctamente los datos? |
+
+### Recuperación de un expediente ante un fallo
+
+Si la aplicación pierde conectividad con un servicio de firma, hay que preservar la transacción y evitar que el expediente quede incorrectamente marcado como firmado. Identificar dónde ocurrió el error: obtención de identidad, selección de certificado, generación de firma, validación, almacenamiento o registro del resultado. Una vez restablecido el servicio, se reanudará la actuación conforme a los mecanismos aprobados. No forzar en la base de datos un estado de éxito para que desaparezca una alerta.
+
+La recuperación técnica es correcta si los servicios vuelven a operar y también si la información es coherente con las evidencias jurídicas. Comprobar una muestra de expedientes, validar documentos y firmas cuando proceda, conciliar asientos con justificantes, revisar transacciones pendientes y verificar que no se han generado duplicidades. El informe de incidencia debe distinguir el impacto observado, la causa acreditada y las hipótesis aún no demostradas.
+
 **Fuentes:** [Ley 39/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565); [Ley 40/2015](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566); [RD 203/2021](https://www.boe.es/buscar/act.php?id=BOE-A-2021-5032); [RD 311/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191); [RD 4/2010](https://www.boe.es/buscar/act.php?id=BOE-A-2010-1331); [catálogo CCN-STIC 800](https://www.ccn-cert.cni.es/es/series-ccn-stic/series/800-guia-esquema-nacional-de-seguridad.html).
 

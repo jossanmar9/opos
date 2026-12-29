@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Edición ampliada de los 34 temas — 29/12/2026
+
+- 253.158 palabras (recuento de tokens de palabra de las fuentes Markdown), 643 páginas del PDF completo, 650 páginas en los cuatro PDF de bloque.
+- Casos nuevos de aplicación y selección adaptada de Gabrilov / tai con licencia MIT; atribución por tema y aviso completo.
+- Conservación del programa, índice de dos niveles, paginación, maquetación y bancos de entrenamiento. Revisión independiente de detalle pendiente.
+
 ## Primera edición generada de entrenamiento — 28/12/2026
 
 - 23 PDF (2.897 páginas), ZIP Markdown. Banco de 3.400 ítems, 136 test temáticos, 80 de bloque, 10 acumulativos, 40 casos, 20 simulacros y 34 fichas.

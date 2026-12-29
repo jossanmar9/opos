@@ -194,5 +194,196 @@ El art. 95 clasifica faltas; las muy graves previstas incluyen discriminación y
 4. ¿Qué silencio tiene el acceso a información pública? Desestimatorio.
 5. ¿Cuántos ODS hay? Diecisiete.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b1_4](https://github.com/gabrilov/tai/blob/main/md/b1_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Carrera profesional y Evaluación del desempeño
+
+**La evaluación del desempeño (Art. 20)**
+
+Es el procedimiento mediante el cual la Administración mide cómo trabajas. No es opcional: las Administraciones **deben** establecer estos sistemas.
+
+**Efectos de la evaluación (Art. 20.3, 20.4 y 20.5):**,
+
+| Ámbito afectado | Consecuencia de la evaluación |
+| --- | --- |
+| **Carrera Horizontal** | Es requisito para el ascenso de grado o categoría. |
+| **Retribuciones** | Determina la percepción de retribuciones complementarias (incentivos). |
+| **Formación** | Sirve para detectar necesidades de actualización. |
+| **Provisión de puestos** | Puntuación en concursos y continuidad en el puesto obtenido. |
+| **Cese en el puesto** | La falta de desempeño positivo puede conllevar el cese del puesto obtenido por concurso (con resolución motivada). |
+
+### Ordenación de la actividad profesional
+
+**Planificación de recursos humanos y Oferta de Empleo Público**
+
+La planificación busca la eficacia en el servicio y la eficiencia económica mediante la dimensión adecuada de los efectivos.
+
+**7.1.1 Objetivos e instrumentos (Art. 69)**
+
+Las Administraciones pueden aprobar Planes para la ordenación de sus recursos que incluyan análisis de necesidades, modificaciones de estructuras de puestos y medidas de promoción interna.
+
+**7.1.2 La Oferta de Empleo Público - OEP (Art. 70)**
+
+Este es el documento que "promete" las plazas de nuevo ingreso. Es objeto recurrente de examen por sus plazos estrictos.
+- **Publicación**: La OEP se aprueba anualmente y debe publicarse en el Diario Oficial correspondiente.
+- **Didáctica**: Si una plaza de TAI sale en la OEP de 2024, la Administración tiene hasta 2027 para finalizar el proceso selectivo (ejecución).
+
+**Estructuración del empleo público**
+
+Las Administraciones tienen potestad para estructurar sus recursos humanos según criterios de autoorganización.
+
+**7.2.1 Puestos de trabajo y RPT (Arts. 73 y 74)**
+
+Los empleados tienen derecho al desempeño de un puesto de trabajo. El instrumento técnico para ordenarlos es la **Relación de Puestos de Trabajo (RPT)**.
+- **Contenido de la RPT**: Debe incluir, al menos, la denominación de los puestos, los grupos de clasificación profesional, los cuerpos o escalas a los que están adscritos, los sistemas de provisión y las retribuciones complementarias.
+- **Publicidad**: Estos instrumentos son públicos.
+
+**7.2.2 Cuerpos, escalas y grupos de clasificación (Arts. 75 y 76)**
+
+Los funcionarios se agrupan por competencias y capacidades acreditadas en el proceso selectivo.
+
+**Esquema jerárquico de la estructuración:**
+
+```text
+Administración Pública
+│
+├── Cuerpos y Escalas (Creados por Ley)
+│   ├── Especialidades
+│   └── Otras agrupaciones
+│
+└── Grupos de Clasificación (Según titulación)
+    ├── Grupo A (Subgrupos A1 y A2)
+    ├── Grupo B
+    └── Grupo C (Subgrupos C1 y C2)
+```
+
+**7.2.3 El Artículo 76: Clasificación profesional**
+
+Este artículo es el más importante para el examen, ya que vincula cada subgrupo con una titulación específica. Aparece referenciado indirectamente en las **Preguntas 12 y 13** sobre retribuciones básicas.
+
+| Grupo / Subgrupo | Titulación exigida para el acceso | Ejemplo en informática |
+| --- | --- | --- |
+| **Grupo A (Subgrupo A1)** | Título universitario de Grado (Ingeniería/Licenciatura) | Superior de Sistemas y Tecnologías |
+| **Grupo A (Subgrupo A2)** | Título universitario de Grado (Ingeniería Técnica/Diplomatura) | Gestión de Sistemas e Informática |
+| **Grupo B** | Título de Técnico Superior (FP de Grado Superior) | (Cuerpo creado por leyes específicas) |
+| **Grupo C (Subgrupo C1)** | **Título de Bachiller o Técnico** | **Técnico Auxiliar de Informática (TAI)** |
+| **Grupo C (Subgrupo C2)** | Título de Graduado en Educación Secundaria Obligatoria | Auxiliar Administrativo |
+
+### Origen y concepto: El contrato social global para el desarrollo sostenible
+
+**Concepto de Desarrollo Sostenible**
+
+El Desarrollo Sostenible se entiende como el esfuerzo coordinado entre administraciones, empresas y ciudadanía para elevar el bienestar humano.. Su premisa fundamental es que solo mediante la protección simultánea del bienestar social y el medio ambiente se puede garantizar un crecimiento económico estable a largo plazo..
+
+Para comprender su alcance, se utiliza el concepto del **Triángulo de la Sostenibilidad**, el cual debe mantener sus tres vértices en equilibrio:.
+
+```text
+Triángulo de la Sostenibilidad
+│
+├── Dimensión Social: Bienestar de las personas y equidad..
+│
+├── Dimensión Económica: Crecimiento equilibrado y prosperidad..
+│
+└── Dimensión Medioambiental: Respeto a los límites biofísicos del planeta..
+```
+
+**El papel de la Administración Pública (Visión TAI)**
+
+Como preparador, te recuerdo que la Agenda 2030 no es solo una declaración de intenciones.. Para un Técnico Auxiliar de Informática (TAI), este "contrato social" se traduce en la obligación de diseñar sistemas de información que:.
+
+1.  **Garanticen la transparencia**: Mediante la apertura de datos que permitan monitorizar el cumplimiento de los ODS..
+
+2.  **Fomenten la eficiencia**: Optimizando el uso de recursos públicos a través de la digitalización y la Inteligencia Artificial "humanista"..
+
+3.  **Aseguren la inclusión**: Combatiendo la brecha digital para que los servicios públicos sean accesibles para todos, cumpliendo así con el principio de "no dejar a nadie atrás"..
+
+### Estructura de la Agenda 2030: Los 17 ODS y las 169 metas
+
+**Relación literal de los 17 Objetivos de Desarrollo Sostenible (ODS)**
+
+Según las fuentes oficiales, los 17 objetivos acordados para mejorar las condiciones socioeconómicas y medioambientales son:,
+- **ODS 1**: Fin de la pobreza.
+- **ODS 2**: Hambre cero.
+- **ODS 3**: Salud y bienestar.
+- **ODS 4**: Educación de calidad.
+- **ODS 5**: Igualdad de género.
+- **ODS 6**: Agua limpia y saneamiento.
+- **ODS 7**: Energía asequible y no contaminante.
+- **ODS 8**: Trabajo decente y crecimiento económico.
+- **ODS 9**: Industria, innovación e infraestructura.
+- **ODS 10**: Reducción de las desigualdades.
+- **ODS 11**: Ciudades y comunidades sostenibles.
+- **ODS 12**: Producción y consumos responsables.
+- **ODS 13**: Acción por el clima.
+- **ODS 14**: Vida submarina.
+- **ODS 15**: Vida de ecosistemas terrestres.
+- **ODS 16**: Paz, justicia e instituciones sólidas.
+- **ODS 17**: Alianzas para lograr los objetivos.
+
+### Implementación en España
+
+**Concepto y naturaleza**
+
+La EDS2030 se define como la herramienta de planificación mediante la cual el Gobierno de España establece una coordinación de medidas para alcanzar el Desarrollo Sostenible.
+- **Finalidad**: Identificar los principales desafíos del país y agrupar medidas para mejorar el bienestar social, el desarrollo económico y la sostenibilidad medioambiental.
+- **Carácter Jurídico**: A diferencia de los reglamentos o leyes, los Objetivos de Desarrollo Sostenible (ODS) en los que se basa la estrategia **no son jurídicamente obligatorios** para los Estados miembros, sino que constituyen compromisos políticos voluntarios asumidos ante la comunidad internacional.
+- **Elaboración**: Se basa en un enfoque participativo que involucra a las comunidades autónomas, entidades locales, sociedad civil, sector privado y la academia.
+
+**Estructura: Los 8 Retos País**
+
+La EDS2030 no se limita a listar los 17 ODS, sino que los aterriza en la realidad española a través de **ocho "retos-país"**. Estos retos actúan como ejes tractores que agrupan las metas y los indicadores de seguimiento.
+
+| Componente | Función en la Estrategia |
+| --- | --- |
+| **Retos País** | Los 8 grandes desafíos específicos detectados para la sociedad española. |
+| **Políticas Aceleradoras** | Medidas con capacidad de impactar simultáneamente en varios ODS para acelerar su cumplimiento. |
+| **Informes de Progreso** | Documentos de rendición de cuentas que el Gobierno publica **bianualmente** para mostrar el avance de metas e indicadores. |
+
+**Gobernanza de la implementación en España**
+
+Para asegurar que la Estrategia sea efectiva, se ha creado una estructura institucional que coordina a los diferentes actores implicados,:
+
+1.  **Comisión Delegada del Gobierno para la Agenda 2030**: Órgano de máxima jerarquía política donde se coordinan las actuaciones de todos los Ministerios.
+
+2.  **Conferencia Sectorial para la Agenda 2030**: Espacio de cooperación técnica y política entre el Estado, las Comunidades Autónomas y las Entidades Locales.
+
+3.  **Consejo de Desarrollo Sostenible**: Órgano de consulta y participación donde se coordinan las entidades sociales, sindicatos y empresas.
+
+4.  **Dirección General de Agenda 2030**: Unidad administrativa (dentro del Ministerio de Derechos Sociales) encargada de fomentar la coherencia de las actuaciones entre todos los actores públicos y privados.
+
+**El instrumento operativo: La Estrategia de Desarrollo Sostenible 2030 (EDS2030)**
+
+La implementación se materializa a través de la **Estrategia de Desarrollo Sostenible 2030 (EDS2030)**, que es la herramienta de planificación a largo plazo del Gobierno de España para coordinar las medidas necesarias para alcanzar el desarrollo sostenible.
+- **Finalidad**: Identifica los grandes desafíos del país y agrupa actuaciones para mejorar el bienestar social, el desarrollo económico y la sostenibilidad medioambiental.
+- **Estructura de Retos País**: La EDS se organiza en torno a los denominados "Retos País", que sirven para aterrizar los 17 ODS a la realidad social española.
+
+| Componente de la EDS2030 | Función |
+| --- | --- |
+| **Retos País** | Desafíos específicos de la sociedad española que agrupan metas y medidas. |
+| **Políticas Aceleradoras** | Medidas transversales con capacidad de impactar en varios ODS simultáneamente [i]. |
+| **Informes de Progreso** | Documentos de rendición de cuentas que se publican de forma **bianual**. |
+
+**Refuerzo de la gobernanza: La Orden PCI/383/2019**
+
+Esta normativa es clave para entender la operatividad técnica y política de la Agenda en España, estableciendo dos órganos fundamentales de apoyo.
+
+**3.3.1. El Grupo de Alto Nivel para la Agenda 2030**
+
+Es el órgano de máxima representación política para el seguimiento de la Agenda.
+- **Composición**: Presidido por la Vicepresidencia del Gobierno (o el titular de Exteriores en su ausencia) e integrado por ministros, secretarios de Estado, la Alta Comisionada para la Agenda 2030 y el Embajador en Misión Especial.
+- **Funciones**: Trasladar los contenidos de la Agenda a todos los departamentos e impulsar la integración de los ODS en los marcos nacionales de políticas públicas.
+- **Periodicidad**: Se reúne de forma ordinaria **dos veces al año**.
+
+**3.3.2. El Grupo de Trabajo Interministerial para la Agenda 2030**
+
+Es un foro de carácter **técnico** cuya finalidad es procurar la colaboración y coordinación entre los Ministerios implicados.
+- **Presidencia**: Corresponde a la Alta Comisionada para la Agenda 2030.
+- **Rendición de cuentas**: Debe elevar informes trimestrales a la Comisión Delegada del Gobierno para Asuntos Económicos.
+- **Personal y Gasto**: Su funcionamiento no puede suponer incremento del gasto público ni de los efectivos de personal.
+
 **Fuentes:** [TREBEP](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11719); [Ley 19/2013](https://www.boe.es/buscar/act.php?id=BOE-A-2013-12887); [Ley 53/1984](https://www.boe.es/buscar/act.php?id=BOE-A-1985-151); [RDL 42/2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24700); [RDL 6/2023](https://www.boe.es/buscar/act.php?id=BOE-A-2023-25758); [ONU, ODS](https://sdgs.un.org/goals).
 

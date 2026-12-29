@@ -221,5 +221,262 @@ Si un informe lista préstamos activos por persona, un índice parcial sobre per
 
 El historial puede conservarse con tablas temporales disponibles en algunos gestores, relaciones con intervalos de validez o eventos de negocio. Tiempo válido indica cuándo fue verdadero el hecho; tiempo de transacción cuándo lo registró el sistema. Si el préstamo de ayer se registra hoy, ambos difieren. Un modelo bitemporal permite reconstruir ambas preguntas, pero aumenta complejidad. No confundir fecha de actualización de fila con fecha efectiva de un hecho.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_1](https://github.com/gabrilov/tai/blob/main/md/b3_1.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Dominios de atributos: Concepto lógico frente a tipo de dato físico
+
+**Definición técnica de dominio**
+
+El dominio de un atributo se define como el conjunto de todos los posibles valores válidos que dicho atributo puede poseer. 
+- **Propósito**: Define los límites semánticos de los datos, asegurando que la información guardada tenga sentido dentro del contexto de la organización.
+- **Identificación**: Durante la fase de diseño conceptual, es una tarea obligatoria determinar los dominios para acotar los valores, su tamaño, el formato y las operaciones permitidas sobre ellos.
+- **Ejemplos de dominios lógicos**:
+- **Sexo**: El dominio está restringido exclusivamente a los valores {M, F}.
+- **Nota media**: El dominio es el intervalo numérico.
+- **DNI**: El conjunto de combinaciones de 8 cifras y una letra que cumplen el algoritmo de validación oficial.
+
+**Comparativa: Dominio (Lógico) vs. Tipo de dato (Físico)**
+
+La siguiente tabla compara las diferencias fundamentales:
+
+| Característica | Dominio (Concepto Lógico) | Tipo de dato (Concepto Físico) |
+| --- | --- | --- |
+| **Nivel de abstracción** | Alto (Conceptual / Vistas de usuario). | Bajo (Interno / Implementación). |
+| **Definición** | ¿Qué valores son válidos para el negocio?. | ¿Cómo se guarda el dato en el disco?. |
+| **Independencia** | Independiente del SGBD y del hardware. | Dependiente de las capacidades del SGBD (ej. MySQL, Oracle). |
+| **Ejemplo** | "Código de provincia" (debe ser un número entre 01 y 52). | `CHAR(2)` o `SMALLINT`. |
+| **Restricción** | Actúa como una regla de integridad semántica. | Actúa como una limitación de formato y almacenamiento. |
+
+### Agregación: Composición de entidades y relaciones en un nivel superior
+
+**Necesidad técnica en el modelado**
+
+El uso de la agregación se justifica principalmente bajo los siguientes supuestos técnicos:
+- **Limitaciones del modelo E/R básico**: En el modelo original de Chen, las líneas de relación solo pueden unir rectángulos (entidades). Si necesitamos que una relación (rombo) se asocie con otra entidad, debemos "envolver" esa relación previa en una caja de agregación para que el sistema la perciba como una entidad.
+- **Representación Todo/Parte**: La agregación denota relaciones de jerarquía donde una entidad actúa como el "todo" y gobierna a las entidades que actúan como "partes".
+- **Sincronización y control**: El paso de mensajes o la existencia de vínculos entre los objetos agregados permite una sincronización de sus estados.
+
+**Diferencia entre Agregación y Asociación simple**
+
+Para el examen TAI, es vital distinguir que mientras una **asociación** describe una conexión estructural bidireccional entre elementos, la **agregación** es un refinamiento de dicha asociación que añade semántica de jerarquía y gobierno.
+- **Asociación**: Indica relaciones de mandato bidireccionales y conlleva dependencia semántica.
+- **Agregación**: Es conveniente cuando el **encapsulamiento de las partes es prioritario**, permitiendo que el objeto "todo" oculte la instrumentación interna de sus "partes" al resto del sistema.
+
+**Nota para el opositor**: Recuerda que en el diagrama UML de clases, la agregación se representa con un diamante vacío en el extremo del "todo", mientras que la composición (agregación por valor) se representa con un diamante relleno.
+
+### Fundamentos matemáticos: Teoría de conjuntos y lógica de predicados
+
+**La Teoría de Conjuntos**
+
+En el modelo relacional, una **relación** (que el usuario percibe como una tabla) se define matemáticamente como un conjunto de tuplas. La aplicación de esta teoría implica varias características fundamentales en el diseño:
+- **Unicidad de los elementos**: En un conjunto no existen elementos duplicados; por tanto, en una tabla relacional no se admiten filas duplicadas. Para garantizar esto, cada tabla debe tener una **clave primaria**.
+- **Ausencia de orden**: El orden de los elementos en un conjunto es irrelevante. En consecuencia, el orden de las filas (tuplas) y de las columnas (atributos) en una tabla no tiene importancia semántica para el modelo.
+- **Operaciones de conjunto**: La manipulación de los datos se basa en operaciones matemáticas de conjuntos, como la unión, intersección y diferencia, que permiten generar nuevas relaciones a partir de las existentes.
+
+**Lógica de Predicados de Primer Orden**
+
+La lógica de predicados proporciona el lenguaje formal para describir las relaciones y para realizar consultas sobre ellas.
+- **La tupla como predicado**: Cada fila de una tabla representa una instancia de un predicado que es "verdadero" en el contexto de la base de datos. Por ejemplo, en una tabla "EMPLEADOS", una tupla `(001, 'García')` es la afirmación lógica: "Existe un empleado con código 001 y apellido García".
+- **Lenguajes de consulta**: El cálculo relacional (que dio origen a lenguajes como SQL) se basa en la lógica de predicados para extraer información de la base de datos de manera declarativa, es decir, indicando qué se desea obtener sin detallar cómo obtenerlo.
+
+**Objetivos de los fundamentos matemáticos**
+
+Codd utilizó estos cimientos para asegurar que el modelo cumpliera con objetivos críticos para la gestión profesional de la información:
+
+| Objetivo | Descripción Didáctica |
+| --- | --- |
+| **Independencia física** | El modo de almacenamiento de los datos no influye en su manipulación lógica. |
+| **Independencia lógica** | Los cambios en los objetos de la base de datos no repercuten en los programas ni en los usuarios. |
+| **Uniformidad** | Toda la estructura lógica se presenta de forma única mediante tablas, facilitando su comprensión. |
+| **Flexibilidad** | Los datos pueden presentarse a los usuarios de la forma más adecuada a sus necesidades particulares. |
+| **Sencillez** | La base matemática permite lenguajes de usuario fáciles de entender y utilizar. |
+
+**Nota para el opositor**: Es fundamental recordar para el examen que el eje del modelo relacional son las **relaciones que se dan entre los atributos**, las cuales dan origen a las tablas que forman la base de datos. Esta estructura "plana" y bidimensional es lo que permite la aplicación directa de los conceptos matemáticos de Codd.
+
+### Regla 0: Regla fundamental
+
+**Definición técnica de la Regla 0**
+
+La **Regla 0**, denominada técnicamente como la **Regla Fundamental**, establece que para que un sistema se considere un Sistema de Gestión de Bases de Datos Relacionales (SGBDR), dicho sistema debe ser capaz de gestionar sus bases de datos exclusivamente mediante sus capacidades relacionales.
+- **Alcance**: Esto implica que cualquier operación de definición, consulta o manipulación de datos debe poder realizarse sin necesidad de recurrir a características o lenguajes que no sigan el modelo relacional.
+- **Independencia**: El sistema debe garantizar que el usuario perciba y gestione la información como un conjunto de tablas relacionadas entre sí, manteniendo la abstracción respecto al almacenamiento físico.
+
+**Estructura de las Reglas de Codd (Esquema TAI)**
+
+El esquema siguiente muestra algunas de las reglas de Codd:
+
+```text
+Jerarquía de las Reglas de Codd
+│
+├── Regla 0: Regla Fundamental (Base de la calificación relacional)
+│
+├── Regla 1: Regla de la información (Datos en tablas)
+│
+├── Regla 2: Regla del acceso garantizado (Tabla + Columna + PK)
+│
+├── Regla 3: Tratamiento sistemático de valores nulos
+│
+├── Regla 4: Catálogo dinámico en línea basado en el modelo relacional
+│
+└── Regla 12: Regla de la no subversión (Integridad intocable)
+```
+
+### Regla 1: Regla de la información
+
+**Definición técnica de la regla**
+
+La Regla de la Información exige que toda la información contenida en una base de datos relacional debe representarse explícitamente en el nivel lógico y exactamente de una sola forma: mediante **valores en posiciones de columnas dentro de las filas de las tablas**.
+- **Representación explícita**: No puede haber información oculta o accesible solo a través de punteros físicos o mecanismos internos del motor que no sean visibles como datos en una tabla.
+- **Uniformidad**: Todos los datos, incluidos los metadatos (la información sobre la propia estructura de la base de datos), deben residir en tablas y ser consultables de la misma manera.
+
+**Implicaciones en el diseño de sistemas**
+
+Para el opositor a TAI, es esencial comprender que esta regla obliga a que el usuario perciba la base de datos como un conjunto de tablas bidimensionales. Esto conlleva varias consecuencias directas:
+
+1.  **Tablas como única estructura**: El eje del modelo son las relaciones (tablas) que se dan entre los atributos. No existen jerarquías de punteros, listas ligadas o redes de datos a nivel lógico.
+ 
+2.  **Acceso por contenido**: Para encontrar un dato, no se navega por una ruta física, sino que se busca por el valor del dato en una columna específica (normalmente apoyándose en la clave primaria).
+ 
+3.  **Metadatos en tablas**: La descripción de las tablas, columnas y restricciones también debe almacenarse en tablas (el Catálogo del Sistema o Diccionario de Datos), cumpliendo así con la Regla 4 de Codd.
+
+### Regla 2: Regla del acceso garantizado
+
+**Implicaciones y fundamentos técnicos**
+
+Esta regla es una extensión de la Regla 1 (Regla de la Información) y tiene consecuencias directas en la operativa del Sistema de Gestión de Bases de Datos (SGBD):
+- **Eliminación de punteros físicos**: Al nivel lógico del usuario, no es necesario conocer direcciones de memoria, punteros a disco ni posiciones físicas. [5.2 contexto]
+- **Necesidad de Clave Primaria**: Para que el acceso esté "garantizado", es obligatorio que cada tabla posea una clave primaria. Si una fila no fuera identificable unívocamente, el SGBD no podría cumplir esta regla.
+- **Relación con la Integridad de Entidad**: Esta regla justifica técnicamente la restricción de que las claves primarias no puedan ser nulas. Si se permitieran nulos en la clave principal, se perdería la capacidad de acceso garantizado a esa tupla específica.
+
+### Regla 3: Tratamiento sistemático de valores nulos
+
+**Definición y concepto de "Nulo"**
+
+Un valor nulo (**NULL**) representa una marca especial que indica la ausencia de un valor de dato para un atributo en una tupla específica. Según el modelo de Codd, el SGBD debe soportar estos valores de forma sistemática y distinguirlos claramente de otros valores convencionales.
+- **Lo que NO es un nulo**: Un valor nulo es técnicamente distinto de una cadena de caracteres vacía, de una cadena de espacios en blanco o del valor numérico cero.
+- **Significado semántico**: Un nulo puede significar dos cosas en el mundo real:
+    1.  **Información desconocida**: El dato existe pero no se conoce en el momento de la inserción (ej. el teléfono de un cliente que no lo ha facilitado).
+    2.  **Información no aplicable**: El atributo no tiene sentido para esa instancia concreta (ej. el atributo "Fecha de carnet de conducir" para un empleado que no sabe conducir).
+
+**Requisitos técnicos de la regla**
+
+Para cumplir con esta regla, el SGBDR debe garantizar los siguientes puntos:
+
+1.  **Independencia del tipo de dato**: El tratamiento de los nulos debe ser el mismo independientemente de si el atributo es de tipo numérico, carácter o fecha.
+ 
+2.  **Representación uniforme**: El sistema debe proporcionar una forma única de representar la ausencia de información en todo el esquema lógico.
+ 
+3.  **Lógica trivalente**: El sistema debe ser capaz de gestionar comparaciones lógicas donde intervengan nulos, lo que da lugar a una lógica de tres valores: Verdadero, Falso y Desconocido (Unknown).
+
+### Regla 12: Regla de la no subversión
+
+**Explicación didáctica para el opositor**
+
+Para que lo comprendas fácilmente: un SGBD relacional moderno permite interactuar con los datos mediante lenguajes de alto nivel como **SQL**, que operan sobre conjuntos de datos y respetan todas las restricciones (claves primarias, integridad referencial, etc.). Sin embargo, algunos sistemas también permiten lenguajes de bajo nivel para operaciones más directas. [6.1]
+
+La Regla 12 prohíbe taxativamente que un programador use ese lenguaje de bajo nivel para realizar cambios que el lenguaje de alto nivel no permitiría (por ejemplo, borrar un registro "padre" que tiene "hijos" ignorando la integridad referencial). [6.1, 1739]
+
+### Forma Normal de Boyce-Codd (BCFN)
+
+**Diferencias clave entre 3FN y BCFN**
+
+Para el opositor TAI, es fundamental entender que mientras la 3FN se centra en eliminar dependencias transitivas de atributos **no clave**, la BCFN exige que **absolutamente todos** los determinantes sean claves.
+
+| Característica | Tercera Forma Normal (3FN) | Forma Normal Boyce-Codd (BCFN) |
+| --- | --- | --- |
+| **Requisito Base** | Debe estar en 2FN. | Debe estar en 3FN. |
+| **Enfoque** | Atributos no primarios (no clave). | Todos los determinantes de la tabla. |
+| **Atributos Primos** | Permite que un atributo de una clave sea determinado por atributos que no son clave. | Prohíbe que cualquier atributo sea determinado por algo que no sea clave candidata. |
+| **Fortaleza** | Nivel estándar suficiente para la mayoría de BBDD. | Nivel más fuerte; toda relación en BCFN está en 3FN. |
+
+**Ejemplo didáctico de descomposición**
+
+Imagina una tabla que almacena tutorías: `(Alumno, Asignatura, Tutor)`.
+Si un Alumno puede tener varios tutores pero solo uno por asignatura, y cada tutor solo imparte una asignatura:
+- Las claves candidatas son `(Alumno, Asignatura)` y `(Alumno, Tutor)`.
+- Sin embargo, existe la dependencia `Tutor → Asignatura`.
+- Como `Tutor` no es una clave candidata por sí solo (un tutor tiene muchos alumnos), la tabla viola la BCFN.
+
+La **solución** es la descomposición sin pérdida en dos tablas:
+1.  `TUTORES (Tutor, Asignatura)` donde `Tutor` es la PK.
+2.  `ALUMNOS_TUTORES (Alumno, Tutor)` donde la combinación es la PK.
+
+### Concepto y componentes: Entidades externas, procesos, almacenes y flujos
+
+**Componentes fundamentales del DFD**
+
+Según la metodología empleada habitualmente en el examen TAI, los componentes se definen de la siguiente manera:
+
+**1. Entidades externas**
+- **Definición**: Son otros sistemas, organizaciones o personas ajenas al sistema que interactúan con él, ya sea recibiendo o aportando información.
+- **Función**: Proporcionan la conexión del sistema con el mundo exterior.
+- **Representación**: Se simbolizan mediante rectángulos o elipses, identificadas por su nombre.
+
+**2. Procesos**
+- **Definición**: Son las actividades que suponen una transformación o manipulación de los datos.
+- **Regla crítica**: Un proceso no puede ser ni fuente ni sumidero de datos; por tanto, **siempre** debe tener al menos un flujo de datos de entrada y uno de salida.
+- **Representación**: Se representan mediante rectángulos que encierran la identificación del proceso.
+
+**3. Almacenes de datos**
+- **Definición**: Depósitos de información dentro del sistema, de carácter permanente o transitorio.
+- **Vínculo con el diseño de datos**: Sirven de enlace con el modelo lógico de datos. Cada almacén principal representa un conjunto completo de entidades.
+- **Representación**: Se simbolizan mediante dos líneas paralelas con un identificador entre ellas.
+
+**4. Flujos de datos**
+- **Definición**: Representan la comunicación entre procesos, almacenes y entidades externas.
+- **Función**: Solo portan información; su paso no activa procesos.
+- **Representación**: Se simbolizan mediante flechas que indican la dirección y la identificación de la información transportada.
+
+### Descomposición en niveles: Nivel 0 (Diagrama de contexto) y niveles de expansión
+
+**Nivel 0: Diagrama de contexto**
+
+El Nivel 0 es el punto de partida del modelado y se denomina técnicamente **Diagrama de Contexto**. Representa la visión más general y abstracta de la aplicación.
+
+Sus características principales son,,:
+- **Proceso Único**: El sistema se representa como un único proceso global que engloba toda la funcionalidad.
+- **Entidades Externas**: Muestra todas las entidades ajenas al sistema con las que este interactúa (personas, departamentos u otros sistemas).
+- **Interfaces**: Define claramente el alcance o frontera del sistema a través de los flujos de datos que entran y salen hacia las entidades externas.
+- **Sin Almacenes**: Por regla general, en este nivel no se muestran los almacenes de datos, ya que estos se consideran internos al proceso único.
+
+**Niveles de expansión (Detalle progresivo)**
+
+A medida que el analista profundiza, el proceso único del Nivel 0 se desglosa en diagramas de niveles superiores y de detalle.
+- **Nivel 1 (Diagrama de nivel superior)**: Muestra los subsistemas principales en los que se divide el sistema global. Aquí ya empiezan a aparecer los almacenes de datos comunes a los subsistemas.
+- **Nivel 2 (Diagrama de detalle o expansión)**: Se crea un diagrama por cada subsistema definido en el Nivel 1, mostrando las funciones específicas que lo componen.
+- **Nivel 3**: Muestra las subfunciones asociadas a los eventos detectados en el sistema.
+- **Nivel 4**: Representa los procesos necesarios para el tratamiento de cada función elemental.
+
+### Reglas de balanceo de diagramas
+
+**Regla fundamental de conservación de flujos**
+
+Para el opositor TAI, esta es la regla de oro que suele aparecer en los casos prácticos y preguntas de test:
+
+1.  **Entradas**: Todas las entradas del proceso padre deben aparecer como entradas en el diagrama hijo (ya sea entrando a un proceso, a un almacén o a ambos).
+ 
+2.  **Salidas**: Todas las salidas del proceso padre deben generarse dentro del diagrama hijo y salir hacia los mismos destinos (entidades externas u otros procesos del nivel superior).
+
+**Excepción de refinamiento**: Es posible descomponer un flujo de datos compuesto en sus elementos individuales en el nivel inferior (por ejemplo, un flujo "Datos Cliente" en el nivel 1 puede aparecer como "DNI" y "Nombre" en el nivel 2). Esto sigue considerándose balanceado siempre que la suma de las partes equivalga al todo.
+
+**Balanceo de almacenes de datos**
+
+El tratamiento de los almacenes es un punto crítico en el balanceo y sigue reglas específicas según el nivel de abstracción:
+- **Almacenes Locales (Internos)**: Si un almacén de datos es utilizado exclusivamente por los subprocesos de una explosión, no debe figurar en el nivel superior. Aparece "por primera vez" en el nivel donde es compartido por dos o más subprocesos.
+- **Almacenes Globales (Externos)**: Si un almacén ya figuraba en el nivel superior porque era compartido con otros procesos ajenos a la explosión actual, debe aparecer obligatoriamente en el diagrama hijo para mantener la consistencia de la interfaz.
+
+**Tabla de consistencia para el examen**
+
+| Elemento en Nivel N (Padre) | Requisito en Nivel N+1 (Hijo) | Estado de Balanceo |
+| --- | --- | --- |
+| Flujo de entrada "E" | Debe entrar al menos a un subproceso del hijo. | **Correcto** |
+| Flujo de salida "S" | Debe ser generado por al menos un subproceso del hijo. | **Correcto** |
+| Almacén interno al proceso | No se muestra en Nivel N; aparece en el Nivel N+1. | **Correcto** |
+| Nueva entrada "X" no en el padre | No puede aparecer en el hijo (flujo "inventado"). | **Error** |
+| Nueva salida "Y" no en el padre | No puede aparecer en el hijo (flujo "fantasma"). | **Error** |
 
 **Fuentes:** [BOE, programa oficial](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839); [PostgreSQL: definición de datos](https://www.postgresql.org/docs/current/ddl.html); [PostgreSQL: índices](https://www.postgresql.org/docs/current/indexes.html); [PostgreSQL: tutorial](https://www.postgresql.org/docs/current/tutorial.html). Redacción y ejemplos propios.

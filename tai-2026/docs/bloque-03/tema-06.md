@@ -188,5 +188,279 @@ Gateway centraliza autenticación técnica, routing, cuotas y transformación; n
 
 La integración por archivos (CSV/XML firmado depositado en almacenamiento seguro) puede ser asíncrona por lotes, adecuada para sistemas heredados sin API en tiempo real. Debe pactar esquema, encoding, nombre, atomicidad de publicación (no leer fichero incompleto), firma/hashes, acuse, reenvíos y reconciliación. Una API no elimina necesidad de integridad de extremo a extremo. En mensajería, un offset identifica posición en partición de log según plataforma; no significa orden global de todos eventos. Para mantener orden por expediente se usa clave de partición y consumidor correspondiente sin asumir orden entre expedientes. Un consumidor que procesa en paralelo debe preservar orden de aquellos eventos que lo requieren o diseñar transiciones tolerantes.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_6](https://github.com/gabrilov/tai/blob/main/md/b3_6.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Seguridad por segmentación
+
+**Concepto y propósito fundamental**
+
+La segmentación de red es la práctica de dividir lógicamente o físicamente una red informática corporativa en varias subredes más pequeñas y aisladas, a menudo denominadas zonas o segmentos. Cada uno de estos segmentos actúa como una red reducida y autónoma, regida por sus propias reglas, listas de control de acceso (ACL) y políticas de firewall.
+
+El propósito primordial de esta división en el contexto de las arquitecturas multicapa es **limitar la propagación de las brechas de seguridad**, mitigando específicamente el denominado **movimiento lateral**. En una red plana tradicional, si un atacante compromete un nodo, tiene vía libre para infiltrarse en toda la infraestructura. Al implementar la segmentación, la brecha queda contenida dentro del segmento inicial, salvaguardando los sistemas críticos y proporcionando tiempo a los administradores para responder a la amenaza.
+
+**Tipología y tecnologías de segmentación**
+
+Dependiendo de la criticidad del sistema y la complejidad de la infraestructura, las organizaciones emplean distintos niveles y métodos de segmentación:
+- **Segmentación Física:** Consiste en mantener infraestructura, cableado, enrutadores y conmutadores totalmente dedicados y separados para diferentes áreas. Es la variante más segura, pero también la más costosa y menos escalable.
+- **Segmentación Lógica (VLAN):** Es el método más extendido. Utiliza Redes de Área Local Virtuales (VLAN) creadas mediante la configuración del software de los conmutadores (switches) sobre la misma infraestructura física. Permite crear dominios de transmisión independientes de forma flexible y económica.
+- **Microsegmentación (SDN):** Representa la evolución hacia políticas de seguridad de alta granularidad. Al apoyarse en Redes Definidas por Software (SDN), aplica controles y aislamiento a nivel de la carga de trabajo, contenedor o aplicación individual. De este modo, aunque dos máquinas virtuales operen dentro de la misma capa de aplicación o la misma VLAN, su comunicación queda restringida, anulando drásticamente el movimiento lateral.
+- **Air Gaps (Redes Aisladas):** Nivel extremo donde no existe ningún tipo de conexión física ni lógica con redes externas o internas. Se reserva para infraestructuras militares, gubernamentales o sistemas de control industrial críticos.
+
+**Beneficios operativos y de cumplimiento**
+
+Más allá de la fortificación contra amenazas activas, un esquema de segmentación bien planificado aporta ventajas operativas y regulatorias determinantes:
+- **Reducción de la superficie de ataque:** Cada segmento minimiza la cantidad de puntos finales y servicios expuestos; las vulnerabilidades de un área (por ejemplo, dispositivos IoT comprometidos) no comprometen al sistema de forma global.
+- **Cumplimiento normativo estricto:** Facilita la superación de auditorías. Normativas como PCI DSS (datos de tarjetas de pago), HIPAA (datos de salud) o RGPD imponen aislar de forma estricta los sistemas que procesan datos regulados del resto de la red corporativa general.
+- **Rendimiento y eficiencia (Optimización de red):** Al dividir los dominios, se localiza el tráfico de transmisión (broadcast), se evitan congestiones o tormentas de red y se garantiza que el ancho de banda se asigne de manera más fluida.
+- **Alineación con el Modelo Zero Trust (Confianza Cero):** La segmentación es un requisito inexcusable para establecer un marco de Confianza Cero, donde se exige que ningún tráfico, ni interno ni externo, sea considerado seguro por defecto.
+
+### WSDL: descripción del servicio
+
+**Evolución: Diferencias entre WSDL 1.1 y WSDL 2.0**
+
+La versión original WSDL 1.1 (publicada como Nota W3C en 2001) logró una adopción masiva en la industria como estándar de facto, en conjunción con SOAP. Posteriormente, el W3C estandarizó el lenguaje con la recomendación de **WSDL 2.0** en 2007, que introdujo cambios conceptuales y semánticos muy profundos respecto a su predecesor. 
+
+Además de una simplificación general y un mejor soporte para servicios web estilo REST (permitiendo el enlace con todos los métodos HTTP como GET, PUT, DELETE, y no solo POST), WSDL 2.0 modificó la nomenclatura central de la arquitectura para hacerla más intuitiva:
+
+| Característica / Elemento | WSDL 1.1 | WSDL 2.0 |
+| --- | --- | --- |
+| Colección de operaciones | `<portType>` | `<interface>` |
+| Punto de acceso de red | `<port>` | `<endpoint>` |
+| Definición de datos | `<message>` | Eliminado (uso directo de XML Schema) |
+
+A pesar de las mejoras técnicas de la versión 2.0, la versión 1.1 de WSDL sigue siendo la más extendida y soportada en los marcos de desarrollo y herramientas empresariales consolidadas.
+
+### UDDI: registro y descubrimiento de servicios
+
+**Interfaces de operación (APIs)**
+
+Para interactuar con el registro, la especificación UDDI proporciona un conjunto de llamadas a procedimientos programados como mensajes SOAP, agrupados en varias Interfaces de Programación de Aplicaciones (APIs). 
+
+Las dos interfaces primarias son:
+
+1. **Inquiry API (Interfaz de Consulta):**
+   Utilizada por los consumidores para buscar y localizar servicios. Emplea patrones de búsqueda (browse) mediante métodos como `find_business`, `find_service` o `find_tModel`; y patrones de profundización (drill-down) mediante métodos como `get_businessDetail` o `get_bindingDetail` para obtener el XML completo del registro.
+
+2. **Publishing API (Interfaz de Publicación):**
+   Utilizada por los proveedores para crear, modificar o eliminar sus entradas en el registro. Requiere autenticación e incluye métodos transaccionales como `get_authToken`, `save_business`, `save_service` y `delete_binding`.
+
+Además de estas, las versiones modernas de UDDI (v3.0) incorporan APIs avanzadas para suscripción (notificación de cambios), replicación entre nodos de directorio, transferencia de custodia y control de seguridad.
+
+### WebSockets: comunicación bidireccional y casos de uso
+
+**Comparativa con HTTP y Casos de Uso**
+
+En contraste con las llamadas REST tradicionales (basadas en técnicas de sondeo continuo o Long Polling para emular inmediatez), WebSockets reduce enormemente la latencia y el uso de ancho de banda al eliminar las cabeceras HTTP en cada mensaje enviado.
+
+| Característica | HTTP Tradicional (REST) | WebSockets |
+| --- | --- | --- |
+| Modelo de comunicación | Petición-Respuesta (Half-Duplex) | Bidireccional simultáneo (Full-Duplex) |
+| Iniciativa | Siempre iniciada por el cliente | Cliente y Servidor pueden iniciar envíos |
+| Conexión | Múltiples peticiones | Persistente sobre una única conexión TCP |
+| Sobrecarga de transporte | Alta (cabeceras repetidas) | Muy baja (tras el handshake inicial) |
+
+**Casos de uso idóneos:**
+Debido a sus características, WebSockets es la arquitectura preferida para sistemas distribuidos y aplicaciones de alta interactividad, destacando:
+- **Aplicaciones en tiempo real:** Sistemas de mensajería instantánea y salas de chat.
+- **Juegos multijugador online:** Donde la latencia mínima es un requisito crítico.
+- **Finanzas y telemetría:** Paneles de visualización (dashboards) con actualizaciones en vivo de cotizaciones bursátiles (tickers) o lectura constante de sensores IoT.
+- **Colaboración en vivo:** Herramientas de ofimática (ej. edición colaborativa de documentos) o pizarras virtuales interactivas.
+
+### XML: características, estructura y validación
+
+**Concepto y características de XML**
+
+El lenguaje XML (eXtensible Markup Language) es un metalenguaje de marcado estandarizado por el World Wide Web Consortium (W3C). Derivado del estándar SGML (Standard Generalized Markup Language), su propósito principal es definir un conjunto de reglas para la codificación de documentos en un formato que sea simultáneamente legible por humanos y procesable por máquinas.
+
+A diferencia del lenguaje HTML, que posee un conjunto predefinido de etiquetas orientadas a la presentación visual de los datos, XML es un lenguaje **extensible**. Esto significa que no tiene etiquetas predefinidas; en su lugar, proporciona los mecanismos lógicos para que los desarrolladores y las organizaciones definan sus propias etiquetas personalizadas, estructurando la información de acuerdo con las necesidades específicas de su dominio de negocio.
+
+Las características fundamentales de XML son:
+- **Estructura jerárquica:** Los datos se organizan en forma de árbol, estableciendo relaciones claras de parentesco (padre, hijo, hermano) entre los distintos nodos de información.
+- **Separación de contenido y presentación:** XML se limita estrictamente a describir la estructura y el significado semántico de los datos. La presentación visual se delega a otras tecnologías complementarias, como XSLT (eXtensible Stylesheet Language Transformations) o CSS.
+- **Interoperabilidad:** Al basarse en texto plano (generalmente codificado en UTF-8 o UTF-16), garantiza el intercambio de información entre sistemas de hardware heterogéneos, lenguajes de programación incompatibles y bases de datos distintas.
+
+**Estructura de un documento XML**
+
+La anatomía de un documento XML se compone de dos partes lógicas claramente diferenciadas: el prólogo y el cuerpo del documento (donde reside el elemento raíz).
+
+```text
+Documento XML
+├── Prólogo (Opcional pero fuertemente recomendado)
+│   └── Declaración XML (Ej: <?xml version="1.0" encoding="UTF-8"?>)
+└── Elemento Raíz (Único y obligatorio)
+    ├── Elemento Hijo 1
+    │   └── Atributo (Ej: id="001")
+    └── Elemento Hijo N
+        └── Contenido (Texto plano u otros subelementos)
+```
+
+1.  **Prólogo:** Contiene la declaración XML que indica la versión del estándar utilizado (habitualmente la 1.0) y la codificación de caracteres.
+
+2.  **Elemento raíz:** Es el nodo principal que contiene a todos los demás elementos del documento. Un documento XML válido no puede tener más de un elemento en este nivel superior.
+
+3.  **Elementos:** Son las unidades básicas de información, delimitadas por una etiqueta de apertura (`<etiqueta>`) y una etiqueta de cierre (`</etiqueta>`).
+
+4.  **Atributos:** Proporcionan metadatos o información adicional sobre un elemento. Se declaran siempre dentro de la etiqueta de apertura y su valor debe ir obligatoriamente encerrado entre comillas dobles o simples.
+
+**Reglas de sintaxis: Documento Bien Formado (Well-Formed)**
+
+Para que un procesador o analizador sintáctico (parser) pueda interpretar un documento XML, este debe cumplir rigurosamente con las reglas de sintaxis básicas. Cuando un documento cumple estas reglas, recibe la calificación técnica de **Bien Formado (Well-Formed)**.
+
+Las reglas obligatorias para que un documento esté bien formado son:
+- Debe existir un **único elemento raíz** que englobe a todos los demás.
+- Toda etiqueta de apertura debe tener su correspondiente **etiqueta de cierre**.
+- El anidamiento de las etiquetas debe ser **estricto**. Una etiqueta abierta dentro de otra debe cerrarse antes que la etiqueta contenedora (ej. `<a><b>texto</b></a>` es correcto; `<a><b>texto</a></b>` es incorrecto).
+- XML es **sensible a mayúsculas y minúsculas (case-sensitive)**. Las etiquetas `<Dato>` y `<dato>` son tratadas como elementos completamente distintos.
+- Todos los valores asignados a los atributos deben estar delimitados obligatoriamente por **comillas**.
+
+**Validación estructural: Documento Válido (Valid)**
+
+Estar "bien formado" es el requisito sintáctico básico, pero a menudo no es suficiente para garantizar la consistencia en el intercambio electrónico de datos. Un documento se considera **Válido (Valid)** cuando, además de estar "bien formado", cumple rigurosamente con una estructura semántica y gramatical predefinida en un esquema de validación externo.
+
+Existen dos mecanismos estandarizados principales para definir estas reglas de validación:
+
+1.  **DTD (Document Type Definition):** Es el método más antiguo. Utiliza una sintaxis específica (distinta a XML) para definir qué elementos son obligatorios, cuáles opcionales y el orden en que deben aparecer en el documento.
+
+2.  **XSD (XML Schema Definition):** Es el estándar moderno recomendado por el W3C. A diferencia de DTD, los esquemas XSD están escritos íntegramente en lenguaje XML y proporcionan un control exhaustivo sobre los tipos de datos (definiendo si un campo debe ser obligatoriamente un número entero, una fecha, etc.) y soportan el uso de espacios de nombres.
+
+A continuación se sistematiza una comparativa orientada al examen entre ambos mecanismos:
+
+| Característica | DTD (Document Type Definition) | XSD (XML Schema Definition) |
+| --- | --- | --- |
+| Formato y sintaxis | Sintaxis textual propia, no basada en el estándar XML. | Sintaxis estructurada basada íntegramente en lenguaje XML. |
+| Tipado de datos | Muy limitado (trata la información como texto plano). | Amplio (soporta cadenas, enteros, fechas y tipos propios). |
+| Espacios de nombres (Namespaces) | No soportado de forma nativa. | Soporte nativo para evitar colisiones de nombres. |
+| Definiciones en línea | Permite definiciones en línea dentro del documento. | No permite definiciones en línea, siempre es externo. |
+
+### JSON: sintaxis, ventajas y comparativa con XML
+
+**Concepto y origen fundamental**
+
+**JSON (JavaScript Object Notation)** es un formato de texto ligero, abierto y estándar utilizado para el intercambio de datos estructurados. Fue especificado originalmente por Douglas Crockford en el año 2001 derivándolo directamente de la sintaxis de objetos del lenguaje JavaScript.
+
+A pesar de su origen ligado a JavaScript, JSON es un formato completamente independiente de la plataforma y del lenguaje de programación. Su popularidad actual ha desplazado a XML en el ámbito del desarrollo de aplicaciones web y servicios móviles, convirtiéndose en el formato de serialización predominante y en el estándar de facto para las comunicaciones de las APIs RESTful.
+
+Su diseño persigue tres objetivos primordiales: ser fácil de leer y escribir para los seres humanos, ser fácil de analizar (parsear) y generar para las máquinas, y minimizar la sobrecarga de información (metadatos) durante la transmisión de red.
+
+**Estructura sintáctica y Tipos de Datos nativos**
+
+A diferencia de XML, que se basa en un metalenguaje de etiquetas de marcado (apertura y cierre), JSON organiza la información empleando una estructura de mapa basada exclusivamente en pares **clave-valor**. 
+
+Las reglas sintácticas estructurales son estrictas:
+- **Objetos:** Colecciones no ordenadas de pares clave-valor delimitadas por llaves `{ }`.
+- **Arrays (Listas):** Colecciones ordenadas de valores delimitadas por corchetes `[ ]`.
+- **Claves:** Deben ser obligatoriamente cadenas de texto (strings) encerradas entre comillas dobles.
+
+Una de las diferencias estructurales más importantes respecto a XML es el **tipado de datos**. Mientras que en XML toda la información contenida entre etiquetas se interpreta inicialmente como texto plano (requiriendo un esquema XSD externo para inferir tipos), JSON soporta de manera nativa los siguientes tipos de datos básicos:
+- Cadenas de texto (Strings, siempre entre comillas dobles).
+- Números (enteros y de coma flotante, sin comillas).
+- Booleanos (`true` o `false`, en minúsculas).
+- El valor nulo (`null`, en minúsculas).
+- Estructuras complejas (Objetos y Arrays anidados).
+
+```text
+Estructura representativa en JSON
+{
+  "usuario": {
+    "id": 12345,
+    "nombre": "Alice",
+    "activo": true,
+    "roles": ["admin", "editor"],
+    "ultimoAcceso": null
+  }
+}
+```
+
+**Ventajas y limitaciones arquitectónicas**
+
+El uso de JSON en arquitecturas de microservicios y sistemas distribuidos presenta importantes beneficios, pero también conlleva renunciar a ciertas características maduras del ecosistema XML.
+
+**Ventajas principales:**
+- **Eficiencia de tamaño y ancho de banda:** Al carecer de etiquetas de cierre, un documento JSON suele ser entre un 30% y un 40% más pequeño en tamaño (bytes) que su equivalente en XML, lo que reduce los tiempos de latencia y transferencia en la red.
+- **Velocidad de parseo:** El análisis sintáctico de JSON es de 2 a 6 veces más rápido en la mayoría de lenguajes de programación. Las funciones de parseo (como `JSON.parse()`) trasladan directamente el texto plano a objetos nativos en memoria, eludiendo la necesidad de construir árboles complejos como hace el modelo DOM con XML.
+- **Claridad en estructuras de colección:** Representar listas de elementos (arrays) es semánticamente más limpio en JSON mediante corchetes `[ ]`, frente a la repetición constante de nodos propia de XML.
+
+**Limitaciones operativas:**
+- **Ausencia de metadatos:** JSON no soporta el uso de atributos (a diferencia de XML, donde se pueden incluir metadatos dentro de la propia etiqueta).
+- **Carencia de comentarios:** La especificación oficial de JSON no permite la inclusión de comentarios en el código, lo que dificulta su uso estricto en ficheros de configuración documentados.
+- **Espacios de nombres (Namespaces):** JSON no dispone de soporte nativo para separar dominios y evitar colisiones de nombres, una característica crítica en la integración de grandes sistemas empresariales heterogéneos que XML sí resuelve con los Namespaces.
+
+**Comparativa técnica detallada: JSON vs XML**
+
+Para sistematizar las diferencias entre ambos lenguajes de representación, se muestra la siguiente tabla comparativa orientada al diseño y evaluación de arquitecturas web:
+
+| **Característica** | **JSON** | **XML** |
+| --- | --- | --- |
+| Estructura base | Pares clave-valor (mapas) anidados en objetos y listas. | Árbol jerárquico basado en nodos y etiquetas de marcado. |
+| Tipado de datos | Nativo (cadenas, números, booleanos, null, arrays, objetos). | Todo se interpreta inicialmente como texto plano (requiere XSD). |
+| Uso de atributos | No soporta atributos (todo es una propiedad del objeto). | Soporta atributos incrustados en las etiquetas de apertura. |
+| Listas o Arrays | Soporte nativo directo mediante el uso de corchetes de tipo `[ ]`. | Representadas mediante la iteración o repetición de elementos. |
+| Namespaces y prefijos | No dispone de soporte nativo para utilizar espacios de nombres. | Soporte nativo completo para utilizar múltiples espacios de nombres. |
+| Soporte a comentarios | No soportados de forma nativa en la especificación oficial. | Soportados de forma nativa mediante la sintaxis de tipo `<!-- -->`. |
+| Fase de procesamiento | Muy rápido, con mapeo directo a objetos en memoria. | Lento y complejo (requiere analizadores específicos como DOM o SAX). |
+| Riesgos de seguridad | Relativamente más seguro (riesgos de inyección o polución). | Históricamente vulnerable a ataques de entidades externas (XXE). |
+
+### Protocolos de mensajería asíncrona: AMQP y MQTT
+
+**Comparativa Técnica: MQTT vs AMQP**
+
+En el diseño de una arquitectura distribuida, la elección entre ambos protocolos depende estrictamente del contexto operativo y del nivel de complejidad requerido.
+
+| Característica técnica | MQTT | AMQP |
+| --- | --- | --- |
+| **Orientación principal** | Entornos IoT y dispositivos limitados | Entornos corporativos (Enterprise) e integración |
+| **Arquitectura base** | Publish/Subscribe basado en Topics | Exchanges, Queues y Bindings (enrutamiento complejo) |
+| **Concepto de Cola** | No existe concepto de cola nativa | Soporte nativo y estructurado de colas múltiples |
+| **Tamaño de cabecera** | 2 bytes (muy ligero) | 8 bytes |
+| **Niveles QoS** | 3 niveles (QoS 0, QoS 1, QoS 2) | Settle Format y Unsettle Format |
+| **Protocolo subyacente** | TCP (habitualmente) | TCP |
+
+### TCP/IP como base de la comunicación en red
+
+**Fundamentos del modelo TCP/IP**
+
+Toda la arquitectura de los servicios web y la interconexión global de sistemas distribuidos se sostiene sobre el modelo de referencia TCP/IP (Transmission Control Protocol / Internet Protocol). También conocido como Internet Protocol Suite, es un conjunto jerárquico de protocolos de comunicación estandarizados originalmente por el Departamento de Defensa de los Estados Unidos (DoD) para conectar redes dispares creando una "red de redes" robusta y tolerante a fallos.
+
+A diferencia del modelo teórico OSI, el modelo TCP/IP es una arquitectura eminentemente práctica que dicta cómo los datos deben ser empaquetados, direccionados, transmitidos, enrutados y recibidos en su destino final. Se basa en un diseño modular donde cada capa superior se apoya en los servicios que le proporciona la capa inferior, logrando una interoperabilidad total independientemente del hardware o del sistema operativo subyacente.
+
+### Seguridad en el diseño multicapa
+
+**Segmentación y aislamiento de capas como mecanismo de contención**
+
+El diseño de una arquitectura multicapa (N-Tier) y de microservicios segura se fundamenta en el principio de que ninguna capa individual ni componente es infalible. La seguridad debe concebirse de manera estratificada, asumiendo la premisa de la brecha (Assume Breach), de modo que la vulnerabilidad y posterior compromiso de un componente no resulte en el colapso de todo el ecosistema ni en la exfiltración masiva de datos.
+
+La segmentación y el aislamiento actúan como mecanismos técnicos de contención, reduciendo el radio de impacto (blast radius) de un ataque y limitando el movimiento lateral del atacante dentro de la infraestructura.
+
+**Principio de defensa en profundidad aplicado a la arquitectura**
+
+*[Mención contextual: Conforme al temario oficial del examen TAI, es importante recordar que los mecanismos de hardware y configuración de red pura orientados a la seguridad perimetral (como arquitecturas de red, cortafuegos o IDS/IPS) se desarrollan exhaustivamente en el **Bloque IV, Tema 9**. En este epígrafe nos centraremos exclusivamente en el diseño de las capas desde la perspectiva de la **arquitectura del software y de servicios**].*
+
+El principio de **Defensa en Profundidad** (Defense-in-Depth) aplicado a la arquitectura de software establece que la seguridad no debe depender de un único perímetro fortificado, sino que debe implementarse a través de una serie de capas o "anillos" concéntricos de controles de seguridad superpuestos y complementarios. 
+
+La premisa subyacente es que ninguna capa individual es infalible; asumiendo la premisa de la brecha (Assume Breach), si un atacante logra evadir o comprometer una medida de seguridad inicial, se encontrará inmediatamente con una nueva barrera técnica diseñada para frustrar, contener o retrasar su avance hacia los datos críticos.
+
+### Segmentación y aislamiento de capas como mecanismo de contención
+
+**Evolución hacia la micro-segmentación**
+
+Históricamente, la segmentación de red se limitaba a separar la zona desmilitarizada (DMZ) de la red interna mediante firewalls tradicionales, estableciendo un perímetro fuerte pero dejando el tráfico interno (Este-Oeste) en gran medida libre de inspección.
+
+En las arquitecturas modernas, impulsadas por el despliegue en la nube y el uso de contenedores, la segmentación evoluciona hacia un modelo de **micro-segmentación** de granularidad fina, implementado frecuentemente a través de una Malla de Servicios (Service Mesh) y políticas definidas por software. Este enfoque se alinea con el modelo de Confianza Cero (Zero Trust), eliminando el concepto de redes internas intrínsecamente seguras.
+
+### Validación de entradas y salidas entre capas
+
+**Validación y Sanitización de Entradas (Input Handling)**
+
+La validación de entrada asegura que los datos recibidos por una API o componente se ajustan estrictamente a los formatos, tipos y rangos esperados antes de ser procesados por la lógica de negocio. Este proceso se divide metodológicamente en dos acciones complementarias: la validación pura y la sanitización.
+- **Validación basada en Listas Permitidas (Allowlists / Whitelists):**
+    Es la regla de oro en el diseño seguro. Consiste en definir explícitamente qué datos son aceptables (por ejemplo, mediante expresiones regulares estrictas o esquemas de datos) y rechazar cualquier entrada que no coincida exactamente con ese patrón. Debe priorizarse frente a las "Listas Negras" (Blocklists / Blacklists), ya que los atacantes pueden eludir fácilmente los filtros basados en la búsqueda de payloads maliciosos conocidos.
+- **Validación de Esquema (Schema Validation):**
+    En las APIs modernas (REST, GraphQL), las pasarelas (API Gateways) y los controladores deben aplicar una validación estricta de la estructura del documento JSON o XML entrante. Esto incluye verificar los tipos de datos (entero, cadena, booleano), la longitud máxima y mínima de los campos, y la obligatoriedad de los parámetros, mitigando ataques de desbordamiento de búfer o manipulaciones lógicas.
+- **Sanitización de Datos:**
+    Mientras que la validación comprueba o rechaza, la sanitización implica la limpieza o eliminación proactiva de caracteres no deseados o potencialmente peligrosos dentro de una entrada que, por lo demás, es válida. Resulta esencial para textos libres o comentarios, donde se pueden emplear bibliotecas específicas para neutralizar fragmentos de código HTML o JavaScript inyectados por el usuario.
 
 **Fuentes:** [RFC 9110: semántica HTTP](https://www.rfc-editor.org/rfc/rfc9110); [RFC 9111: caché](https://www.rfc-editor.org/rfc/rfc9111); [RFC 9846: TLS 1.3](https://www.rfc-editor.org/info/rfc9846); [W3C SOAP 1.2](https://www.w3.org/TR/soap12-part1/); [WSDL](https://www.w3.org/TR/wsdl20/); [OpenAPI](https://spec.openapis.org/oas/); [gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/).

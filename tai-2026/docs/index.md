@@ -3,7 +3,7 @@
 Material abierto para preparar las oposiciones de Técnicos Auxiliares de Informática de la Administración del Estado (C1), adaptado al programa de ingreso libre publicado el 26 de noviembre de 2026.
 
 !!! info "Material de estudio"
-    Los cuatro bloques contienen los 34 temas desarrollados, con 387 páginas en los PDF independientes y 382 páginas en el volumen completo. Es material de preparación independiente, no oficial.
+    La edición ampliada del 29 de diciembre contiene los 34 temas desarrollados, con más de 253.000 palabras, 650 páginas en los PDF independientes y 643 páginas en el volumen completo. Es material de preparación independiente, no oficial.
 
 ## Temario de estudio
 

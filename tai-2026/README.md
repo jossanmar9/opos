@@ -14,7 +14,7 @@ Incluye lectura de los 34 temas, descargas, tests por tema y bloque, supuestos, 
 
 ## Estado del proyecto
 
-**Temario desarrollado completo: 34 de 34 temas**, 155.769 palabras en las fuentes Markdown y 387 páginas sumando las ediciones independientes de los cuatro bloques. También está disponible el [PDF unificado](pdf/TAI_Temario_Completo.pdf), de 382 páginas, con índice y numeración únicos. Disponible también la primera edición generada de entrenamiento; queda pendiente la revisión independiente.
+**Temario desarrollado completo: 34 de 34 temas**, 253.158 palabras en las fuentes Markdown y 650 páginas sumando las ediciones independientes de los cuatro bloques. También está disponible el [PDF unificado](pdf/TAI_Temario_Completo.pdf), de 643 páginas, con índice y numeración únicos. Disponible también la primera edición generada de entrenamiento; queda pendiente la revisión independiente.
 
 ## Temario
 
@@ -62,7 +62,7 @@ Para construir la web: `mkdocs build --strict`. Para generar los PDF, consulta [
 
 ## Fuentes y licencia
 
-[Fuentes, atribuciones y cambios de convocatoria](docs/fuentes.md). El contenido original se distribuye bajo [CC BY-SA 4.0](LICENSE); los materiales de terceros conservan sus licencias y avisos. No se incorporarán materiales de academias sin permiso de redistribución.
+[Fuentes, atribuciones y cambios de convocatoria](docs/fuentes.md). El contenido original se distribuye bajo [CC BY-SA 4.0](LICENSE); los materiales de terceros conservan sus licencias y avisos. La edición ampliada incorpora extractos adaptados de Gabrilov / tai autorizados bajo la [licencia MIT](LICENSE-MIT-GABRILOV.txt), con atribución por tema y aviso completo en los PDF. No se incorporarán materiales de academias sin permiso de redistribución.
 
 Material independiente, no oficial. Consulta siempre el BOE y el INAP.
 

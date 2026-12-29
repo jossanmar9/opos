@@ -160,5 +160,43 @@ Ejemplo: una política de digitalización se concreta políticamente por el Gobi
 4. ¿Qué mayoría se exige en segunda votación de investidura? Simple.
 5. ¿Quién declara el sitio? Congreso por mayoría absoluta, a propuesta exclusiva del Gobierno.
 
+## Organización del Ejecutivo y aplicación práctica del principio de competencia
+
+### Dirección política, ejecución y organización
+
+El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado, y ejerce la función ejecutiva y la potestad reglamentaria dentro del marco constitucional y legal. En el plano administrativo resulta necesario distinguir entre decidir una política, organizar los medios para ejecutarla y resolver un procedimiento individual. Un ministerio puede establecer objetivos estratégicos de transformación digital; un órgano gestor planifica proyectos y administra recursos; los equipos de sistemas implementan las actuaciones autorizadas y mantienen los servicios. Ningún objetivo estratégico atribuye por sí solo facultades jurídicas a cualquier empleado.
+
+El presidente ejerce funciones de dirección y coordinación del Gobierno sin que desaparezca la responsabilidad de los demás miembros en su propia gestión. El Consejo de Ministros es el órgano colegiado del Gobierno. Las comisiones delegadas permiten coordinar materias que afectan a distintos departamentos en los términos de su regulación. Un ministerio no debe confundirse con un departamento universitario ni con cualquier organismo dependiente que preste servicios: su posición institucional y competencias derivan de las normas de organización.
+
+Una orden de servicio que encarga a un equipo revisar el inventario informático no equivale a un reglamento general que imponga obligaciones a toda la ciudadanía. Para clasificar la disposición, hay que examinar su contenido y rango, el órgano que la aprueba y la habilitación jurídica. El nombre del archivo o el hecho de que esté firmado electrónicamente no resuelve esas cuestiones.
+
+### Control político y control jurídico: dos funciones diferentes
+
+El control de las Cortes sobre el Gobierno permite exigir explicaciones públicas sobre la dirección política y su gestión. Los mecanismos de información parlamentaria, las preguntas y las interpelaciones favorecen esa rendición de cuentas. La responsabilidad política ante el Congreso se articula, entre otros mecanismos, mediante la cuestión de confianza y la moción de censura. El control judicial y la revisión constitucional cumplen una función distinta: valorar la conformidad de las actuaciones y normas con el ordenamiento dentro del ámbito correspondiente.
+
+Supón que el Gobierno presenta una cuestión de confianza vinculada a un programa. La iniciativa pertenece al presidente, previa deliberación del Consejo de Ministros, y la decisión corresponde al Congreso. En una moción de censura la iniciativa parlamentaria debe incorporar un candidato alternativo. Estas reglas explican el carácter constructivo de la censura: no se limita a provocar el cese, sino que ofrece una alternativa de gobierno. El estudio debe asociar el sujeto que inicia el mecanismo, la cámara que decide, la mayoría exigida y el efecto de la votación.
+
+La investidura constituye otro procedimiento, con sus propias rondas y mayorías. No se debe trasladar a una cuestión de confianza el requisito de mayoría absoluta de una primera votación de investidura, ni aplicar a una moción de censura el cálculo de una mayoría simple. La abstención puede incidir de manera diferente en una votación cuyo umbral depende del número total de miembros y en otra en la que se comparan votos afirmativos y negativos.
+
+### Ejercicio de delimitación de funciones durante una crisis
+
+Un incidente informático interrumpe varios servicios públicos. La unidad de soporte debe comunicar la situación, identificar los servicios afectados, conservar evidencias, ejecutar los procedimientos de recuperación autorizados y documentar el restablecimiento. Las decisiones políticas y las medidas jurídicas que afecten a los derechos de la ciudadanía corresponden a los órganos competentes. Una incidencia técnica grave no implica automáticamente que se haya declarado alguno de los estados del artículo 116 de la Constitución.
+
+El análisis inicial de continuidad debe establecer qué funciones pueden mantenerse mediante procedimientos alternativos previamente aprobados, qué sistemas tienen prioridad de recuperación y qué comunicaciones deben dirigirse a usuarios y responsables. La disponibilidad de un servicio afecta a la capacidad de la Administración para desarrollar su actividad, pero no modifica por sí misma la titularidad constitucional de las potestades públicas. El técnico no puede declarar un estado excepcional, suspender derechos o ampliar plazos administrativos por su propia iniciativa.
+
+### Directrices, informes y documentación de decisiones
+
+Una decisión administrativa correctamente documentada debe permitir identificar el responsable, el fundamento de la actuación, la fecha, los medios utilizados y, cuando corresponda, la versión del procedimiento aplicado. En el diseño del sistema de información, la segregación de funciones evita que quien solicita un cambio que afecta a datos o permisos pueda aprobarlo y ejecutarlo sin supervisión. Un perfil de administrador técnico no equivale a una autorización general para tomar decisiones sobre el contenido de los expedientes.
+
+| Actuación | Tipo de responsabilidad |
+|---|---|
+| Definir prioridades estratégicas | Dirección política y planificación de órganos competentes |
+| Aprobar una disposición general | Competencia normativa y procedimiento aplicable |
+| Dar respuesta a una pregunta parlamentaria | Control político e información institucional |
+| Resolver una impugnación judicial | Función jurisdiccional |
+| Aplicar una configuración autorizada | Ejecución técnica con registro y controles |
+
+Un supuesto de examen puede presentar actuaciones mezcladas. La forma correcta de resolverlo es identificar cuál pertenece al Gobierno, cuál a la Administración ordinaria, cuál al órgano legislativo y cuál al órgano de control. Esta separación es especialmente importante en servicios digitales, donde las decisiones jurídicas y la ejecución informática aparecen integradas en una misma aplicación.
+
 **Fuentes:** [CE, arts. 97-116](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229); [Ley 50/1997 del Gobierno](https://www.boe.es/buscar/act.php?id=BOE-A-1997-25336); [Ley 40/2015 de Régimen Jurídico del Sector Público](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10566).
 

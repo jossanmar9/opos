@@ -243,4 +243,177 @@ Si cada registro mide 256 B, 250.000 registros ocupan 64.000.000 B, unos 61,04 M
 9. ¿Un CSV con comas dentro de campo necesita parser adecuado? Sí.
 10. ¿Cómo se calcula dirección de registro fijo? Cabecera + índice base cero × tamaño, si la organización lo permite.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b2_3](https://github.com/gabrilov/tai/blob/main/md/b2_3.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Especificación de TAD: sintaxis y semántica
+
+**Clasificación de las operaciones en la especificación**
+
+Para estructurar correctamente la semántica, es fundamental clasificar las operaciones según su efecto sobre el TAD. Esta clasificación suele ser objeto de preguntas teóricas en el examen:
+
+| Tipo de Operación | Descripción | Ejemplos (TAD Pila) |
+| --- | --- | --- |
+| **Constructoras (Generadoras)** | Crean nuevos ejemplares del tipo. Algunas son "primitivas" (crean desde cero) y otras añaden información. | `crearPila`, `apilar` |
+| **Modificadoras (Transformadoras)** | Alteran el estado de un objeto existente. En enfoques puramente funcionales, devuelven una nueva instancia modificada. | `desapilar`, `limpiar` |
+| **Observadoras (Analizadoras)** | Consultan el estado del objeto sin modificarlo. Devuelven valores de tipos básicos o auxiliares. | `cima`, `esVacía`, `altura` |
+| **Destructoras** | Liberan los recursos asociados al objeto (típico en lenguajes como C++). | `destruir`, `liberar` |
+| **Iteradores** | Permiten recorrer secuencialmente los elementos de una colección sin revelar su estructura interna. | `iniciarIterador`, `siguiente` |
+
+### Algoritmos eficientes: KMP, Boyer-Moore y Rabin-Karp
+
+**Algoritmo Boyer-Moore (BM)**
+
+El algoritmo de Boyer-Moore es considerado uno de los más rápidos en la práctica y es el estándar en muchos sistemas. Introduce un cambio de paradigma: **compara el patrón con el texto de derecha a izquierda** (del final al principio del patrón).
+- **Estrategias de Desplazamiento**:
+    Utiliza dos heurísticas para maximizar el salto cuando ocurre un fallo:
+    1.  **Regla del Carácter Incorrecto (Bad Character)**: Si se encuentra una discrepancia con un carácter del texto que **no existe** en el patrón, el patrón completo se puede deslizar más allá de esa posición, saltando m caracteres de golpe. Si el carácter existe, se alinea la ocurrencia más a la derecha del carácter en el patrón con el del texto.
+    2.  **Regla del Sufijo Bueno**: Utiliza la estructura repetitiva dentro del patrón (similar a KMP pero aplicada desde el final).
+- **Eficiencia**:
+- **Mejor Caso**: Es **O(n/m)**. Cuanto más largo es el patrón, más rápido es el algoritmo porque los saltos son mayores.
+- **Peor Caso**: Teóricamente puede ser O(n · m) si no se implementan ambas reglas, aunque en variantes optimizadas es lineal.
+- **Variantes**:
+- **Boyer-Moore-Horspool (BMH)**: Una simplificación popular que solo usa la regla del carácter incorrecto. Es muy rápida en la práctica y fácil de implementar.
+- **Boyer-Moore-Sunday (BMS)**: Mira el carácter situado después de la posición actual del patrón para decidir el salto.
+
+### Algoritmos de procesamiento de cadenas
+
+**Autómatas finitos para reconocimiento de patrones**
+
+Los autómatas finitos constituyen una abstracción matemática fundamental para el modelado y reconocimiento de lenguajes y patrones. En el contexto de la búsqueda de texto, un autómata funciona como una máquina que procesa una cadena de entrada (el texto) carácter por carácter, cambiando de estado según una función de transición predefinida. Si la máquina alcanza un estado designado como "final" o de "aceptación", se concluye que el patrón ha sido reconocido.
+
+Esta técnica es la base tecnológica de las implementaciones de expresiones regulares en lenguajes de programación modernos y herramientas léxicas como `lex` o `flex`.
+
+### Formatos de datos estructurados
+
+**JSON: sintaxis, tipos de datos y casos de uso**
+
+El formato **JSON** (JavaScript Object Notation) se ha consolidado como el estándar de facto para el intercambio de datos en la web moderna, desplazando a XML en la mayoría de las arquitecturas de servicios debido a su ligereza y simplicidad. Aunque deriva de la sintaxis de objetos de JavaScript, es un formato de texto independiente del lenguaje, soportado nativamente por la inmensa mayoría de los entornos de programación actuales.
+
+Para el opositor, es fundamental dominar no solo su definición, sino las reglas estrictas de su sintaxis (frecuente objeto de preguntas de corrección de código) y sus limitaciones respecto a otros formatos como YAML o XML.
+
+**Formatos binarios estructurados: Protocol Buffers y MessagePack**
+
+En el contexto de los sistemas distribuidos y el intercambio de datos, los formatos de texto como JSON y XML han sido tradicionalmente dominantes por su legibilidad humana. Sin embargo, en escenarios de alto rendimiento, microservicios o ancho de banda limitado, su "verbosidad" (repetición de etiquetas, codificación de números como texto) introduce una sobrecarga inaceptable.
+
+Aquí entran en juego los **formatos binarios estructurados**. Estos formatos representan la información aproximándose más a cómo se dispone en la memoria de un ordenador, eliminando la necesidad de costosos parsing de texto y reduciendo drásticamente el tamaño del mensaje.
+
+Analizaremos los dos exponentes más relevantes para el examen: **Protocol Buffers** (enfoque basado en esquema) y **MessagePack** (enfoque autodescriptivo).
+
+### JSON: sintaxis, tipos de datos y casos de uso
+
+**Casos de uso principales**
+
+El diseño de JSON prioriza la eficiencia en la transmisión y el análisis por máquina, lo que define sus usos principales:
+
+1.  **APIs Web y Servicios REST**: Es el formato estándar para el cuerpo de las peticiones y respuestas en arquitecturas RESTful debido a su bajo peso (menor consumo de ancho de banda que XML) y fácil procesamiento.
+2.  **Intercambio Cliente-Servidor**: Las aplicaciones web (especialmente las SPA y móviles) utilizan JSON para recibir datos del servidor y renderizarlos, aprovechando la función nativa `JSON.parse()` de JavaScript.
+3.  **Bases de Datos NoSQL**: Sistemas como MongoDB o Amazon DocumentDB utilizan formatos derivados de JSON (como BSON) o almacenan documentos JSON directamente, permitiendo esquemas flexibles y semiestructurados.
+4.  **Configuración de Sistemas**: Aunque YAML es más legible para humanos, muchas herramientas (como `package.json` en Node.js) utilizan JSON para archivos de configuración debido a su universalidad y falta de ambigüedad.
+
+### YAML: características y aplicaciones
+
+**Aplicaciones y Casos de Uso**
+
+Debido a su legibilidad y soporte de estructuras complejas, YAML se ha convertido en el estándar de facto en varios dominios de la administración de sistemas y el desarrollo moderno:
+
+1.  **Archivos de Configuración**:
+- Es el uso más extendido debido a la facilidad para editar a mano y añadir comentarios explicativos.
+- Ejemplos: Configuración de aplicaciones, linters, y herramientas de desarrollo.
+
+2.  **Infraestructura como Código (IaC)**:
+- **AWS CloudFormation**: Utiliza plantillas YAML (o JSON) para aprovisionar recursos en la nube de forma automatizada.
+- **Ansible**: Sus playbooks para la automatización de tareas y gestión de configuración están escritos en YAML.
+- **Kubernetes**: Los manifiestos para despliegue de pods, servicios y despliegues se definen en YAML.
+
+3.  **Pipelines de CI/CD (Integración y Despliegue Continuo)**:
+- Herramientas como GitLab CI/CD definen los pasos de construcción, testeo y despliegue mediante un archivo `.gitlab-ci.yml`.
+- GitHub Actions y Azure DevOps pipelines también utilizan este formato.
+
+4.  **Intercambio de datos y persistencia de objetos**:
+- Se utiliza para serializar objetos y estados de aplicaciones debido a su capacidad para representar grafos de objetos mediante anclas y referencias.
+- Uso en registros (logs) estructurados o auditoría de datos.
+
+5.  **Metadatos y Cabeceras**:
+- Muy común en generadores de sitios estáticos (como Jekyll o Hugo) para definir metadatos en la cabecera de archivos Markdown (conocido como Front Matter).
+- Proyectos científicos como iSamples utilizan esquemas YAML para documentar muestras materiales de múltiples dominios.
+
+### Algoritmos de compresión: Huffman, LZW y deflate
+
+**LZW (Lempel-Ziv-Welch)**
+
+El algoritmo LZW es un método **basado en diccionario** (dictionary-based), publicado por Terry Welch en 1984 como una mejora de los algoritmos LZ78 de Abraham Lempel y Jacob Ziv.
+- **Funcionamiento:** A diferencia de Huffman, no analiza frecuencias estadísticas. En su lugar, construye dinámicamente un diccionario de cadenas de datos que aparecen repetidamente en el flujo de entrada. Reemplaza estas secuencias repetidas con un único código de referencia al diccionario.
+- **Características:**
+- No requiere almacenar el diccionario en el archivo comprimido; el descodificador puede reconstruirlo sobre la marcha mientras lee los datos.
+- Es muy eficaz para datos con patrones repetitivos claros, como gráficos con áreas de color sólido o texto.
+- **Uso:** Es el algoritmo central del formato de imagen **GIF** y se utiliza opcionalmente en formatos **TIFF** y **PDF**.
+
+### Formatos de archivo comprimido: ZIP, RAR, TAR y 7z
+
+**RAR (Roshal Archive)**
+
+Es un formato propietario desarrollado por Eugene Roshal, conocido por su alta eficiencia en la compresión, especialmente en modo "sólido".
+- **Identificación:**
+- Versiones antiguas (RAR4): Comienzan con `R a r ! 1A 07 00`.
+- Versiones modernas (RAR5): Comienzan con `R a r ! 1A 07 01 00`.
+- **Características Técnicas:**
+- **Compresión Sólida:** Trata múltiples archivos como un flujo de datos continuo. Esto mejora significativamente la tasa de compresión cuando se archivan muchos archivos pequeños o similares, ya que el diccionario de compresión se comparte entre ellos.
+- **Soporte:** Herramientas de código abierto como 7-Zip soportan la descompresión de RAR, pero la creación de archivos RAR suele requerir software propietario debido a restricciones de licencia.
+
+### Formatos ejecutables y de sistema
+
+Este epígrafe marca la transición conceptual desde los ficheros que contienen datos (pasivos) hacia los ficheros que realizan acciones (activos). Un fichero ejecutable no es una simple secuencia de información, sino un contenedor complejo que alberga instrucciones de código máquina específicas para una arquitectura de CPU, junto con los mapas de memoria y recursos necesarios para que el Sistema Operativo pueda cargar el programa en la memoria RAM (proceso de loading) e iniciar su ejecución. El estudio de estos formatos es esencial para comprender la interoperabilidad (o la falta de ella) entre distintos sistemas operativos: un binario compilado para Windows no funciona nativamente en Linux no solo por las instrucciones del procesador, sino porque la estructura interna del fichero que le dice al sistema "cómo arrancar" es incompatible.
+
+El bloque analiza la jerarquía del software en tres niveles de abstracción: el programa principal, las partes compartidas que utiliza y el envoltorio necesario para su distribución. La siguiente tabla sintetiza estos tres componentes que se desarrollarán en los subapartados:
+
+| Componente de Software | Función en el Sistema | Estándar por Sistema Operativo |
+| --- | --- | --- |
+| **Fichero Ejecutable** (5.7.1) | **Punto de Entrada.** Contiene el código principal y define el punto de inicio (entry point) del proceso. Gestiona la memoria inicial del programa. | **Windows:** PE (Portable Executable, .exe) <br> **Linux/Unix:** ELF (Executable and Linkable Format) <br> **macOS:** Mach-O |
+| **Biblioteca Dinámica** (5.7.2) | **Modularidad.** Código compilado que no se ejecuta por sí solo, sino que es invocado por un ejecutable. Permite compartir funciones comunes entre varios programas para ahorrar memoria RAM. | **Windows:** DLL (Dynamic Link Library) <br> **Linux:** .so (Shared Object) <br> **macOS:** .dylib |
+| **Paquete de Distribución** (5.7.3) | **Despliegue.** Un archivo "contenedor" que agrupa executables, bibliotecas, configuración y metadatos de dependencias para facilitar la instalación y desinstalación limpia. | **Debian/Ubuntu:** DEB <br> **RedHat/Suse:** RPM <br><br> **Windows:** MSI / APPX |
+
+A través de este apartado se profundizará en conceptos críticos de la ingeniería de sistemas, como el **enlazado dinámico** (dynamic linking), que permite actualizar una biblioteca sin recompilar el programa que la usa, y la gestión de dependencias, que resuelven los gestores de paquetes para evitar conflictos entre versiones de librerías.
+
+### Bibliotecas dinámicas: DLL, SO y DYLIB
+
+**macOS: DYLIB**
+
+En el sistema operativo macOS (y derivados como iOS), las bibliotecas dinámicas utilizan el formato **Mach-O** y suelen tener la extensión `.dylib`.
+- **Estructura:** Al igual que los ejecutables Mach-O, utilizan una cabecera seguida de comandos de carga.
+- **Comandos de Carga:** Utilizan comandos específicos como `LC_LOAD_DYLIB` para indicar al cargador del kernel qué bibliotecas deben cargarse en memoria para satisfacer las dependencias del ejecutable.
+- **Fat Binaries:** Las `.dylib` pueden ser "Fat Binaries" (o binarios universales), conteniendo código para múltiples arquitecturas (ej. Intel y Apple Silicon) en un solo archivo, facilitando la distribución.
+
+### Formatos de paquetes: DEB, RPM e instaladores
+
+**Instaladores y Archivos Autoextraíbles (SFX)**
+
+Fuera de los gestores de paquetes nativos, el software puede distribuirse mediante ejecutables que contienen tanto el código del instalador como los datos comprimidos.
+- **Módulos SFX (Self-Extracting):** Son archivos comprimidos (como ZIP o 7z) concatenados con un pequeño módulo ejecutable (stub). Al ejecutarse, el módulo descomprime el contenido automáticamente sin necesitar software adicional.
+- Ejemplo: Un archivo 7z puede convertirse en un ejecutable (`.exe` en Windows o binario en Linux) añadiendo un módulo SFX (`7zS.sfx`) al principio del archivo.
+- **Instaladores Scriptados:**
+- **Windows:** Herramientas como **NSIS** (Nullsoft Scriptable Install System) generan un único `.exe` que gestiona la interfaz de instalación, el registro de Windows y la extracción de archivos.
+- **Linux (Shell Scripts):** Es común distribuir software genérico (drivers, juegos) como un script de shell (`.sh` o `.run`) que lleva adherido un bloque de datos binarios comprimidos. El script extrae los datos y ejecuta el instalador.
+
+### Extensiones de fichero y tipos MIME
+
+**Tabla de Correspondencias Comunes**
+
+Aunque no existe una relación biunívoca estricta, las extensiones suelen mapearse a tipos MIME específicos en la configuración de servidores web (como Apache o Nginx) y navegadores.
+
+| Formato | Extensión Típica | Tipo MIME (IANA/Estándar) |
+| --- | --- | --- |
+| **Texto Plano** | `.txt` | `text/plain` |
+| **HTML** | `.html`, `.htm` | `text/html` |
+| **JPEG Imagen** | `.jpg`, `.jpeg` | `image/jpeg` |
+| **Portable Document Format** | `.pdf` | `application/pdf` |
+| **JSON** | `.json` | `application/json` |
+| **Binario Genérico** | `.bin`, `.exe` | `application/octet-stream` |
+| **Formulario Web (Upload)** | N/A | `multipart/form-data` |
+| **Android Package** | `.apk` | `application/vnd.android.package-archive` |
+| **OpenDocument Spreadsheet** | `.ods` | `application/vnd.oasis.opendocument.spreadsheet` |
+
 **Fuentes:** [NIST, Dictionary of Algorithms and Data Structures](https://xlinux.nist.gov/dads/); [Python, estructuras de datos](https://docs.python.org/3/tutorial/datastructures.html); [IETF, JSON RFC 8259](https://www.rfc-editor.org/rfc/rfc8259); [IETF, CSV RFC 4180](https://www.rfc-editor.org/rfc/rfc4180); [W3C, XML](https://www.w3.org/TR/xml/).

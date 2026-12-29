@@ -107,4 +107,320 @@ La prueba de seguridad debe realizarse con autorización, alcance, horarios, cri
 
 **Autoevaluación razonada:** firewall con estado sigue flujos; una VLAN necesita controles L3; IDS detecta e IPS puede bloquear; NAT no autentica; AH no cifra; ESP puede cifrar; IKEv2 negocia SA; L2TP no aporta por sí solo confidencialidad; VPN split tunnel necesita políticas; MFA no reemplaza permisos; EDR no sustituye copia; WAF no corrige autorización rota en aplicación; DRP exige pruebas reales.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_4](https://github.com/gabrilov/tai/blob/main/md/b4_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Principios básicos de seguridad
+
+**La Tríada de la Seguridad (CID)**
+
+Estos tres principios constituyen la base sobre la que se construyen todas las políticas y mecanismos de seguridad de la red.
+
+| Principio | Definición Técnica | Amenaza Típica | Mecanismo de Defensa |
+| --- | --- | --- | --- |
+| **Confidencialidad** | Garantía de que la información es accesible **únicamente** para aquellas personas o entidades autorizadas. Previene la divulgación no autorizada. | **Sniffing** (Intercepción), Ingeniería social, Robo de credenciales. | Cifrado (SSL/TLS, IPSec), Listas de Control de Acceso (ACL), Autenticación. |
+| **Integridad** | Garantía de que la información y sus métodos de proceso son exactos y completos, y que no han sido modificados indebidamente (ni accidental ni maliciosamente). | **Spoofing**, Inyección de código (SQLi), Malware, Modificación de datos en tránsito. | Funciones **Hash**, Firmas digitales, Sumas de verificación (Checksums). |
+| **Disponibilidad** | Garantía de que los usuarios autorizados tienen acceso a la información y a los recursos cuando lo requieren. | **DoS/DDoS** (Denegación de Servicio), Ransomware, Fallos de hardware/energía. | Redundancia (RAID, Clustering), Copias de seguridad (Backups), SAIs, Balanceo de carga. |
+
+**Conceptos complementarios:**
+Además de la tríada clásica, la normativa actual (como el ENS y estándares ISO/IEC) añade:
+- **Autenticidad:** Garantía de que el emisor de una información o quien accede a un sistema es quien dice ser.
+- **No repudio:** Garantía de que una entidad no puede negar la autoría de una acción o el envío de un mensaje (vinculada a la firma electrónica).
+
+**Conceptos de Gestión de Riesgos**
+
+Para implementar la seguridad, es necesario entender la terminología de gestión de riesgos, frecuentemente preguntada de forma literal en los exámenes:
+
+```text
+Relación entre conceptos de riesgo
+│
+├── Activo (Asset)
+│   └── Componente del sistema con valor para la organización (Datos, Hardware, Software).
+│
+├── Amenaza (Threat)
+│   └── Causa potencial (evento) que puede dañar un sistema.
+│   └── Ejemplo: Un virus, un incendio, un hacker.
+│
+├── Vulnerabilidad (Vulnerability)
+│   └── Debilidad o fallo en el sistema que puede ser explotada por una amenaza.
+│   └── Ejemplo: Un puerto abierto, un parche no instalado, una contraseña débil.
+│
+├── Impacto
+│   └── Consecuencia de la materialización de una amenaza sobre un activo.
+│
+└── Riesgo
+    └── Probabilidad de que una amenaza explote una vulnerabilidad causando un impacto.
+    └── Fórmula teórica: Riesgo = Probabilidad × Impacto.
+```
+
+### Segmentación y aislamiento de tráfico
+
+**Niveles de segmentación: Macro y Microsegmentación**
+
+En las arquitecturas de red actuales, especialmente bajo modelos de **Redes Definidas por Software (SDN)** y **SD-Access**, se distingue claramente entre dos niveles de aislamiento:
+
+**1. Macro-segmentación (Aislamiento de Red Virtual - VN)**
+Es el aislamiento de primer nivel que asegura **comunicación cero** entre grandes grupos de usuarios o dispositivos. Se basa en la creación de **Redes Virtuales (VN)** o instancias de enrutamiento separadas (VRF).
+- **Funcionamiento:** Cada VN mantiene su propia tabla de enrutamiento y reenvío independiente. El tráfico de una VN (ej. "IoT") está totalmente aislado del tráfico de otra (ej. "Corporativa"), como si fueran barcos cruzándose en la noche, sin visibilidad mutua a menos que atraviesen un firewall perimetral.
+- **Tecnología subyacente:** Tradicionalmente se implementa mediante **VRF-Lite** o **MPLS L3VPN**, y más recientemente mediante **LISP/VXLAN** en tejidos SD-Access.
+
+**2. Micro-segmentación (Control basado en grupos)**
+Es una práctica de diseño de seguridad donde una red interna se divide en segmentos muy pequeños (incluso a nivel de carga de trabajo individual) para controlar el tráfico "Este-Oeste" (lateral) dentro de una misma zona o VLAN.
+- **Objetivo:** Limitar el rango de daños en caso de una brecha. Si un atacante compromete un equipo, la microsegmentación impide que se mueva lateralmente a otros equipos del mismo segmento.
+- **Implementación (SGT):** Cisco implementa esto mediante **Etiquetas de Grupo Escalables (SGT - Security Group Tags)**. En lugar de usar direcciones IP (que pueden cambiar), se asigna una etiqueta al usuario/dispositivo tras la autenticación (ej. "Cámaras", "Empleados"). Las políticas de acceso se definen en base a estas etiquetas (ej. "Cámaras no pueden hablar con Empleados") independientemente de su IP o VLAN.
+
+**Zonas de seguridad y VRF**
+
+El concepto de **Zona de Seguridad** agrupa segmentos de red con clasificaciones de seguridad similares. Las reglas de transmisión de datos y la fuerza de los controles de cifrado se determinan por la categorización de seguridad del sistema.
+
+**VRF (Virtual Routing and Forwarding):**
+Es la tecnología clave para la segmentación a nivel de Capa 3 (Red). Permite que múltiples instancias de una tabla de enrutamiento coexistan en el mismo router al mismo tiempo.
+- **Uso:** Es fundamental para crear redes privadas virtuales (VPN) de nivel 3, separando completamente el tráfico de distintos departamentos o clientes sobre la misma infraestructura física.
+- **Ventaja:** Permite superposición de direcciones IP (dos departamentos pueden usar la misma subred `192.168.1.0/24` sin conflicto, ya que viven en tablas de rutas distintas).
+
+**Técnicas de aislamiento en Capa 2 (VLANs Privadas)**
+
+Además de las VLAN estándar, existen mecanismos para forzar el aislamiento de dispositivos dentro de la misma subred IP:
+- **Private VLANs (PVLAN):** Dividen una VLAN primaria en sub-VLANs secundarias para aislar puertos:
+- **Promiscuo:** Puede hablar con todos (ej. Gateway).
+- **Aislado (Isolated):** Solo puede hablar con el puerto promiscuo, no con otros hosts de la misma VLAN.
+- **Comunidad:** Pueden hablar entre ellos y con el promiscuo.
+- **Protección de Puertos (Port Security):** Limita qué direcciones MAC pueden conectarse a un puerto, evitando que usuarios no autorizados conecten switches no gestionados o dispositivos ajenos.
+
+### Seguridad en redes inalámbricas (WPA3, 802.1X)
+
+**Evolución hacia WPA3 (Wi-Fi Protected Access 3)**
+
+WPA3 es la tercera iteración del estándar de seguridad certificado por la Wi-Fi Alliance, diseñado para reemplazar a WPA2 y mitigar sus vulnerabilidades conocidas (como los ataques de diccionario offline contra el Handshake de 4 vías).
+
+**Características y Mejoras Clave:**
+
+1.  **Cifrado Robusto:**
+- **WPA3-Personal:** Utiliza cifrado de 128 bits.
+- **WPA3-Enterprise:** Introduce de forma opcional una suite de seguridad de **192 bits** (CNSA - Commercial National Security Algorithm), alineada con los requisitos de seguridad gubernamentales y de defensa para proteger datos altamente sensibles.
+
+2.  **Marcos de Gestión Protegidos (PMF - 802.11w):**
+- Su uso es **obligatorio** en todas las conexiones WPA3.
+- Protege el tráfico de control y gestión (como tramas de desasociación o autenticación) contra ataques de falsificación (spoofing) que podrían causar Denegación de Servicio (DoS) o desconexiones forzadas.
+
+**A. WPA3-Personal (SAE)**
+
+Sustituye el mecanismo de Clave Pre-Compartida (PSK) de WPA2 por el protocolo **SAE (Simultaneous Authentication of Equals)**.
+- **Funcionamiento:** SAE asegura que, incluso si la contraseña es débil, sea resistente a ataques de fuerza bruta offline (diccionario). Requiere interacción con la red en vivo para cada intento de adivinación, haciendo inviables los ataques masivos.
+- **Confidencialidad Directa (Forward Secrecy):** Si un atacante descubre la contraseña de la red a posteriori, no podrá descifrar el tráfico capturado anteriormente.
+- **Variantes SAE:**
+- Hunting and Pecking (HnP).
+- Hash-to-Element (H2E): Obligatorio para Wi-Fi 6E (6 GHz) y Wi-Fi 7, ya que es computacionalmente más eficiente y resistente.
+
+**Requisitos de seguridad para Wi-Fi 6E y Wi-Fi 7**
+
+La apertura de la banda de **6 GHz** (Wi-Fi 6E y posteriores) ha marcado un hito en la seguridad al eliminar el soporte de protocolos heredados (legacy).
+
+| Característica | Banda de 2.4 GHz / 5 GHz | Banda de 6 GHz (Wi-Fi 6E / 7) |
+| --- | --- | --- |
+| **Protocolo Mínimo** | WPA2 es permitido. | **WPA3 es obligatorio**. |
+| **Protocolos Prohibidos** | WEP, TKIP. | WPA2, WEP, TKIP. |
+| **Redes Abiertas** | Open (sin cifrar) permitido. | Requiere **OWE** (Enhanced Open). |
+| **PMF (802.11w)** | Opcional (salvo en WPA3). | **Obligatorio** siempre. |
+
+**Modo de Transición:**
+Para permitir la migración gradual, existe el **WPA3-Transition Mode**, que permite que un mismo SSID acepte clientes WPA2 (en 2.4/5 GHz) y clientes WPA3 simultáneamente. Sin embargo, este modo de transición **no está permitido** en la banda de 6 GHz, que debe ser WPA3 puro.
+
+### Políticas de contraseñas
+
+**Parámetros de configuración estándar**
+
+En la administración de sistemas operativos (Windows Server mediante GPO, Linux mediante PAM) y servicios de directorio, se definen parámetros críticos para mitigar ataques de fuerza bruta y diccionario.
+
+**A. Requisitos de Complejidad y Longitud**
+El objetivo es aumentar la entropía de la clave para dificultar su adivinación.
+- **Longitud mínima:** Número mínimo de caracteres. Las directrices actuales recomiendan frases largas (passphrases) sobre contraseñas cortas complejas.
+- **Complejidad de caracteres:** Exigencia de combinar diferentes tipos de caracteres. Según el estándar tradicional, se suelen requerir al menos tres de las cuatro categorías siguientes,:
+    1.  Letras mayúsculas (A-Z).
+    2.  Letras minúsculas (a-z).
+    3.  Números (0-9).
+    4.  Caracteres no alfanuméricos o símbolos (!, $, #, %).
+
+**B. Gestión de la Vigencia (Rotación)**
+- **Vigencia máxima (Password Age):** Tiempo máximo que una contraseña puede ser usada antes de que el sistema obligue a cambiarla (ej. 90 días).
+- Nota: Normativas modernas (NIST) desaconsejan la rotación forzada arbitraria si no hay indicios de compromiso, ya que fomenta patrones predecibles (ej. Clave1, Clave2).
+- **Vigencia mínima:** Tiempo mínimo que debe mantenerse una contraseña antes de poder cambiarla de nuevo. Evita que un usuario cambie su contraseña N veces seguidas rápidamente para volver a usar una antigua preferida.
+
+**C. Historial y Reutilización**
+- **Historial de contraseñas:** Número de contraseñas antiguas que el sistema "recuerda" para impedir su reutilización. El control **IA-5(1)** del marco NIST/CMMC exige "prohibir la reutilización de contraseñas durante un número específico de generaciones".
+
+**D. Bloqueo de cuenta (Lockout)**
+- Mecanismo que deshabilita temporal o permanentemente la cuenta tras un número definido de intentos de autenticación fallidos consecutivamente. Es la defensa principal contra ataques de fuerza bruta online.
+
+**Almacenamiento seguro de contraseñas**
+
+Por principios de seguridad, las contraseñas **nunca deben almacenarse en texto claro** (plano). El sistema almacena una transformación matemática de la misma.
+
+1.  **Función Hash:** Algoritmo unidireccional (irreversible) que transforma la contraseña en una cadena de longitud fija. Si dos contraseñas son idénticas, su hash será idéntico.
+2.  **Salt (Sal):** Dato aleatorio que se añade a la contraseña antes de calcular el hash.
+- Objetivo: Garantizar que dos usuarios con la misma contraseña tengan hashes diferentes almacenados, protegiendo contra ataques de Rainbow Tables (tablas precomputadas).
+3.  **Ubicación en Sistemas UNIX/Linux:**
+- **/etc/passwd:** Contiene información de usuario, pero **no** la contraseña (en sistemas modernos se sustituye por una 'x'). Es legible por todos los usuarios.
+- **/etc/shadow:** Contiene los **hashes de las contraseñas** y la información de caducidad. Solo es legible por el usuario root para evitar ataques de fuerza bruta offline.
+
+**Evolución Normativa: NIST SP 800-63B**
+
+Es fundamental para el examen distinguir entre las prácticas "clásicas" y las directrices modernas del NIST (Special Publication 800-63B), que están redefiniendo las políticas en entornos de alta seguridad (como CMMC Nivel 2).
+
+| Característica | Enfoque Clásico | Enfoque Moderno (NIST SP 800-63B) |
+| --- | --- | --- |
+| **Composición** | Reglas de complejidad forzada (mayús/minús/números). | Favorece la **longitud** (mínimo 8 caracteres, idealmente frases). No forzar caracteres especiales si la longitud es suficiente. |
+| **Rotación** | Cambio obligatorio periódico (ej. cada 90 días). | **No forzar cambio periódico** salvo indicio de compromiso. La rotación arbitraria reduce la seguridad. |
+| **Restricciones** | Bloqueo por intentos fallidos. | Uso de **Listas de Contraseñas Prohibidas** (Blacklist) que incluyan claves comunes o comprometidas en brechas de datos. |
+| **Interacción** | A veces se impide "pegar" texto. | Se debe **permitir "copiar y pegar"** para facilitar el uso de gestores de contraseñas. |
+
+### Autenticación multifactor (MFA)
+
+**Los tres factores de autenticación**
+
+El paradigma clásico de seguridad, recogido en normativas como **NIST SP 800-63B**, identifica tres factores fundamentales sobre los que se construye la autenticación robusta. Para que exista MFA real, se deben combinar al menos dos factores de **categorías distintas**.
+
+| Factor | Concepto | Definición Técnica | Ejemplos |
+| --- | --- | --- | --- |
+| **Conocimiento** | Algo que sabes | Información secreta que el usuario debe memorizar y recordar. | Contraseña, PIN, respuesta a pregunta de seguridad. |
+| **Posesión** | Algo que tienes | Un dispositivo o artículo físico que el usuario posee y controla. | Token criptográfico (hardware), tarjeta inteligente, teléfono móvil (para recibir SMS/OTP), llave USB. |
+| **Inherencia** | Algo que eres | Características biológicas o de comportamiento únicas del individuo. | Huella dactilar, reconocimiento facial, iris, patrones de voz. |
+
+**Matiz importante:** El uso de dos instancias del mismo factor (por ejemplo, dos contraseñas) **no constituye autenticación multifactor**, sino autenticación de un solo factor en dos pasos. MFA exige obligatoriamente factores de tipos diferentes.
+
+**Niveles de Garantía de Autenticación (AAL) según NIST SP 800-63B**
+
+El estándar **NIST SP 800-63B** (Authentication and Lifecycle Management) define tres Niveles de Garantía del Autenticador (AAL - Authenticator Assurance Level) que determinan la robustez del proceso de autenticación requerido según el riesgo asociado a la transacción.
+
+Las agencias y organizaciones deben seleccionar el nivel adecuado (AAL1, AAL2 o AAL3) basándose en una evaluación de riesgos.
+
+| Nivel AAL | Requisitos Técnicos | Descripción y Uso |
+| --- | --- | --- |
+| **AAL1** | **Factor Único o Múltiple** | Permite autenticación de un solo factor (generalmente contraseña), aunque admite MFA. Proporciona cierta seguridad de que el solicitante controla el autenticador registrado. No requiere técnicas criptográficas complejas. |
+| **AAL2** | **MFA (Software/Hardware)** | **Requiere obligatoriamente dos factores distintos**. Exige prueba de posesión y control mediante un protocolo de autenticación seguro. Se requieren técnicas criptográficas aprobadas. Es el nivel estándar para proteger datos sensibles como información personal (PII). |
+| **AAL3** | **MFA + Hardware Criptográfico** | El nivel más alto. Requiere dos factores distintos y, críticamente, exige el uso de un **autenticador basado en hardware** que proporcione resistencia a la suplantación del verificador (verifier impersonation resistance). La autenticación se basa en la prueba de posesión de una clave a través de un protocolo criptográfico. |
+
+**Implementación y Requisitos de Seguridad**
+
+La implementación de MFA en entornos corporativos modernos (como aquellos que buscan cumplimiento CMMC o ENS) implica directrices estrictas:
+
+1.  **Protección de Datos Personales:** Según la Orden Ejecutiva 13681 referenciada por el NIST, cualquier transacción que haga accesibles datos personales a través de aplicaciones digitales **requiere el uso de múltiples factores de autenticación** (MFA), correspondiendo generalmente a un nivel AAL2 o AAL3.
+2.  **Resistencia a la Reproducción (Replay):** Para el acceso a cuentas privilegiadas y no privilegiadas a través de la red, se deben emplear mecanismos de autenticación resistentes a ataques de reproducción (replay attacks). Los métodos AAL2 y AAL3 utilizan "nonces" (números aleatorios de un solo uso) o desafíos criptográficos para cumplir este requisito.
+3.  **Acceso Privilegiado:** Es imperativo implementar MFA para todo acceso local y de red a **cuentas privilegiadas** (administradores), así como para el acceso remoto a cuentas estándar.
+
+### Control de acceso basado en roles (RBAC)
+
+**Definición y Modelo Conceptual**
+
+El **Control de Acceso Basado en Roles (RBAC)** es un modelo de seguridad diseñado para gestionar los derechos de los usuarios dentro de un sistema basándose en su función laboral o responsabilidad dentro de la organización, en lugar de en su identidad individual. Este modelo simplifica la administración de permisos en entornos grandes y dinámicos.
+
+**Componentes fundamentales del modelo RBAC:**
+1.  **Rol:** Representa una función laboral (ej. "Analista", "Administrador", "Auditor") que agrupa un conjunto específico de privilegios o competencias.
+2.  **Privilegio/Permiso:** La autorización para realizar una operación concreta sobre un objeto específico (ej. "Leer archivo de nóminas").
+3.  **Usuario (Sujeto):** La persona o entidad que necesita acceso. En RBAC, los usuarios no reciben permisos directamente; se les asignan roles.
+
+**Flujo de asignación:**
+- Los **permisos** se asignan a los **roles**.
+- Los **usuarios** se asignan a los **roles**.
+- El usuario adquiere los permisos inherentes al rol que desempeña.
+
+**Ventajas frente a modelos tradicionales (IBAC/ACL)**
+
+A diferencia del Control de Acceso Basado en Identidad (IBAC) o las Listas de Control de Acceso (ACL), donde cada objeto debe tener una lista de usuarios autorizados, RBAC permite una gestión centralizada y escalable:
+- **Administración eficiente:** Si un usuario cambia de departamento, el administrador simplemente le cambia el rol, sin necesidad de revocar y otorgar permisos en cada archivo u objeto individualmente.
+- **Reducción de errores:** Al predefinir roles con permisos validados, se evita la asignación accidental de privilegios excesivos a usuarios individuales ("privilege creep").
+- **Jerarquía de roles:** RBAC permite establecer relaciones jerárquicas donde roles superiores heredan automáticamente los permisos de roles inferiores (ej. un "Jefe de Enfermería" hereda los permisos de "Enfermero").
+
+### Control de acceso basado en atributos (ABAC)
+
+**Definición y concepto (NIST SP 800-162)**
+
+El **Control de Acceso Basado en Atributos (ABAC)** es una metodología de control de acceso lógico donde la autorización para realizar un conjunto de operaciones se determina mediante la evaluación de atributos asociados al sujeto, al objeto, a las operaciones solicitadas y, en algunos casos, a condiciones del entorno, contrastándolos con una política, reglas o relaciones que describen las operaciones permitidas para un conjunto dado de atributos.
+
+A diferencia de modelos anteriores como RBAC (basado en roles) o IBAC (basado en identidad), ABAC permite tomar decisiones de acceso sin conocimiento previo del sujeto específico, siempre que este presente los atributos necesarios. Esto facilita la colaboración en entornos distribuidos y el acceso de "usuarios externos o no anticipados".
+
+**Los cuatro pilares de evaluación**
+
+Según el estándar **NIST SP 800-162**, una decisión de acceso en ABAC se basa en la computación de cuatro categorías de atributos:
+
+1.  **Atributos del Sujeto (Subject Attributes):** Características del usuario o entidad que solicita el acceso (ej. nombre, cargo, nivel de autorización de seguridad, nacionalidad, afiliación).
+2.  **Atributos del Objeto (Object Attributes):** Características del recurso que se intenta acceder (ej. propietario, clasificación de sensibilidad, tipo de archivo, fecha de creación).
+3.  **Operaciones (Operations):** La acción que se intenta realizar sobre el objeto (ej. leer, escribir, editar, borrar, ejecutar).
+4.  **Condiciones del Entorno (Environment Conditions):** Factores dinámicos y contextuales independientes del sujeto y el objeto, pero críticos para la decisión (ej. hora del día, ubicación física o lógica, nivel de amenaza actual, estado del sistema).
+
+**Arquitectura funcional y componentes**
+
+La implementación de ABAC en un entorno empresarial requiere una arquitectura que gestione políticas y atributos. Los componentes funcionales estándar definidos por el NIST (y alineados con XACML) son,:
+- **Punto de Administración de Políticas (PAP - Policy Administration Point):** Interfaz para crear, gestionar, probar y almacenar las políticas de acceso digital.
+- **Punto de Decisión de Políticas (PDP - Policy Decision Point):** Es el motor lógico que computa la decisión de acceso. Evalúa las políticas aplicables y los atributos recuperados para emitir un veredicto (permitir/denegar).
+- **Punto de Cumplimiento de Políticas (PEP - Policy Enforcement Point):** Es el componente que intercepta la solicitud del usuario, la envía al PDP y, finalmente, hace cumplir la decisión (bloquea o permite el paso).
+- **Punto de Información de Políticas (PIP - Policy Information Point):** Actúa como la fuente de recuperación de atributos. El PDP consulta al PIP para obtener los datos necesarios (ej. consultar un directorio LDAP para saber el cargo del usuario) para tomar la decisión.
+
+**Ventajas frente a RBAC: La "Explosión de Roles"**
+
+Una de las principales justificaciones para adoptar ABAC es superar las limitaciones del Control de Acceso Basado en Roles (RBAC).
+- **Problema de RBAC (Role Explosion):** En organizaciones complejas, si se quiere restringir el acceso basándose en múltiples factores (ej. "Gerentes" que además estén en el proyecto "X" y accedan desde "Sede Central"), se requiere crear un rol específico para cada combinación. Esto genera un número inmanejable de roles.
+- **Solución ABAC:** No requiere crear nuevos roles. Simplemente se crea una regla política que evalúe los atributos existentes (Cargo="Gerente" AND Proyecto="X" AND Ubicación="Sede Central"). Esto permite una granularidad fina sin complejidad administrativa excesiva.
+
+### Políticas de seguridad en endpoints
+
+**Principio de Defensa en Profundidad en el Endpoint**
+
+La protección del endpoint no recae en una única herramienta, sino en una superposición de controles de seguridad (capas) diseñados para mitigar diferentes vectores de ataque.
+
+**Capas de Seguridad Esenciales:**
+
+1.  **Protección Básica (EPP - Endpoint Protection Platform):** Antivirus tradicional basado en firmas para bloquear malware conocido.
+2.  **Detección y Respuesta (EDR - Endpoint Detection and Response):** Monitorización en tiempo real del comportamiento del sistema para detectar amenazas avanzadas (como ransomware o ataques fileless) que evaden al antivirus, permitiendo el aislamiento automático del dispositivo.
+3.  **Cortafuegos de Host (Host-based Firewall):** Reglas locales que filtran el tráfico entrante y saliente, vitales cuando el equipo se conecta a redes no confiables (ej. Wi-Fi público).
+4.  **Cifrado de Disco (FDE - Full Disk Encryption):** Tecnologías como **BitLocker** (Windows) o **FileVault** (macOS) que protegen la confidencialidad de los datos en reposo en caso de pérdida o robo físico del dispositivo.
+
+### Seguridad y detección de amenazas
+
+**Sistemas SIEM**
+
+Un sistema **SIEM** (Security Information and Event Management o Gestión de Información y Eventos de Seguridad) representa el componente analítico central en las arquitecturas de seguridad de red modernas. Esta tecnología surge de la convergencia de dos disciplinas complementarias: **SIM** (Security Information Management), enfocada en el almacenamiento, la recolección centralizada y el análisis retrospectivo de registros, y **SEM** (Security Event Management), centrada en la monitorización de la infraestructura, el análisis en tiempo real y la notificación de alertas.
+
+El objetivo fundamental de un SIEM es dotar a la organización de un repositorio centralizado que permita revisar, analizar y correlacionar los registros de auditoría y tráfico provenientes de múltiples componentes distribuidos dentro del sistema. Al centralizar esta información, los analistas de seguridad obtienen un conocimiento global de la situación (situational awareness) que sería imposible de alcanzar observando los dispositivos de red de forma aislada.
+
+### IDS e IPS
+
+**Sistema de Detección de Intrusos (IDS)**
+
+Un **IDS** (Intrusion Detection System) es un mecanismo de monitorización que analiza el tráfico de red o el comportamiento de los sistemas en busca de actividades sospechosas o violaciones de políticas, generando las alertas correspondientes.
+- **Naturaleza Pasiva:** El IDS tradicional opera "fuera de banda" (out-of-band). Se conecta típicamente a un puerto **SPAN o Mirror** en un switch, lo que le permite recibir una copia de todo el tráfico que atraviesa el punto de agregación sin interferir en el flujo real de datos.
+- **Desventajas:** Dado que no está en la línea de tránsito del tráfico (no in-line), un IDS no puede bloquear el ataque por sí mismo en tiempo real de forma directa, limitándose a alertar al administrador o al sistema de gestión de eventos (SIEM).
+- **Gestión de Alertas:** Todos los sistemas de detección generan un cierto nivel de **falsos positivos** (alertas sobre tráfico legítimo) y falsos negativos (ataques no detectados). Es necesario aplicar filtros contextuales y mantener las reglas actualizadas para evitar la "fatiga de alertas".
+- **Estándar de la Industria:** **Snort** es el sistema IDS de código abierto más común y extendido. Su eficacia se basa en un motor que utiliza un conjunto de reglas (Snort rules) que deben ser descargadas y actualizadas constantemente para identificar nuevas amenazas.
+
+**Sistema de Prevención de Intrusos (IPS)**
+
+Un **IPS** (Intrusion Prevention System) es cualquier sistema que amplía las capacidades de un IDS, añadiendo la capacidad técnica de **prevenir activamente** la intrusión intentada. 
+- **Naturaleza Activa:** A diferencia del IDS, el IPS se despliega **en línea** (in-line). Todo el tráfico debe atravesar físicamente el dispositivo IPS antes de llegar a su destino.
+- **Acciones de mitigación:** Al detectar una amenaza, el motor IPS puede ejecutar acciones inmediatas preconfiguradas, tales como: bloquear el tráfico (drop), restablecer la conexión TCP (reset), o poner en cuarentena la dirección IP del atacante durante un tiempo de expiración determinado.
+- **Impacto operativo:** Al operar en línea, el IPS debe realizar el análisis a velocidades de Gigabit para no introducir latencia (cuellos de botella) en la red. Un falso positivo en un IPS es más crítico que en un IDS, ya que implica la interrupción directa de un servicio legítimo para el usuario.
+
+**Clasificación según el Método de Detección**
+
+Tanto los sistemas IDS como los IPS utilizan principalmente dos metodologías para identificar el tráfico malicioso, las cuales son complementarias en las soluciones modernas:
+
+| Método de Detección | Mecanismo de funcionamiento | Ventajas y Limitaciones |
+| --- | --- | --- |
+| **Basado en Firmas** (Signature-based) | Compara el contenido de los paquetes contra una base de datos de patrones o cadenas de bits conocidos que corresponden a ataques documentados (firmas). | Muy rápido y preciso para ataques conocidos. Sin embargo, es ineficaz frente a ataques nuevos de "día cero" (zero-day) o ante tráfico cifrado sin descifrar previamente. |
+| **Basado en Anomalías** (Anomaly-based) | Utiliza heurística, estadísticas y algoritmos (frecuentemente apoyados por Aprendizaje Automático - ML) para establecer una **línea base** de comportamiento normal. Cualquier desviación significativa dispara la alerta. | Es capaz de detectar ataques desconocidos o nuevas variantes. El inconveniente es que genera una tasa mucho mayor de falsos positivos y requiere un periodo de entrenamiento inicial. |
+
+### Sistemas SIEM
+
+**Funciones y Capacidades Técnicas del SIEM**
+
+Las normativas y marcos de seguridad, como los controles de la familia Audit and Accountability (AU) e Incident Response (IR) del NIST SP 800-53, definen las capacidades técnicas críticas que todo SIEM debe proporcionar:
+- **Ingesta y Revisión Centralizada:** El sistema debe proveer la capacidad de recolectar masivamente eventos generados por dispositivos de red (cortafuegos, routers), servidores, endpoints y aplicaciones. Esta recolección se apoya frecuentemente en el envío de registros mediante protocolos como **Syslog** (formateados a menudo bajo estándares estructurados como CEF o Common Event Format) o flujos estadísticos (NetFlow).
+- **Correlación de Eventos:** Es el motor lógico que diferencia a un SIEM de un simple servidor de logs. La correlación consiste en integrar los procesos de revisión y análisis de registros dispares para investigar y responder automáticamente a indicios de actividades ilícitas, no autorizadas o inusuales. Un evento aislado (como un intento fallido de inicio de sesión) puede no ser indicativo de un ataque, pero si el SIEM correlaciona miles de fallos en distintas máquinas seguidos de un inicio de sesión exitoso y la escalada de privilegios en el Directorio Activo, el motor lo identificará como un ataque de fuerza bruta exitoso.
+- **Detección Automatizada y Análisis de Comportamiento:** Las soluciones SIEM modernas (como Microsoft Sentinel) incorporan algoritmos de aprendizaje automático (Machine Learning) y herramientas de automatización para revisar de forma continua los registros. Estos sistemas generan alertas basadas en el análisis de desviaciones frente a unas líneas base (baselines) de comportamiento previamente establecidas para los usuarios, la red y las aplicaciones.
+- **Integración y Contextualización Avanzada:** Para reducir los falsos positivos y mejorar la capacidad de identificar actividades inapropiadas, el SIEM integra el análisis de los logs con datos externos. Esta información de contexto incluye la integración de inteligencia de amenazas (Threat Intelligence), resultados de escaneos de vulnerabilidades y datos de rendimiento de la red.
+- **Apoyo a la Respuesta ante Incidentes:** Las plataformas analíticas del SIEM son la base para establecer una capacidad operativa eficaz de manejo de incidentes. Priorizan las alertas generadas por urgencia y severidad (reducción de ruido), permitiendo a los defensores centrar los esfuerzos de investigación, contención y recuperación técnica ante las brechas más críticas.
+
 **Fuentes:** [ENS, Real Decreto 311/2022](https://www.boe.es/buscar/act.php?id=BOE-A-2022-7191); [CCN-CERT](https://www.ccn-cert.cni.es/); [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final); [NIST SP 800-41 rev. 1](https://csrc.nist.gov/pubs/sp/800/41/r1/final); [RFC 4301](https://www.rfc-editor.org/rfc/rfc4301), [RFC 4302](https://www.rfc-editor.org/rfc/rfc4302), [RFC 4303](https://www.rfc-editor.org/rfc/rfc4303), [RFC 7296](https://www.rfc-editor.org/rfc/rfc7296); [WireGuard](https://www.wireguard.com/); [INCIBE](https://www.incibe.es/). Escenarios y explicaciones originales.

@@ -257,5 +257,243 @@ Caso 4: árbol de organizaciones, cada unidad calcula cantidad de personal suman
 
 Un objeto RepositorioCache tiene mapa mutable compartido por varios hilos. Encapsularlo no garantiza thread safety. Si check-then-act lee ausencia y luego crea objeto, otra llamada puede hacer lo mismo; usar sincronización o estructura concurrente con operación atómica apropiada. La inmutabilidad ayuda cuando el estado completo puede reemplazarse atómicamente, pero las operaciones sobre varios objetos requieren coordinación. Builder mutable normalmente no se comparte entre hilos; el resultado inmutable se puede compartir si se publica correctamente. Singleton en JVM puede implementarse con inicialización segura de clase, pero una aplicación desplegada en varios procesos tiene varias instancias. Para unicidad global se necesita restricción en sistema compartido, por ejemplo una clave única en base. No inferir garantía distribuida de patrón de proceso.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_4](https://github.com/gabrilov/tai/blob/main/md/b3_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Singleton
+
+**Consecuencias: Ventajas e Inconvenientes**
+
+El uso del Singleton conlleva compromisos de diseño que deben evaluarse cuidadosamente.
+
+**Tabla de Ventajas y Desventajas del Singleton**
+
+| Aspecto | Descripción |
+| --- | --- |
+| **Acceso controlado** | Al encapsular la instancia única, la clase tiene control total sobre cómo y cuándo se accede a ella. |
+| **Espacio de nombres** | Evita la contaminación del espacio de nombres global, siendo una mejora frente a las variables globales tradicionales. |
+| **Inicialización perezosa** | El objeto se inicializa solo cuando se solicita por primera vez, ahorrando recursos si nunca llega a utilizarse. |
+| **Acoplamiento** | **Inconveniente:** Introduce un estado global en la aplicación, lo que puede ocultar dependencias y aumentar el acoplamiento entre clases. |
+| **Principios SOLID** | **Violación:** Puede violar el Principio de Responsabilidad Única (SRP), ya que la clase controla su propia creación además de su lógica de negocio. |
+| **Pruebas (Testing)** | **Dificultad:** Es difícil de probar unitariamente (Mocking) porque muchos frameworks de pruebas dependen de la herencia y la sobreescritura, lo cual es complicado con constructores privados y métodos estáticos. |
+| **Concurrencia** | En entornos multihilo, requiere un manejo especial (bloqueos o locks) para evitar que múltiples hilos creen varias instancias simultáneamente. |
+
+### Factory Method
+
+**Propósito y Motivación**
+
+El problema fundamental que resuelve este patrón es la rigidez provocada por el uso directo del operador `new` en el código cliente. Si una aplicación instancia directamente clases concretas (ej. `new Camion()`), el código queda acoplado a esa clase específica. Si en el futuro se requiere añadir un nuevo tipo de transporte (ej. `Barco`), sería necesario modificar todo el código base, violando el Principio de Abierto/Cerrado (OCP).
+
+**Solución propuesta:**
+El patrón sugiere sustituir las llamadas directas al constructor (`new`) por llamadas a un método fábrica especial. Aunque internamente se sigue usando `new`, este se encapsula dentro del método. Esto permite que las subclases sobrescriban dicho método para devolver diferentes tipos de objetos (Productos), siempre que compartan una interfaz común.
+
+### Abstract Factory
+
+**Propósito y Escenario de Uso**
+
+La motivación principal de este patrón es la gestión de **familias de productos**. Un ejemplo clásico en la literatura es un sistema de interfaz de usuario (UI) que debe soportar múltiples "look-and-feel" (por ejemplo, Windows, Mac, Linux) o una tienda de muebles con variantes de estilo (Victoriano, Moderno, ArtDecó).
+- **Problema:** Si una aplicación necesita utilizar un conjunto de productos (ej. `Silla` + `Sofá` + `Mesilla`) que deben combinar entre sí, instanciar directamente las clases concretas (`new SillaVictoriana()`) acopla el código a una implementación específica y corre el riesgo de mezclar estilos incompatibles (ej. una silla victoriana con una mesa moderna).
+- **Solución:** Se define una interfaz de fábrica abstracta (`FabricaMuebles`) con métodos de creación para cada tipo de producto (`crearSilla`, `crearSofa`). Las fábricas concretas (`FabricaVictoriana`) implementan estos métodos para crear los productos de una familia específica. El cliente trabaja solo con las interfaces, garantizando que los productos creados sean compatibles entre sí.
+
+**Ventajas y Desventajas**
+
+| Aspecto | Descripción |
+| --- | --- |
+| **Consistencia** | **Ventaja:** Garantiza la coherencia entre productos. Asegura que una aplicación use objetos de una sola familia a la vez (no mezcla botones Mac con ventanas Windows). |
+| **Desacoplamiento** | **Ventaja:** Aísla las clases concretas. El cliente solo manipula interfaces, facilitando el cambio de familias de productos en tiempo de ejecución. |
+| **Extensibilidad (Familias)** | **Ventaja:** Cumple el principio OCP. Es fácil añadir **nuevas familias** de productos (ej. añadir estilo "Futurista") creando una nueva fábrica concreta. |
+| **Extensibilidad (Productos)** | **Desventaja:** Es difícil añadir **nuevos tipos** de productos. Si se quiere añadir un nuevo producto (ej. "Lámpara") a la familia, se debe modificar la interfaz `AbstractFactory` y todas sus subclases, rompiendo el principio de cerrado a la modificación. |
+
+### Builder
+
+**Motivación y el "Constructor Telescópico"**
+
+El problema clásico que resuelve el patrón Builder es el del **"Constructor Telescópico"**. Esto ocurre cuando una clase tiene múltiples atributos opcionales, obligando al programador a crear numerosos constructores con diferentes combinaciones de parámetros, o un único constructor monstruoso lleno de parámetros que a menudo se pasan como `null`.
+
+**Ejemplo conceptual:**
+Imaginemos una clase `Casa` que puede tener garaje, piscina, estatuas, jardín, etc..
+- **Sin Builder:** Tendríamos `new Casa(ventanas, puertas, garaje, null, null, ...)`. Es difícil de leer y propenso a errores.
+- **Con Builder:** Se extrae el código de construcción a una clase separada (el builder). El cliente invoca métodos específicos para cada característica: `builder.setGaraje()`, `builder.setPiscina()`.
+
+### Prototype
+
+**Concepto y Propósito**
+
+La intención del patrón es especificar los tipos de objetos a crear por medio de una instancia prototípica, y crear nuevos objetos copiando dicho prototipo.
+- **Fundamento:** Rompe la dependencia entre el creador y la clase concreta del producto. El cliente solo conoce la interfaz general del objeto y le solicita una copia, sin importar la complejidad de la clase subyacente.
+- **Analogía Biológica:** Se suele comparar con la división mitótica de una célula: tras la división, se obtiene un par de células idénticas a la original.
+- **Gestión del estado:** Es ideal cuando la inicialización de un objeto es costosa (por ejemplo, requiere consultas a base de datos o configuraciones complejas). Clonar un objeto ya configurado es más eficiente que crear uno nuevo y configurarlo desde cero.
+
+### Patrones estructurales
+
+Los patrones estructurales se ocupan de cómo las clases y objetos se componen para formar estructuras más grandes y complejas, manteniendo al mismo tiempo la flexibilidad y eficiencia del diseño. Estos patrones facilitan el diseño identificando formas simples de realizar relaciones entre entidades, ayudando a garantizar que cuando una parte de la estructura del sistema cambia, toda la estructura no necesita hacerlo. Los patrones estructurales utilizan dos mecanismos fundamentales de composición: la herencia para componer interfaces o implementaciones a nivel de clases, y la composición de objetos para ensamblar objetos en estructuras más complejas en tiempo de ejecución. Mientras que los patrones de clase estructurales utilizan la herencia para componer clases y son estáticos (fijados en tiempo de compilación), los patrones de objeto estructurales describen formas de componer objetos para realizar nueva funcionalidad, proporcionando mayor flexibilidad mediante la capacidad de cambiar la composición en tiempo de ejecución.
+
+La necesidad de patrones estructurales emerge cuando los sistemas crecen en complejidad y surge la necesidad de integrar componentes que no fueron diseñados originalmente para trabajar juntos, o cuando se requiere añadir funcionalidad sin modificar el código existente. En muchas ocasiones, las interfaces de diferentes clases resultan incompatibles entre sí, requiriendo mecanismos de adaptación que permitan su interoperación. Otras veces, es necesario añadir responsabilidades adicionales a objetos de manera dinámica y transparente, sin afectar a otros objetos de la misma clase. La complejidad de subsistemas puede hacer que su uso directo resulte difícil y propenso a errores, requiriendo interfaces simplificadas que oculten esta complejidad. Estructuras recursivas como árboles o jerarquías necesitan tratamiento uniforme de elementos individuales y compuestos. El acceso directo a ciertos objetos puede requerir control adicional por razones de seguridad, eficiencia o funcionalidad. Los patrones estructurales proporcionan soluciones probadas a estos problemas recurrentes de composición y estructuración.
+
+Los siete patrones estructurales identificados por el Gang of Four abordan diferentes aspectos de la composición de objetos y clases. El patrón Adapter convierte la interfaz de una clase en otra interfaz que los clientes esperan, permitiendo que clases con interfaces incompatibles trabajen juntas; resulta esencial cuando se integran bibliotecas de terceros o componentes legacy con código nuevo que espera diferentes interfaces. El patrón Bridge separa la abstracción de su implementación de modo que ambas puedan variar independientemente, evitando la proliferación exponencial de subclases que resultaría de combinar diferentes abstracciones con diferentes implementaciones; es fundamental cuando tanto las abstracciones como sus realizaciones deben extenderse mediante subclases. El patrón Composite permite componer objetos en estructuras de árbol para representar jerarquías parte-todo, haciendo que los clientes traten de manera uniforme objetos individuales y composiciones de objetos; resulta indispensable para representar estructuras recursivas como sistemas de archivos, interfaces gráficas o documentos estructurados.
+
+El patrón Decorator añade responsabilidades adicionales a un objeto dinámicamente, proporcionando una alternativa flexible a la herencia para extender funcionalidad; permite combinar comportamientos de manera flexible en tiempo de ejecución sin explotar combinatoriamente el número de subclases necesarias. El patrón Facade proporciona una interfaz unificada y simplificada a un conjunto de interfaces en un subsistema, haciendo que el subsistema sea más fácil de usar mediante la reducción de su complejidad aparente; actúa como punto de entrada que oculta la complejidad interna y las interdependencias entre componentes del subsistema. El patrón Flyweight permite soportar grandes cantidades de objetos de granularidad fina de manera eficiente mediante el compartimiento de estado común entre múltiples objetos, separando el estado intrínseco compartido del estado extrínseco específico de cada contexto; resulta crucial para optimizar memoria cuando se requieren miles o millones de objetos similares. El patrón Proxy proporciona un sustituto o representante de otro objeto para controlar el acceso a él, permitiendo realizar operaciones adicionales antes o después de acceder al objeto real; se utiliza para implementar carga diferida, control de acceso, referencias remotas o registros de auditoría.
+
+La selección del patrón estructural apropiado depende del problema específico de composición que enfrenta el diseño. Si el problema es incompatibilidad de interfaces entre componentes existentes, Adapter es la solución natural. Si se necesita añadir funcionalidad de manera dinámica y combinable, Decorator proporciona la flexibilidad requerida. Si se trabaja con estructuras jerárquicas recursivas donde elementos individuales y compuestos deben tratarse uniformemente, Composite es el patrón apropiado. Si un subsistema complejo necesita una interfaz simplificada, Facade reduce la complejidad percibida. Si se requiere controlar o mediar el acceso a objetos, Proxy introduce la indirección necesaria. Si la independencia entre abstracciones e implementaciones es crítica, Bridge previene el acoplamiento. Si la eficiencia de memoria con grandes cantidades de objetos similares es importante, Flyweight proporciona la optimización necesaria. Cada patrón equilibra diferentes fuerzas de diseño: flexibilidad versus simplicidad, eficiencia versus transparencia, acoplamiento versus cohesión.
+
+Los patrones estructurales frecuentemente se combinan en diseños sofisticados para abordar múltiples preocupaciones simultáneamente. Un Facade puede utilizar internamente Adapters para proporcionar una interfaz unificada sobre componentes heterogéneos. Un Composite puede contener Decorators que añaden funcionalidad específica a ciertos nodos del árbol. Un Proxy puede envolver un objeto creado por un Builder o Factory Method. Un Bridge puede implementarse utilizando Strategy para las diferentes implementaciones. Estas combinaciones demuestran que los patrones son principios de diseño flexibles y componibles, no plantillas rígidas que deben seguirse literalmente. La maestría en patrones estructurales requiere comprender no solo cada patrón individualmente, sino también reconocer cuándo combinarlos, cómo se relacionan con otros patrones, y cuándo la complejidad que introducen no está justificada por los beneficios que proporcionan.
+
+| **Patrón** | **Problema que resuelve** | **Mecanismo principal** |
+| --- | --- | --- |
+| **Adapter** | Incompatibilidad de interfaces | Traducción de interfaz mediante wrapping |
+| **Bridge** | Dependencia entre abstracción e implementación | Separación mediante composición |
+| **Composite** | Tratamiento uniforme de objetos individuales y compuestos | Estructura recursiva de árbol |
+| **Decorator** | Añadir responsabilidades dinámicamente | Wrapping con interfaz compatible |
+| **Facade** | Simplificar subsistema complejo | Interfaz unificada de alto nivel |
+| **Flyweight** | Optimizar memoria con objetos similares | Compartimiento de estado intrínseco |
+| **Proxy** | Controlar acceso a objetos | Indirección mediante sustituto |
+
+La aplicación efectiva de patrones estructurales requiere equilibrar cuidadosamente la flexibilidad y extensibilidad que proporcionan contra la complejidad adicional que introducen. Añadir capas de indirección mediante estos patrones incrementa el número de clases y las relaciones entre ellas, potencialmente haciendo el código más difícil de entender para desarrolladores no familiarizados con los patrones. Esta complejidad solo está justificada cuando existe un problema genuino de composición que resolver: incompatibilidad de interfaces, necesidad de extensión dinámica, control de acceso, o simplificación de complejidad. Aplicar patrones estructurales prematuramente o sin necesidad real constituye sobrediseño que perjudica la mantenibilidad. La decisión de utilizar un patrón estructural debe basarse en fuerzas de diseño concretas presentes en el sistema, no en el deseo de demostrar conocimiento técnico o seguir dogmáticamente principios de diseño sin considerar el contexto específico del problema.
+
+### Adapter (Adaptador)
+
+**Concepto y Motivación**
+
+El problema típico que resuelve este patrón ocurre cuando se intenta integrar una biblioteca de terceros, un sistema legado (legacy) o una clase existente cuya interfaz no coincide con la que requiere nuestra aplicación.
+- **Funcionamiento:** El adaptador actúa como un intermediario o "traductor". Envuelve al objeto incompatible (**Adaptee**) y expone la interfaz estándar (**Target**) que espera el cliente. Cuando el cliente realiza una llamada al adaptador, este traduce la solicitud y la redirige al objeto envuelto en un formato que este sí entiende.
+- **Analogía del mundo real:** El ejemplo clásico es el de los enchufes eléctricos. Si viajas de Europa a EE.UU., el enchufe de tu portátil (Cliente) no encaja en la toma de pared (Servicio/Adaptee). Necesitas un adaptador físico que actúe de intermediario.
+- **Alias:** En los exámenes es muy frecuente que se refieran a él por su alias: **Wrapper** (Envoltorio). Nota: Decorator también usa este alias, pero con un propósito diferente.
+
+### Facade
+
+**Ventajas e Inconvenientes**
+
+El uso de este patrón implica un compromiso entre la simplicidad de uso y la flexibilidad de acceso a las funciones avanzadas.
+
+| Característica | Descripción |
+| --- | --- |
+| **Aislamiento (Desacoplamiento)** | **Ventaja.** Aísla el código cliente de la complejidad de los componentes del subsistema. Si el subsistema cambia, solo se debe modificar la fachada, no el cliente. |
+| **Simplicidad** | **Ventaja.** Proporciona una interfaz sencilla para las tareas más comunes, reduciendo la curva de aprendizaje de la librería o API. |
+| **God Object (Objeto Todopoderoso)** | **Desventaja.** Existe el riesgo de que la fachada se convierta en un "God Class" o "Blob" acoplado a todas las clases de la aplicación, violando el principio de responsabilidad única. |
+| **Limitación** | **Desventaja.** Puede ocultar funcionalidades avanzadas del subsistema que algunos clientes podrían necesitar (aunque un buen diseño permite saltarse la fachada si es necesario). |
+
+### Proxy
+
+**Tipología de Proxies**
+
+En la literatura técnica y en los exámenes, se suelen distinguir cuatro tipos principales de Proxy según su función específica:
+
+**Tabla de Variantes del Patrón Proxy**
+
+| Tipo de Proxy | Función Principal | Escenario de Uso Típico |
+| --- | --- | --- |
+| **Proxy Remoto** (Remote Proxy) | Representa un objeto situado en un espacio de direcciones diferente (red). | Sistemas distribuidos, CORBA, Java RMI, Servicios Web. El proxy gestiona la comunicación de red. |
+| **Proxy Virtual** (Virtual Proxy) | Crea objetos costosos bajo demanda (Lazy Initialization). | Carga de imágenes pesadas en un documento de texto (solo se cargan al hacer scroll y ser visibles). |
+| **Proxy de Protección** (Protection Proxy) | Controla el acceso al objeto original basándose en permisos. | Sistemas de seguridad donde distintos usuarios tienen diferentes niveles de acceso (lectura/escritura). |
+| **Referencia Inteligente** (Smart Reference) | Realiza acciones adicionales cuando se accede al objeto. | Contadores de referencias (para recolectores de basura), gestión de bloqueos (locks) en concurrencia, o carga en memoria persistente. |
+
+### Observer
+
+**Estructura y Participantes**
+
+El patrón se articula mediante dos jerarquías: la del sujeto y la del observador.
+
+**Tabla de Participantes del Patrón Observer**
+
+| Participante | Rol y Responsabilidad |
+| --- | --- |
+| **Subject (Sujeto / Publisher)** | Conoce a sus observadores. Proporciona una interfaz para **añadir** (attach/subscribe) y **eliminar** (detach/unsubscribe) objetos observadores. Envía la notificación a la lista cuando cambia su estado. |
+| **Observer (Observador / Subscriber)** | Define una interfaz de actualización para los objetos que deben ser notificados. Típicamente expone un método único: `update()` o `actualizar()`. |
+| **ConcreteSubject** | Almacena el estado de interés para los observadores. Envía una notificación a sus observadores cuando su estado cambia. |
+| **ConcreteObserver** | Mantiene una referencia a un objeto `ConcreteSubject`. Implementa la interfaz de actualización (`update`) para mantener su estado consistente con el del sujeto. |
+
+**Modelos de Comunicación: Push vs. Pull**
+
+Un aspecto técnico relevante para el examen es la cantidad de información que el sujeto envía al observador durante la notificación:
+
+1.  **Modelo Push (Empujar):** El sujeto envía toda la información detallada sobre el cambio como parámetros en la llamada al método `update()`.
+- Ventaja: El observador no necesita consultar nada más.
+- Desventaja: Puede enviar información que el observador no necesita y aumenta el acoplamiento con los datos específicos.
+2.  **Modelo Pull (Tirar):** El sujeto solo notifica que "algo ha cambiado" (o se pasa a sí mismo como referencia mínima). El observador es responsable de solicitar al sujeto (mediante métodos getter) los datos específicos que necesita.
+- Ventaja: Más flexible y eficiente si el observador solo necesita una pequeña parte del estado.
+
+### Command
+
+**Características y Aplicabilidad**
+
+El patrón Command es fundamental para implementar características avanzadas en aplicaciones interactivas y sistemas transaccionales.
+
+1.  **Desacoplamiento GUI y Lógica:**
+    Permite que los elementos de la interfaz (botones, menús) no dependan directamente de la lógica de negocio. Un botón "Guardar" simplemente ejecuta un comando genérico, sin saber si guarda en disco o en base de datos.
+
+2.  **Operaciones "Deshacer" (Undo/Redo):**
+    Es el patrón por excelencia para implementar la funcionalidad de deshacer. El comando puede guardar el estado previo del receptor (a menudo usando el patrón **Memento**) antes de ejecutar la acción, permitiendo revertir los cambios mediante un método `undo()`.
+
+3.  **Colas y Macros:**
+    Al ser objetos, los comandos pueden almacenarse en listas o colas. Esto permite:
+- **Encolamiento:** Retrasar la ejecución de tareas o ejecutarlas en hilos separados (pool de hilos).
+- **MacroComandos:** Crear comandos complejos que ejecutan una secuencia de otros comandos (patrón Composite).
+
+### Iterator
+
+**Implementación en Lenguajes Modernos**
+
+Este patrón es tan fundamental que está integrado en las librerías estándar de la mayoría de los lenguajes de programación modernos.
+- **Java:** Define las interfaces `java.util.Iterator` (con métodos `hasNext`, `next`, `remove`) y `java.lang.Iterable`. Las colecciones estándar (como `ArrayList`, `HashSet`) implementan `Iterable`, lo que permite su uso en bucles `for-each` (sentencia `for (Tipo item : coleccion)`).
+- **C# (.NET):** Utiliza las interfaces `IEnumerator` (con `MoveNext`, `Current`, `Reset`) y `IEnumerable`. La instrucción `foreach` es azúcar sintáctico que utiliza este patrón internamente para recorrer colecciones.
+- **C++:** La librería STL (Standard Template Library) utiliza iteradores extensivamente para separar los algoritmos de los contenedores.
+
+### Diagrama de casos de uso
+
+**Elementos y Notación Gráfica**
+
+Los componentes básicos que conforman este diagrama describen quién interactúa con el sistema y qué funciones se ejecutan.
+
+**Tabla de Elementos del Diagrama de Casos de Uso**
+
+| Elemento | Descripción y Características | Notación Gráfica |
+| --- | --- | --- |
+| **Actor** | Representa un rol jugado por una persona, dispositivo hardware u otro sistema que interactúa con el sistema en desarrollo. Es una entidad **externa** al sistema. | Figura humana ("muñeco de palo" o stickman) con el nombre debajo. |
+| **Caso de Uso** | Describe un conjunto de secuencias de acciones (incluyendo variantes) que el sistema ejecuta para producir un resultado de valor observable para un actor. Representa una unidad funcional coherente. | Elipse u óvalo con el nombre del caso de uso en su interior o debajo. |
+| **Límite del Sistema** | Delimita el ámbito del sistema. Los casos de uso se sitúan dentro del recuadro y los actores fuera, indicando que no son parte del sistema. | Un rectángulo que engloba a los casos de uso. |
+
+### Diagrama de secuencia
+
+**Fragmentos Combinados (Estructuras de Control)**
+
+Para modelar lógica compleja como bucles o condiciones, UML 2.0 introdujo los **marcos de interacción** o fragmentos combinados. Se representan como un rectángulo que engloba una parte de las líneas de vida con una etiqueta en la esquina superior izquierda:
+- **`alt` (Alternative):** Modela una decisión tipo `if-else`. El marco se divide en secciones separadas por una línea punteada horizontal; solo se ejecuta una sección según la condición.
+- **`opt` (Option):** Modela una decisión tipo `if` simple (sin `else`). Se ejecuta solo si la condición es verdadera.
+- **`loop` (Loop):** Modela un bucle repetitivo (`for`, `while`). Se suele indicar la condición de salida o el número de iteraciones entre corchetes `[ ]`.
+
+**Esquema ASCII simplificado:**
+
+```text
+   Actor       Objeto A        Objeto B
+     |            |               |
+     |  Mensaje1  |               |
+     |----------->|               |
+     |            |===            |
+     |            |  Mensaje2()   |
+     |            |-------------->|
+     |            |               |=== (Activación)
+     |            |   Retorno     |
+     |            |<--------------|
+     |            |===            |
+     |            |               |
+```
+
+### Asociación
+
+**Notación y Elementos Gráficos**
+
+Gráficamente, una asociación binaria estándar se representa mediante una **línea continua sólida** que conecta dos clases.
+
+Sobre esta línea pueden aparecer diversos elementos decorativos que precisan la semántica de la relación:
+
+1.  **Nombre de la Asociación:** Suele ser un verbo o frase verbal que describe la naturaleza de la relación (ej. "trabaja para", "posee"). Se coloca sobre o bajo la línea.
+2.  **Dirección de lectura:** Un pequeño triángulo sólido junto al nombre puede indicar en qué sentido debe leerse la frase (ej. Persona \blacktriangleright Conduce \blacktriangleright Coche).
+3.  **Roles:** Se ubican en los extremos de la línea, junto a la clase. Describen el papel que juega esa clase en la relación (ej. en una relación entre `Persona` y `Empresa`, los roles podrían ser `empleado` y `empleador`).
+4.  **Navegabilidad:** Se indica mediante una **flecha abierta** (con forma de punta de lanza, no triángulo relleno) en uno de los extremos.
+- Si hay flecha, la asociación es **unidireccional**: el objeto origen conoce al destino, pero no a la inversa.
+- Si no hay flechas (o hay en ambos lados), la asociación es **bidireccional**: ambos objetos se conocen y pueden enviarse mensajes mutuamente.
 
 **Fuentes:** [OMG: UML](https://www.omg.org/spec/UML/); [Java Language Specification](https://docs.oracle.com/javase/specs/); [Microsoft: programación orientada a objetos en C#](https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/); [Microsoft: patrones de diseño en Azure](https://learn.microsoft.com/azure/architecture/patterns/). Ejemplos y explicación originales.

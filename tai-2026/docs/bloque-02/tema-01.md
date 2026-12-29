@@ -195,4 +195,189 @@ La memoria se conecta mediante controlador integrado o dedicado según plataform
 7. ¿Secure Boot garantiza confidencialidad de archivos? No; verifica cadena de arranque conforme a configuración.
 8. ¿Un símbolo transmite necesariamente un bit? No; depende de modulación.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b2_1](https://github.com/gabrilov/tai/blob/main/md/b2_1.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Álgebra de Boole
+
+**CONCEPTO Y APLICACIÓN EN LA INFORMÁTICA BÁSICA**
+
+El Álgebra de Boole es un sistema matemático que se utiliza para representar y operar con valores lógicos que solo pueden adoptar dos estados: **0 (Falso/Bajo)** y **1 (Verdadero/Alto)**.
+- **Implementación física:** En los ordenadores, estos estados corresponden a niveles de tensión eléctrica bien diferenciados (habitualmente 0 y 5 voltios).
+- **Uso en la CPU:** La **Unidad Aritmético-Lógica (ALU)** utiliza las reglas del Álgebra de Boole para tomar decisiones lógicas y realizar comparaciones que permiten al procesador ejecutar instrucciones.
+- **Nivel de abstracción:** Se sitúa en el nivel de **circuito lógico**, donde la combinación de componentes electrónicos como diodos y transistores forman las puertas lógicas.
+
+**RELACIÓN CON OTROS CONCEPTOS DE LA ARQUITECTURA**
+
+El Álgebra de Boole no está aislada; se integra en el funcionamiento del procesador a través de:
+- **Registros de Estado (Flags):** Tras una operación lógica, se activan ciertos bits (flags). Por ejemplo, el **ZF (Zero Flag)** se pone a 1 si el resultado de una operación AND o XOR es cero.
+- **Bit de Paridad:** Se utiliza para la detección de errores. Si el número de "1" en un conjunto de bits es impar, el bit de paridad se establece para que el total sea par (paridad par) o impar (paridad impar), basándose en lógica booleana.
+- **Complementos (Negativos):** El **Complemento a 1 (Ca1)** se obtiene aplicando la operación NOT (invertir unos por ceros) a todo el número binario.
+
+### Taxonomía de Flynn para sistemas paralelos
+
+Esta clasificación, propuesta por Michael J. Flynn en 1966, es el estándar para categorizar las arquitecturas de los computadores en función del número de flujos de instrucciones y flujos de datos que pueden procesar de forma simultánea.
+
+**LAS CUATRO CATEGORÍAS DE FLYNN**
+
+La tabla clasifica las arquitecturas según sus flujos de instrucciones y datos:
+
+| Siglas | Nombre Técnico | Descripción Funcional |
+| --- | --- | --- |
+| **SISD** | Single Instruction, Single Data | Un flujo de instrucciones sobre un único flujo de datos (arquitectura secuencial clásica). |
+| **SIMD** | Single Instruction, Multiple Data | Una única instrucción actúa sobre múltiples flujos de datos simultáneamente. |
+| **MISD** | Multiple Instruction, Single Data | Múltiples instrucciones operan simultáneamente sobre un único flujo de datos. |
+| **MIMD** | Multiple Instruction, Multiple Data | Varias unidades funcionales realizan diferentes operaciones sobre diferentes datos de forma concurrente. |
+
+### DESARROLLO DE LAS ARQUITECTURAS
+
+**MIMD (Multiple Instruction, Multiple Data)**
+
+Esta es la arquitectura de los sistemas paralelos modernos, donde múltiples procesadores autónomos ejecutan simultáneamente diferentes instrucciones sobre diferentes datos.
+- **Sistemas Multiprocesador:** Aquellos en los que todas las CPU pueden compartir la memoria (modelo **SMP** - Symmetric MultiProcessing) o tener memorias separadas.
+- **Taxonomía de Tanenbaum:** Dentro del grupo MIMD, el autor Andrew Tanenbaum realizó una subclasificación más detallada basada en la forma en que los procesadores se comunican y comparten la memoria.
+- **Multithreading:** Tecnologías modernas como el Hyper-threading de Intel permiten que un único núcleo físico ejecute varios hilos (MIMD a nivel lógico), presentando varios procesadores lógicos por núcleo físico, que comparten recursos.
+
+### Evolución de las generaciones de ordenadores
+
+El salto entre generaciones ha venido marcado siempre por tres factores clave: la miniaturización de los componentes, la mayor fiabilidad (incremento del tiempo entre fallos) y la superior velocidad de cálculo.
+
+**ESCALAS DE INTEGRACIÓN (DATOS PARA EL TEST)**
+
+Es común que pregunten por las siglas de integración en la placa base o microprocesadores. Memoriza esta jerarquía:
+- **SSI** (Small Scale Integration): Pequeña escala.
+- **MSI** (Medium Scale Integration): Media escala.
+- **LSI** (Large Scale Integration): Gran escala.
+- **VLSI** (Very Large Scale Integration): Muy gran escala..
+
+El ENIAC utilizaba válvulas de vacío; la incorporación del microprocesador facilitó la difusión posterior de los ordenadores personales.
+
+### LA UNIDAD DE CONTROL (UC)
+
+**Componentes de la Unidad de Control:**
+
+- **Reloj:** Es un circuito oscilador que genera pulsos eléctricos a intervalos constantes (frecuencia en GHz). Sincroniza todas las operaciones del procesador y marca el ritmo de ejecución.
+- **Decodificador:** Recibe la instrucción que está en el Registro de Instrucción (RI) y extrae su código de operación (CO). Su función es identificar qué tarea debe realizar el ordenador.
+- **Secuenciador:** Basándose en la información del decodificador y los impulsos del reloj, genera micro-órdenes elementales que activan los distintos componentes de la máquina paso a paso.
+- **Contador de Programa (CP):** Almacena la **dirección** de memoria de la próxima instrucción que se va a ejecutar. **Ojo opositor:** En el examen suelen preguntar si el CP contiene la instrucción; la respuesta es NO, contiene la dirección.
+- **Registro de Instrucción (RI):** Almacena la instrucción que se está ejecutando en ese preciso momento.
+
+### Componentes internos de la CPU (ALU, UC, Registros fundamentales
+
+**REGISTROS FUNDAMENTALES DEL PROCESADOR**
+
+Los registros son las celdas de memoria de más alta velocidad dentro del sistema, situándose en la cima de la jerarquía de memoria.
+
+| Siglas | Nombre Técnico | Función Principal |
+| --- | --- | --- |
+| **PC / CP** | Contador de Programa | Contiene la dirección de la siguiente instrucción. |
+| **IR / RI** | Registro de Instrucción | Contiene la instrucción en curso de ejecución. |
+| **MAR / RDM** | Registro Dirección de Memoria | Almacena la dirección de memoria a la que se va a acceder. |
+| **MBR / RIM** | Registro Intercambio de Memoria | Almacena el dato o instrucción que se lee o escribe en memoria. |
+| **AC** | Acumulador | Guarda el resultado de la última operación de la ALU. |
+| **FLAGS** | Registro de Estado | Indica condiciones como Acarreo (CF), Cero (ZF) o Desbordamiento (OF). |
+
+**EL CICLO DE INSTRUCCIÓN (FETCH-EXECUTE)**
+
+Para procesar una instrucción, la CPU sigue una secuencia lógica que debes dominar para la parte práctica del examen:
+
+1.  **Fase de Búsqueda (Fetch):** El CP envía la dirección al RDM; se lee la memoria y el dato pasa al RIM y de ahí al RI; finalmente el CP se incrementa.
+ 
+2.  **Decodificación:** La UC identifica la operación a realizar a través del decodificador.
+ 
+3.  **Lectura de Operandos:** Si la instrucción lo requiere, se buscan los datos necesarios en registros o memoria.
+ 
+4.  **Ejecución:** El secuenciador activa la ALU para operar con los datos.
+ 
+5.  **Escritura:** El resultado se guarda en el Acumulador o se envía de vuelta a la memoria principal.
+
+**TIPOS DE ARQUITECTURAS DE CPU (RISC VS CISC)**
+
+Es vital conocer la clasificación basada en el juego de instrucciones (ISC):
+- **CISC (Complex Instruction Set Computer):** Conjuntos amplios de instrucciones complejas. Se necesitan varios ciclos de reloj para ejecutar una instrucción. Ejemplo: Intel 80386.
+- **RISC (Reduced Instruction Set Computer):** Conjunto reducido de instrucciones muy simples. Cada instrucción suele ejecutarse en un solo ciclo de reloj. Son más rápidas y eficientes. Ejemplo: PowerPC.
+
+Estudia con especial atención el **Contador de Programa (CP)** y el **Registro de Instrucción (RI)**; confundirlos es el error más común del opositor en el examen de TAI. ¡Mucho éxito en tu estudio!
+
+Este epígrafe del Bloque 2 es fundamental, ya que los tribunales suelen plantear preguntas técnicas muy específicas sobre las diferencias entre la lógica cableada y la microprogramada, así como la gestión de los registros y ciclos de reloj. Para tu examen, es vital no solo conocer las definiciones, sino también las "trampas" habituales que veremos en los puntos clave de repaso.
+
+**EL JUEGO DE INSTRUCCIONES (ISC)**
+
+Antes de entrar en la comparativa, debemos definir qué estamos clasificando. El **Set de Instrucciones** o **ISC (Instruction Set Computer)** es el conjunto de órdenes elementales que un microprocesador es capaz de entender y ejecutar directamente. 
+- Cada instrucción realiza una función elemental con un número fijo de operandos y una codificación unívoca.
+- El ISC es el lenguaje nativo del hardware, al que deben traducirse los lenguajes de alto nivel mediante compiladores.
+- La clasificación principal de las CPUs modernas se basa precisamente en cómo es este conjunto de instrucciones: **CISC** o **RISC**.
+
+**TABLA COMPARATIVA: CISC VS. RISC**
+
+Para facilitar tu memorización de cara al test, utiliza este esquema comparativo:
+
+| Característica | CISC (Complex) | RISC (Reduced) |
+| --- | --- | --- |
+| **Instrucciones** | Muchas y complejas (tamaño variable). | Pocas y simples (tamaño fijo). |
+| **Lógica de Control** | Microprogramada (en memoria de control). | Cableada (directamente en hardware). |
+| **Ciclos de Reloj** | Varios ciclos por instrucción. | Idealmente un ciclo por instrucción. |
+| **Registros** | Pocos registros de propósito general. | Muchos registros de propósito general. |
+| **Acceso a Memoria** | Muchas instrucciones pueden acceder a memoria. | Solo instrucciones Load y Store. |
+| **Rendimiento** | Énfasis en la complejidad del software. | Énfasis en la velocidad del hardware. |
+
+### ARQUITECTURA CISC (COMPLEX INSTRUCTION SET COMPUTER)
+
+**Características Técnicas de CISC**
+
+- **Instrucciones Complejas:** Dispone de instrucciones que realizan tareas potentes, lo que reduce el número total de líneas en un programa.
+- **Microprogramación:** La mayoría de los procesadores CISC utilizan lógica **microprogramada**, donde las instrucciones se descomponen internamente en microórdenes almacenadas en una memoria de control.
+- **Ciclos de Reloj:** Debido a su complejidad, una única instrucción CISC suele requerir **varios ciclos de reloj** para completarse.
+- **Memoria:** Permite operaciones complejas directamente entre posiciones de memoria, sin obligar a pasar siempre por los registros internos.
+- **Ejemplos Clásicos:** Microprocesadores como el Intel 8088, 286, 386 y 486, así como la familia Motorola 68000.
+
+### ARQUITECTURA RISC (REDUCED INSTRUCTION SET COMPUTER)
+
+**Características Técnicas de RISC**
+
+- **Instrucciones Sencillas y Fijas:** Utiliza un conjunto reducido de instrucciones, todas con el mismo tamaño y formato, lo que agiliza la decodificación.
+- **Lógica Cableada:** A diferencia de CISC, RISC implementa las instrucciones directamente por **hardware (lógica cableada)**, eliminando la necesidad de microprogramación y ganando velocidad.
+- **Un ciclo por instrucción:** El objetivo de diseño es que cada instrucción se ejecute en **un solo ciclo de reloj**.
+- **Arquitectura Load/Store:** Solo las instrucciones específicas de carga (load) y almacenamiento (store) acceden a la memoria principal; el resto de las operaciones se realizan exclusivamente entre **registros de propósito general**.
+- **Gran número de registros:** Para minimizar el acceso a la memoria (que es más lenta), los procesadores RISC integran una gran cantidad de registros internos.
+- **Segmentación (Pipelining):** Esta arquitectura es ideal para técnicas de segmentación, permitiendo solapar la ejecución de varias instrucciones al dividirlas en etapas.
+
+### Métricas de rendimiento (MIPS, FLOPS)
+
+**EL RELOJ DEL SISTEMA: LA BASE DEL RENDIMIENTO**
+
+Antes de hablar de MIPS o FLOPS, debemos entender el componente que marca el ritmo: el **reloj (clock)**.
+- **Definición:** Es un circuito oscilador que genera impulsos eléctricos a intervalos constantes, sincronizando todas las operaciones de la CPU.
+- **Frecuencia (F):** Es el número de ciclos que se repiten por segundo y se mide en **Hercios (Hz)**. Actualmente, los procesadores operan en el rango de los **Gigahercios (GHz)**, lo que equivale a miles de millones de ciclos por segundo.
+- **Periodo (T) o Ciclo de Reloj:** Es el tiempo que dura un solo ciclo. Es la inversa de la frecuencia (T = 1/F). Por ejemplo, en un procesador de 1 GHz, el ciclo de reloj es de 1 nanosegundo (ns).
+- **Relación con el rendimiento:** Un procesador puede tener una frecuencia más baja que otro pero ser más potente si es capaz de realizar más microinstrucciones en cada ciclo.
+
+**MIPS (MILLONES DE INSTRUCCIONES POR SEGUNDO)**
+
+El **MIPS** es la unidad tradicional para medir la capacidad de procesamiento de un computador en términos de su lenguaje máquina.
+- **Concepto:** Indica cuántos millones de instrucciones es capaz de ejecutar la CPU en un segundo.
+- **Cálculo:** Se obtiene dividiendo la frecuencia de reloj entre el número de ciclos necesarios para ejecutar una instrucción media.
+- Ejemplo de examen: Si un microprocesador a 1 GHz ejecuta una instrucción típica en 5 ciclos de reloj, su capacidad es de **200 MIPS** (1.000 MHz / 5).
+- **Limitación:** Los MIPS no son una medida comparativa perfecta entre diferentes arquitecturas, ya que una instrucción en un procesador **CISC** (complejo) realiza más trabajo que una en un procesador **RISC** (reducido).
+
+**FLOPS (OPERACIONES EN COMA FLOTANTE POR SEGUNDO)**
+
+Cuando el ordenador realiza cálculos científicos o matemáticos complejos (trigonometría, logaritmos, números fraccionarios), se utiliza la unidad **FLOPS**.
+- **Concepto:** Mide el rendimiento de la **FPU (Unidad de Coma Flotante)** o coprocesador matemático, contando cuántas operaciones de este tipo se realizan por segundo.
+- **MFLOPS:** Es el múltiplo más común en los enunciados de examen, refiriéndose a **millones** de operaciones en coma flotante por segundo.
+- **Escala de magnitud:** Al igual que el byte, sigue la escala internacional:
+- **Gigaflops (GFLOPS):** 10^9 operaciones.
+- **Teraflops (TFLOPS):** 10^{12} operaciones.
+- **Petaflops (PFLOPS):** 10^{15} operaciones (común en supercomputadores como el Marenostrum).
+
+**MÉTRICAS AVANZADAS: CPI E IPC**
+
+Para un análisis técnico exhaustivo (nivel GSI o preguntas difíciles de TAI), debemos manejar el **CPI** y el **IPC**.
+- **CPI (Cycles Per Instruction):** Indica el número de ciclos de reloj promedio que requiere el micro para completar una instrucción. Valores típicos oscilan entre 1 y 20.
+- **IPC (Instructions Per Cycle):** Es la inversa del CPI. Indica cuántas instrucciones se completan en un solo ciclo de reloj. Gracias a técnicas como el **Pipelining** (segmentación), los procesadores modernos pueden alcanzar un IPC cercano o superior a 1 al solapar etapas de ejecución.
+- **Fórmula Maestra:** MIPS = IPC × Frecuencia de reloj (en MHz).
+
 **Fuentes:** [NIST, prefijos binarios](https://pml.nist.gov/cuu/Units/binary.html); [Unicode, UTF y BOM](https://www.unicode.org/faq/utf_bom.html); [Intel, manuales de arquitectura](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html); [UEFI Forum](https://uefi.org/specifications); [NVM Express](https://nvmexpress.org/specifications/).

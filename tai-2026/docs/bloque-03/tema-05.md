@@ -246,5 +246,299 @@ En ambos entornos un principal autenticado puede tener claims de identidad, rol 
 
 El acceso ADO.NET/JDBC de bajo nivel da control sobre SQL y resultados, útil para consultas complejas; un ORM facilita unidad de trabajo y mapeo, pero puede introducir consultas inesperadas. Una consulta sobre entidad más 50 entidades hijas con carga diferida puede producir 51 consultas: 1+50. Una proyección agregada puede reducir a una consulta, aunque join de varias colecciones puede multiplicar filas. Medir número de round trips y datos transferidos. Si la pantalla solo muestra conteo, no recuperar 50 listas. Usar migraciones con esquema versionado, probar motor y dialecto reales: EF Core/InMemory y repositorios falsos no reproducen constraints y transacciones del SGBD. En Jakarta un entorno de prueba de proveedor real valida JPQL y mapeo.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b3_5](https://github.com/gabrilov/tai/blob/main/md/b3_5.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Servlets: base del procesamiento web
+
+**Configuración y mapeo (Anotaciones vs XML)**
+
+La especificación permite configurar los Servlets de dos formas, siendo las anotaciones el método preferente desde Java EE 6.
+
+1.  **Anotación `@WebServlet`**:
+- Se coloca directamente en la clase Java.
+- Atributos clave:
+- `urlPatterns` o `value`: Define los patrones de URL que invocan al Servlet (ej. `/login`, `/api/*`).
+- `name`: Nombre lógico del Servlet.
+- `initParams`: Define parámetros de inicialización específicos mediante `@WebInitParam`
+- `asyncSupported`: Booleano que habilita el procesamiento asíncrono.
+
+    **Ejemplo de código:**
+    ```java
+    @WebServlet(name = "MiServlet", urlPatterns = {"/proceso"}, asyncSupported = true)
+    public class MiServlet extends HttpServlet { ... }
+    ```
+
+2.  **Descriptor de despliegue (`web.xml`)**:
+- Método tradicional y obligatorio en versiones antiguas (J2EE).
+- Útil para configurar servlets de terceros o sobrescribir configuraciones sin recompilar.
+- Requiere definir `<servlet>` (clase) y `<servlet-mapping>` (URL)
+
+### JAX-RS: servicios web RESTful
+
+**Inyección y Extracción de Parámetros**
+
+Una de las características más potentes de JAX-RS es la capacidad de inyectar información de la solicitud HTTP directamente en los argumentos de los métodos Java mediante anotaciones específicas. Esto evita tener que parsear manualmente la `HttpServletRequest`.
+
+1.  **`@PathParam`**: Extrae valores de la plantilla de la URI definida en `@Path`.
+- Ejemplo: Para `@Path("/users/{username}")`, el método `getUser(@PathParam("username") String user)` capturará el valor de `{username}`.
+2.  **`@QueryParam`**: Extrae parámetros de la cadena de consulta (query string) de la URL (después del `?`).
+- Ejemplo: Para `/users?role=admin`, se usa `getUsers(@QueryParam("role") String role)`.
+3.  **`@FormParam`**: Extrae datos enviados en el cuerpo de una petición POST con tipo `application/x-www-form-urlencoded` (formularios HTML).
+4.  **`@HeaderParam`** y **`@CookieParam`**: Permiten acceder a valores de cabeceras HTTP específicas y cookies respectivamente.
+5.  **`@Context`**: Inyecta objetos de contexto del entorno JAX-RS, como `UriInfo` (información completa de la URI), `HttpHeaders`, `SecurityContext` o incluso `HttpServletRequest`.
+
+### JDBC y gestión de Datasources
+
+**Arquitectura JDBC y Componentes Principales**
+
+La API JDBC se divide en dos partes fundamentales: una interfaz a nivel de aplicación (utilizada por los desarrolladores) y una interfaz de proveedor de servicios (SPI) que implementan los fabricantes de bases de datos a través de **controladores (drivers)**. Esto garantiza la independencia de la base de datos: el mismo código Java puede funcionar con Oracle, PostgreSQL o MySQL simplemente cambiando el driver.
+
+Los componentes esenciales del paquete `java.sql` incluyen:
+- **`DriverManager`**: Clase tradicional para gestionar una lista de drivers de base de datos. Actúa como una factoría de conexiones en aplicaciones standalone (fuera de un servidor de aplicaciones).
+- **`Connection`**: Representa una sesión física con la base de datos.
+- **`Statement` / `PreparedStatement`**: Objetos utilizados para enviar sentencias SQL al servidor. `PreparedStatement` es precompilado y ofrece mayor seguridad (contra inyección SQL) y rendimiento.
+- **`ResultSet`**: Representa el conjunto de resultados de una consulta, actuando como un cursor o iterador sobre los datos.
+
+### Componentes de lógica y negocio
+
+**gRPC services**
+
+**gRPC** (Google Remote Procedure Call) es un marco de trabajo moderno de alto rendimiento y código abierto que puede ejecutarse en cualquier entorno. Permite conectar servicios de manera eficiente dentro y entre centros de datos, con soporte para balanceo de carga, rastreo, verificación de estado y autenticación. En el ecosistema .NET (especialmente desde .NET Core 3.0 y consolidado en .NET 5/6/7/8), gRPC se ha convertido en el estándar de facto para la comunicación síncrona entre microservicios, reemplazando a WCF y compitiendo con REST en escenarios de alto rendimiento.
+
+### Web API: servicios REST
+
+**Arquitectura: Controladores vs Minimal APIs**
+
+En las versiones modernas de .NET (.NET 6/7/8), existen dos enfoques principales para construir servicios REST:
+
+1.  **Controladores (Enfoque Clásico y Estructurado):**
+- Se basa en clases que heredan de **`ControllerBase`**. Es fundamental para el examen distinguir que **NO** deben heredar de `Controller` (usado en MVC con vistas), ya que `Controller` añade la sobrecarga de soporte para Vistas (Razor), innecesaria en una API pura.
+- Se decoran con el atributo **`[ApiController]`**, que habilita características opinadas como la validación automática del modelo (Devuelve 400 Bad Request si el modelo es inválido) y la inferencia de orígenes de enlace (Binding).
+
+2.  **Minimal APIs (Enfoque Moderno y Ligero):**
+- Introducidas en .NET 6, permiten definir endpoints directamente en el archivo `Program.cs` usando métodos de extensión sobre `WebApplication` (`app`).
+- Reducen drásticamente el código repetitivo (boilerplate), eliminando la necesidad de clases controladoras para microservicios sencillos.
+- Ejemplo de sintaxis:
+        ```csharp
+        app.MapGet("/api/saludo", () => "Hola Mundo");
+        ```
+
+**Enrutamiento y Verbos HTTP**
+
+El enrutamiento en Web API determina qué método de la clase controladora o qué delegado (en Minimal API) debe ejecutarse para una petición específica.
+- **Attribute Routing (Enrutamiento por Atributos):** Es el estándar en Web API. Se define mediante el atributo `[Route(...)]` a nivel de controlador o acción.
+- Ejemplo: `[Route("api/[controller]")]`. El token `[controller]` se sustituye automáticamente por el nombre de la clase (menos el sufijo "Controller").
+- **Mapeo de Verbos HTTP:** Los métodos se decoran con atributos que corresponden a los verbos del protocolo HTTP, implementando la semántica REST:
+
+| Atributo | Verbo HTTP | Semántica REST (CRUD) | Idempotente |
+| --- | --- | --- | --- |
+| `[HttpGet]` | GET | **Read**: Recuperar recursos. No debe tener efectos secundarios. | Sí |
+| `[HttpPost]` | POST | **Create**: Crear un nuevo recurso. | No |
+| `[HttpPut]` | PUT | **Update**: Actualizar/Reemplazar un recurso completo. | Sí |
+| `[HttpPatch]` | PATCH | **Update**: Modificación parcial de un recurso. | No (generalmente) |
+| `[HttpDelete]` | DELETE | **Delete**: Eliminar un recurso. | Sí |
+
+### gRPC services
+
+**Arquitectura y Fundamentos Técnicos**
+
+La arquitectura de gRPC se diferencia radicalmente de los servicios REST tradicionales y se asienta sobre dos tecnologías clave que le confieren su velocidad y eficiencia:
+
+1.  **Protocolo de Transporte HTTP/2:** gRPC requiere obligatoriamente **HTTP/2**. Esto permite características avanzadas no disponibles en HTTP/1.1, como:
+- **Multiplexación:** Varias solicitudes pueden enviarse simultáneamente sobre una única conexión TCP.
+- **Streaming bidireccional:** Cliente y servidor pueden enviar flujos de mensajes simultáneamente.
+- **Compresión de cabeceras:** Uso del algoritmo HPACK para reducir el tamaño de los metadatos.
+- **Formato binario:** El transporte es inherentemente binario, no de texto.
+
+2.  **Protocol Buffers (Protobuf):** Es el mecanismo de serialización y Lenguaje de Definición de Interfaz (IDL) predeterminado.
+- **Serialización Binaria:** A diferencia de JSON o XML (texto), Protobuf serializa los datos estructurados en un formato binario extremadamente compacto. Esto reduce el ancho de banda y la carga de CPU necesaria para la serialización/deserialización.
+- **Tipado Fuerte:** Los mensajes y servicios se definen con tipos de datos estrictos, eliminando la ambigüedad en la estructura de los datos.
+
+### ADO.NET: acceso a datos de nivel bajo
+
+**Modos de Operación: Conectado vs. Desconectado**
+
+Esta distinción es crítica para el examen y define cómo se comporta la aplicación respecto a los recursos del servidor.
+
+| Característica | Modo Conectado | Modo Desconectado |
+| --- | --- | --- |
+| **Componente Clave** | `DataReader` | `DataSet` / `DataTable` |
+| **Gestión de Conexión** | La conexión debe estar **abierta** mientras se leen los datos. | La conexión se abre solo para traer los datos (`Fill`) y se cierra inmediatamente. Se reabre brevemente para guardar cambios (`Update`). |
+| **Uso de Memoria** | **Bajo**. Solo almacena una fila a la vez en el buffer. | **Alto**. Carga todos los datos consultados en la memoria del cliente/servidor. |
+| **Funcionalidad** | Lectura rápida, secuencial (adelante). No permite editar. | Navegación flexible, edición, ordenación y filtrado en memoria. |
+| **Escenario Ideal** | Listados rápidos, exportaciones, alto rendimiento. | Aplicaciones que requieren trabajar con datos offline o pasar datos entre capas. |
+
+### Entity Framework Core
+
+**Estrategias de Carga: Lazy, Eager y Explicit Loading**
+
+La gestión de cómo y cuándo se cargan los datos relacionados (relaciones entre tablas) es crítica para el rendimiento.
+
+1.  **Eager Loading (Carga Ansiosa):**
+- Se cargan los datos relacionados junto con la consulta principal en un solo viaje a la base de datos (o pocos viajes optimizados).
+- **Implementación**: Se utiliza el método **`.Include()`** y `.ThenInclude()`.
+- Comportamiento: Es el método recomendado para evitar problemas de rendimiento N+1. Estudios experimentales muestran que EF Core es muy eficiente en operaciones de lectura complejas usando esta estrategia, aunque puede consumir más memoria si se traen grafos de objetos muy grandes innecesariamente.
+
+2.  **Lazy Loading (Carga Perezosa):**
+- Los datos relacionados se cargan de forma transparente bajo demanda cuando se accede a la propiedad de navegación.
+- **Implementación**: Requiere marcar las propiedades de navegación como `virtual` e instalar el paquete `Microsoft.EntityFrameworkCore.Proxies`.
+- Consideración: **No está habilitado por defecto** en EF Core (a diferencia de EF6) para prevenir problemas de rendimiento ocultos. Puede generar el problema "N+1 selects" si no se usa con cuidado.
+
+3.  **Explicit Loading (Carga Explícita):**
+- Los datos relacionados se cargan manualmente en un momento posterior utilizando la API del `DbContext`.
+- **Implementación**: Uso de `Entry(entidad).Collection(x => x.Items).Load()`.
+- Uso: Útil cuando se necesita aplicar filtros a los datos relacionados antes de cargarlos.
+
+### Alternativas: Dapper y micro-ORMs
+
+**Concepto y arquitectura de Dapper**
+
+Dapper se define como un "mapeador de objetos simple" para .NET. Técnicamente, se implementa como un conjunto de **métodos de extensión** sobre la interfaz `IDbConnection` de ADO.NET.
+
+**Características fundamentales:**
+1.  **Ligereza y Rendimiento:** Se centra exclusivamente en mapear resultados de consultas SQL a objetos .NET (POCOs) de la forma más rápida posible, minimizando el "overhead" de traducción.
+2.  **Uso de SQL Crudo (Raw SQL):** A diferencia de EF Core, donde se usa LINQ, en Dapper el desarrollador escribe manualmente las sentencias SQL. Esto otorga un control total sobre el plan de ejecución de la consulta.
+3.  **Ausencia de Estado (Stateless):** Dapper no implementa Change Tracking (seguimiento de cambios) ni mantiene un contexto de persistencia (Unit of Work). Si se modifica un objeto recuperado, Dapper no lo sabe; el desarrollador debe lanzar explícitamente la sentencia `UPDATE`.
+4.  **Extensibilidad:** Aunque el núcleo es mínimo, existen extensiones (como `Dapper.Contrib` o `Dapper.SimpleCRUD`) que añaden funcionalidades tipo CRUD básico sin escribir SQL.
+
+**Arquitecturas Híbridas y Patrón CQRS**
+
+Dada la complementariedad de ambas tecnologías, es común encontrar arquitecturas híbridas en aplicaciones empresariales modernas .NET. Este enfoque se alinea con el principio de separación de responsabilidades, a menudo implementando una variación del patrón **CQRS (Command Query Responsibility Segregation)**:
+
+1.  **Pila de Comandos (Escritura):** Se utiliza **EF Core** para aprovechar el Change Tracking, la validación de integridad y la facilidad para persistir grafos de objetos complejos garantizando la consistencia transaccional.
+2.  **Pila de Consultas (Lectura):** Se utiliza **Dapper** para ejecutar consultas de lectura optimizadas ("vistas", reportes, listados rápidos) donde la velocidad de respuesta es crítica y no se requiere gestión de estado.
+
+### Jakarta EE: JSP y JavaServer Faces (JSF)
+
+**PrimeFaces y componentes UI**
+
+JSF define un estándar para componentes, pero permite bibliotecas de terceros que enriquecen la interfaz. **PrimeFaces** se ha consolidado como la biblioteca de componentes más extendida en el ecosistema, superando a alternativas históricas como RichFaces o ICEfaces.
+
+**Características de los Componentes UI en Jakarta Faces:**
+- **Abstracción**: Los componentes (`UIInput`, `UICommand`, `UIData`) encapsulan comportamiento y estado, separando la lógica de la representación visual (Renderers)
+- **PrimeFaces**: Ofrece más de 100 componentes ricos listos para usar, incluyendo tablas de datos dinámicas (`<p:dataTable>`), árboles, gráficos y editores de texto, con soporte nativo para **AJAX** y temas visuales
+- **AJAX Nativo (`<f:ajax>`)**: JSF permite renderizado parcial. Un componente puede actualizarse sin recargar toda la página utilizando la etiqueta `<f:ajax execute="@this" render="panelResultado"/>`
+
+### .NET: Razor Pages y ASP.NET Core MVC Views
+
+**El Motor de Vistas Razor**
+
+Razor es un lenguaje de marcado ligero que combina código HTML estándar con código C# (o VB.NET). Su característica distintiva es la **sintaxis fluida** que minimiza la "fricción" al cambiar entre el marcado y el código de programación.
+- **Sintaxis base**: Utiliza el carácter **`@`** para transicionar de HTML a C#. No requiere etiquetas de cierre explícitas para los bloques de código en la mayoría de los casos, ya que el parser es capaz de inferirlo inteligentemente
+- **Archivos**: Las vistas y páginas Razor se guardan habitualmente con la extensión **`.cshtml`** (C# HTML).
+- **Compilación**: A diferencia de tecnologías interpretadas antiguas (como el ASP clásico), las vistas Razor se compilan en clases C# (generalmente en tiempo de compilación o ejecución), lo que proporciona un alto rendimiento y tipado fuerte.
+
+**Razor Pages**
+
+Introducido como una alternativa más simplificada en ASP.NET Core, **Razor Pages** adopta un modelo **basado en páginas** (Page-Centric), similar conceptualmente al antiguo Web Forms o a archivos PHP, pero con una arquitectura moderna y estructurada.
+- **Estructura**: En lugar de separar la lógica en un Controlador y la UI en una Vista distante, Razor Pages agrupa la vista (`.cshtml`) y su lógica de manejo (`.cshtml.cs` o bloque `@code`) en una sola unidad cohesiva.
+- **PageModel**: La lógica se reside en una clase que hereda de `PageModel` (el "Code-Behind"). Aquí se definen los manejadores para los verbos HTTP (ej. `OnGet`, `OnPost`), eliminando la necesidad de un controlador mediador para lógicas simples.
+- **Directiva `@page`**: Es el elemento distintivo. Un archivo `.cshtml` debe comenzar con la directiva `@page` para ser tratado como una Razor Page y ser enrutable automáticamente basándose en su ubicación en el sistema de archivos (convención sobre configuración)
+- **Uso recomendado**: Aplicaciones centradas en el contenido, formularios sencillos y escenarios donde la fragmentación del patrón MVC añade complejidad innecesaria.
+
+### Thymeleaf en Jakarta EE
+
+**Concepto de "Plantillas Naturales" (Natural Templates)**
+
+La característica técnica distintiva de Thymeleaf es su capacidad para funcionar como **plantillas naturales**.
+- **Sintaxis no intrusiva:** A diferencia de JSP, que inserta etiquetas propietarias o scriptlets que rompen la estructura del documento, Thymeleaf utiliza **atributos HTML estándar** (habitualmente con el prefijo `th:`) para definir la lógica de presentación.
+- **Prototipado directo:** Esta sintaxis permite que los archivos de plantilla (`.html`) se puedan abrir y visualizar correctamente en un navegador web sin necesidad de ejecutar el servidor de aplicaciones. El navegador simplemente ignora los atributos `th:*` desconocidos y muestra los datos de ejemplo estáticos definidos en la plantilla.
+
+### JavaFX y Swing (Java)
+
+**JavaFX**
+
+**JavaFX** es la tecnología destinada a reemplazar a Swing como el estándar para el desarrollo de **Rich Client Applications (RIA)** y aplicaciones de escritorio modernas en Java. Su diseño se centra en el rendimiento gráfico (aceleración por hardware) y la productividad del desarrollador.
+- **Separación de Diseño y Lógica (FXML):**
+    A diferencia de Swing, donde la interfaz suele construirse mediante código Java imperativo, JavaFX introduce **FXML**, un lenguaje declarativo basado en XML. FXML se utiliza para definir la estructura estática de la interfaz de usuario, permitiendo una separación limpia entre la vista (diseño) y la lógica de control (clases Java/Kotlin).
+- **Estilización con CSS:**
+    JavaFX adopta estándares web para el diseño visual. Permite utilizar **CSS (Cascading Style Sheets)** para definir el estilo de los componentes (colores, fuentes, bordes), lo que facilita enormemente la personalización y permite que diseñadores gráficos trabajen en la interfaz sin tocar el código Java.
+- **Capacidades Multimedia:**
+    Ofrece soporte nativo y robusto para gráficos 2D y 3D, reproducción de audio/video y animaciones avanzadas, superando las capacidades limitadas de JFC/Swing en estos aspectos.
+
+### WPF, WinForms y .NET MAUI (.NET)
+
+**Windows Presentation Foundation (WPF)**
+
+Introducido en .NET Framework 3.0, **WPF** representó un cambio de paradigma radical respecto a WinForms, separando completamente la definición de la interfaz de la lógica de negocio,
+- **XAML (eXtensible Application Markup Language):**
+    Es el núcleo de WPF. Se trata de un lenguaje declarativo basado en XML que permite definir la interfaz de usuario, los enlaces de datos (bindings) y los recursos visuales sin escribir código compilado. Esto permite que diseñadores y programadores trabajen en paralelo,
+- **Arquitectura:**
+- **Independencia de Resolución:** Utiliza gráficos vectoriales renderizados mediante **DirectX**, aprovechando la aceleración por hardware de la GPU para gráficos 2D, 3D, animaciones y efectos, superando las limitaciones de GDI+,
+- **Enlace de Datos (Data Binding):** Posee un motor de binding muy potente que facilita la implementación del patrón **MVVM (Model-View-ViewModel)**, favoreciendo la testabilidad y el desacoplamiento,
+- **Sistema de Estilos:** Similar a CSS para la web, permite definir plantillas (Templates) y estilos globales para los controles, permitiendo una personalización visual completa ("Lookless controls")
+
+### Dependency Injection en .NET Core: ciclo de vida de servicios
+
+**Fundamentos del Contenedor**
+
+El sistema se basa en dos abstracciones principales ubicadas en el espacio de nombres `Microsoft.Extensions.DependencyInjection`:
+
+1.  **`IServiceCollection`**: Actúa como el registro de definiciones. Es la lista donde el desarrollador define qué servicios estarán disponibles y con qué ciclo de vida. Se configura típicamente en el arranque de la aplicación (anteriormente `Startup.cs`, ahora `Program.cs` en el modelo Minimal Hosting)
+2.  **`IServiceProvider`**: Es el contenedor construido que se encarga de resolver las dependencias. Una vez construida la `IServiceCollection`, el `IServiceProvider` crea e inyecta las instancias solicitadas basándose en las definiciones registradas.
+
+### .NET: appsettings.json, variables de entorno y opciones
+
+**Ficheros de Configuración: appsettings.json**
+
+El archivo `appsettings.json` es el mecanismo predeterminado y más común para definir la configuración estructural de la aplicación. Utiliza el formato **JSON**, lo que permite representar datos jerárquicos y complejos de forma más natural que el antiguo XML.
+- **Estructura:** Se organiza en secciones y claves. Es común encontrar secciones para el registro de eventos (`Logging`), cadenas de conexión (`ConnectionStrings`) o configuraciones específicas de módulos (e.g., `Auth0`).
+- **Transformación por Entorno:** .NET carga los archivos en un orden específico, permitiendo la sobreescritura de valores según el entorno de ejecución (`ASPNETCORE_ENVIRONMENT`).
+    1.  `appsettings.json` (Configuración base global).
+    2.  `appsettings.{Environment}.json` (e.g., `appsettings.Development.json`). Los valores aquí definidos **sobrescriben** a los del archivo base.
+
+**Ejemplo de estructura típica:**
+```json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Auth0": {
+    "Domain": "mi-dominio.auth0.com",
+    "ClientId": "mi-client-id"
+  }
+}
+```
+
+**El Patrón de Opciones (Options Pattern)**
+
+El acceso a los valores de configuración mediante cadenas de texto (ej. `configuration["Auth0:Domain"]`) es propenso a errores tipográficos y difícil de mantener. Para solucionar esto, .NET implementa el **Patrón de Opciones** mediante la interfaz `IOptions<T>`.
+
+Este patrón permite mapear una sección de la configuración a una **clase C# fuertemente tipada** (POCO - Plain Old CLR Object).
+
+**Ventajas principales:**
+1.  **Seguridad de Tipos:** Se trabaja con propiedades de clase (`options.Domain`) en lugar de cadenas mágicas.
+2.  **Validación:** Permite validar los datos de configuración al inicio de la aplicación (ej. asegurar que una URL no esté vacía).
+3.  **Separación de Responsabilidades:** Las clases solo dependen de la configuración que necesitan, cumpliendo el Principio de Segregación de Interfaces (ISP).
+
+**Implementación:**
+
+1.  **Definición de la clase:**
+    ```csharp
+    public class Auth0Options
+    {
+        public string Domain { get; set; }
+        public string ClientId { get; set; }
+    }
+    ```
+2.  **Registro y Vinculación (Binding) en `Program.cs`:**
+    ```csharp
+    // Vincula la sección "Auth0" del JSON a la clase Auth0Options
+    builder.Services.Configure<Auth0Options>(builder.Configuration.GetSection("Auth0"));
+    
+    // O mediante enlace manual en tiempo de ejecución
+    builder.Services.AddAuthentication().AddJwtBearer(options => {
+        // Lectura directa (menos recomendada que IOptions)
+        options.Authority = builder.Configuration["Auth0:Domain"]; 
+    });
+    ```
 
 **Fuentes:** [Jakarta EE: especificaciones](https://jakarta.ee/specifications/); [tutorial Jakarta EE](https://jakarta.ee/learn/); [Microsoft Learn: .NET](https://learn.microsoft.com/dotnet/); [ASP.NET Core](https://learn.microsoft.com/aspnet/core/); [EF Core](https://learn.microsoft.com/ef/core/); [ECMA-335](https://ecma-international.org/publications-and-standards/standards/ecma-335/). Ejemplos y explicación originales.

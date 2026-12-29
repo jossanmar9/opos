@@ -101,4 +101,267 @@ Dimensionamiento de una copia de 600 GiB en ventana de 4 horas: 600 * 2^30 * 8 /
 
 Para voz, una codificación de 64 kbit/s con intervalos de 20 ms produce 160 bytes de carga por paquete. Con IP v4 20, UDP 8, RTP 12, tamaño IP 200 bytes, a 50 paquetes/s: 80 kbit/s antes de cabeceras de enlace/túnel. En Ethernet sin etiqueta, añadir 18 bytes de trama y 20 bytes equivalentes de preámbulo/IFG; tasa aproximada 95,2 kbit/s por dirección, más RTCP y demás overhead. Treinta llamadas simultáneas requieren aproximadamente 2,86 Mbit/s por dirección bajo hipótesis. A pesar de tasa baja frente a un enlace gigabit, cola excesiva y pérdida pueden deteriorar audio. Los buffers de jitter compensan variación aumentando retardo; no eliminan pérdida. QoS clasifica y prioriza pero debe respetar políticas y capacidad.
 
+## Ingeniería básica del enlace y dimensionamiento de comunicaciones
+
+### Potencia, decibelios y presupuesto de enlace
+
+La pérdida en un enlace de comunicaciones suele representarse en decibelios (dB), una unidad logarítmica de relación. Cuando se compara potencia, la ganancia en dB se calcula como 10 veces el logaritmo decimal del cociente entre potencia de salida y de entrada. Una ganancia de 3 dB aproxima una duplicación de potencia; una pérdida de 3 dB aproxima una reducción a la mitad. La magnitud dBm, en cambio, expresa una potencia referida a 1 mW: 0 dBm equivale a 1 mW y 10 dBm a 10 mW. No se debe sumar potencias absolutas expresadas en dBm como si fueran valores lineales.
+
+Un presupuesto de enlace permite comparar las pérdidas previstas con las características de transmisor y receptor. En una fibra ficticia, el transmisor emite a −2 dBm y el receptor necesita al menos −18 dBm. El presupuesto máximo de pérdidas es 16 dB. Si la fibra pierde 5 dB, los conectores en conjunto 2 dB y los empalmes 1 dB, las pérdidas estimadas son 8 dB. Quedan 8 dB de margen antes de considerar otras penalizaciones y tolerancias. Si se reserva un margen de ingeniería de 3 dB, el margen disponible es 5 dB. Debe contrastarse también la potencia máxima admisible por el receptor; una señal excesivamente intensa puede saturarlo.
+
+Una medida de potencia óptica evalúa la señal en el punto de medida; un reflectómetro óptico en el dominio del tiempo (OTDR) permite localizar eventos a lo largo de un enlace midiendo reflexiones y retrodispersión. Los resultados se interpretan con las especificaciones del enlace, el tipo de fibra, la longitud de onda utilizada y las condiciones de instalación. El proceso de diagnóstico se realiza con medios adecuados, sin mirar directamente a conectores ópticos activos.
+
+### Tramas, símbolos y ancho de banda
+
+La tasa de símbolos se expresa en baudios, mientras que la velocidad de información se expresa en bit/s. Si M símbolos diferentes representan estados distinguibles y se utilizan todos de manera ideal, cada símbolo puede codificar log2(M) bits. Por ejemplo, con cuatro estados se pueden codificar dos bits por símbolo; una tasa de 1.000 símbolos/s daría una tasa bruta ideal de 2.000 bit/s. En sistemas reales se aplican códigos, redundancia, pilotos y mecanismos de sincronización, por lo que la tasa de datos útiles puede ser inferior.
+
+El ancho de banda físico se expresa en Hz y describe un intervalo de frecuencias, no equivale automáticamente a una velocidad en bit/s. La modulación permite transmitir información mediante variaciones controladas de una portadora. En una modulación por amplitud se modifica la amplitud, en una por frecuencia se modifica la frecuencia y en una por fase se modifica la fase. Una constelación QAM combina amplitud y fase para representar distintos símbolos. Aumentar el número de estados puede incrementar los bits por símbolo, pero también exige una separación suficiente frente a ruido y distorsión.
+
+El teorema de Shannon establece un límite ideal de capacidad de un canal con ruido en función del ancho de banda y de la relación señal/ruido. Es una cota teórica, no una velocidad garantizada de un producto o de un operador. Por ejemplo, no se puede afirmar que duplicar el número de antenas siempre duplique el caudal de un enlace inalámbrico: la propagación, interferencias, condiciones de canal y protocolo influyen en el resultado.
+
+### Acceso radioeléctrico y planificación
+
+Las comunicaciones inalámbricas comparten un medio que está sujeto a interferencias, atenuación, reflexiones y obstáculos. Las ondas pueden seguir diferentes trayectorias antes de llegar al receptor, provocando propagación multitrayecto. En un edificio con varias plantas, una señal recibida con alta potencia no asegura buena calidad si existe interferencia de otros equipos o un medio muy ocupado. La planificación debe valorar cobertura, capacidad, reutilización de frecuencias y coexistencia con otras redes.
+
+En redes móviles, el área de cobertura se organiza en células y el dispositivo se comunica con la infraestructura de acceso. La movilidad implica mecanismos para mantener o restablecer conectividad al pasar de una zona a otra. La gestión de la movilidad no es idéntica a la de una red Wi-Fi doméstica: deben considerarse la infraestructura de operador, las tecnologías de acceso, la autenticación y las características del servicio. La separación entre red de acceso y núcleo ayuda a entender dónde se realizan funciones de radio y de encaminamiento o gestión de sesiones.
+
+Las redes celulares emplean distintas técnicas de multiplexación y acceso. OFDM divide una banda en numerosas subportadoras ortogonales; OFDMA permite asignar subconjuntos de recursos a diferentes usuarios. MIMO utiliza múltiples antenas para mejorar capacidad o fiabilidad según el diseño y las condiciones del canal. Ninguna de estas técnicas implica que todos los dispositivos reciban permanentemente la velocidad máxima anunciada.
+
+### Dimensionamiento por aplicación
+
+Para una videoconferencia no basta con calcular el caudal máximo. Hay que considerar tráfico en los dos sentidos, latencia, variación de retardo y pérdida de paquetes. Supón que 30 puestos realizan sesiones con un caudal medio estimado de 2 Mbit/s de subida cada uno: la demanda conjunta media sería de 60 Mbit/s. Añadir margen para fluctuaciones, señalización, audio, otros servicios y sobrecarga. Si la conexión dispone de 100 Mbit/s simétricos, no se garantiza que todas las sesiones funcionen en condiciones óptimas: el cuello de botella podría encontrarse en la red local o en otra parte del recorrido.
+
+El retardo de propagación depende de la distancia y velocidad de la señal; el retardo de transmisión depende del tamaño de la unidad transmitida y de la velocidad del enlace; el tiempo de encolado depende de la carga; el procesamiento depende de los equipos. Un paquete de 1.500 bytes contiene 12.000 bits. Su retardo ideal de serialización en un enlace de 10 Mbit/s es 1,2 ms, sin contar otras demoras. En un enlace de 1 Gbit/s sería 12 microsegundos. Reducir el tiempo de serialización no elimina necesariamente una cola congestionada.
+
+La detección de errores mediante CRC permite identificar muchas alteraciones accidentales de una trama; no es una firma criptográfica ni prueba de autenticidad. La corrección de errores hacia adelante añade redundancia para recuperar ciertos errores sin retransmisión, mientras los mecanismos ARQ utilizan confirmaciones y retransmisiones. En una aplicación interactiva, retransmitir puede introducir un retardo incompatible con la utilidad de la información, por lo que la estrategia se elige según requisitos.
+
+| Indicador | Uso correcto |
+|---|---|
+| SNR | Relación entre señal y ruido |
+| BER | Proporción de bits erróneos |
+| RSSI | Indicador de potencia de señal recibida, según implementación |
+| Latencia | Tiempo de tránsito |
+| Jitter | Variación del retardo |
+| Goodput | Caudal de datos útiles de la aplicación |
+
+Un caso de examen debe indicar qué magnitud se ha medido, en qué punto, durante qué periodo y qué aplicación se pretende soportar. La elección de medio y tecnología debe justificarse por distancia, rendimiento, disponibilidad, entorno de instalación y mantenimiento, sin confundir ancho de banda nominal con rendimiento operativo.
+
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_4](https://github.com/gabrilov/tai/blob/main/md/b4_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Tipos de transmisión: unicast, multicast y broadcast
+
+**Unicast (Difusión única o Punto a Punto)**
+
+Es el método de transmisión "uno a uno" (**1:1**). Un único emisor envía datos a un único receptor identificado por su dirección de red única.
+- **Funcionamiento**: El paquete se envía desde un host origen a un host destino específico. Si el emisor necesita enviar la misma información a varios receptores, debe generar una copia independiente del paquete para cada uno, lo que puede saturar el ancho de banda si el número de receptores es elevado.
+- **Uso típico**: Es el modo predominante en Internet y redes LAN para servicios como navegación web (HTTP), transferencia de archivos (FTP), correo electrónico (SMTP) y sesiones de terminal (Telnet/SSH).
+- **Protocolos asociados**: TCP (siempre unicast por naturaleza de conexión) y UDP (puede ser unicast).
+
+**Broadcast (Difusión total)**
+
+Es el método de transmisión "uno a todos" (**1:Todos**). Un emisor envía datos a **todos** los dispositivos conectados en el mismo segmento de red o dominio de difusión (broadcast domain).
+- **Funcionamiento**:
+- **Nivel 2 (Enlace)**: Se utiliza la dirección MAC de difusión `FF:FF:FF:FF:FF:FF`. Los conmutadores (switches) reenvían estas tramas por todos sus puertos activos, excepto por el que se recibió.
+- **Nivel 3 (Red)**: En IPv4, se utiliza la dirección IP de difusión de la red (ej. `192.168.1.255` para una red `/24`) o la dirección `255.255.255.255` (difusión limitada).
+- **Uso típico**: Fundamental para protocolos de descubrimiento y configuración automática en redes LAN, como **ARP** (para descubrir la MAC asociada a una IP) y **DHCP** (cuando un cliente busca servidor para obtener IP).
+- **Limitaciones**: El tráfico de broadcast interrumpe a todas las CPUs de la red (que deben procesar el paquete para ver si les interesa) y puede provocar "tormentas de broadcast" que degradan el rendimiento hasta colapsar la red (especialmente si hay bucles no controlados por STP). **Importante**: Los routers bloquean el tráfico de broadcast por defecto, delimitando el dominio de difusión.
+
+**Multicast (Multidifusión)**
+
+Es el método de transmisión "uno a varios" (**1:N**). Un emisor envía una sola copia de los datos, y la red (routers y switches) se encarga de replicarla solo para el grupo de receptores que han solicitado explícitamente recibirla.
+- **Funcionamiento**: Permite enviar información a un "grupo de interesados" sin saturar a los nodos que no participan. Es mucho más eficiente que el unicast para envíos masivos y menos intrusivo que el broadcast.
+- **Direccionamiento**:
+- **IPv4**: Utiliza direcciones de **Clase D** (Rango `224.0.0.0` a `239.255.255.255`).
+- **IPv6**: Utiliza direcciones que comienzan por `FF00::/8`.
+- **Protocolos clave**:
+- **IGMP** (Internet Group Management Protocol): Usado por los hosts para informar a su router local de que quieren unirse a un grupo multicast.
+- **PIM** (Protocol Independent Multicast): Usado entre routers para encaminar el tráfico multicast.
+- **Uso típico**: Streaming de vídeo, IPTV, videoconferencias corporativas, actualizaciones de sistemas masivas y radio por Internet.
+
+**Cuadro comparativo de tipos de transmisión**
+
+- Característica: **Relación**; Unicast: 1 a 1; Broadcast: 1 a Todos; Multicast: 1 a Grupo (N); Anycast: 1 a 1 (el más cercano)
+- Característica: **Eficiencia ancho banda**; Unicast: Baja (en envíos masivos); Broadcast: Muy Baja (satura la red); Multicast: Alta (envío único); Anycast: Alta (ruta óptima)
+- Característica: **Destino IPv4**; Unicast: IP específica (Clase A, B, C); Broadcast: 255.255.255.255 o dir. red; Multicast: Clase D (224.x.x.x); Anycast: No estándar (BGP trick)
+- Característica: **Destino IPv6**; Unicast: Unicast Address; Broadcast: **No existe**; Multicast: `FF00::/8`; Anycast: Unicast asignada a varios
+- Característica: **Ejemplo real**; Unicast: Navegar web (HTTP); Broadcast: Petición ARP / DHCP; Multicast: TV por IP (IPTV); Anycast: DNS (8.8.8.8)
+
+### Medios de transmisión: cableado estructurado y redes inalámbricas
+
+**A. Elementos y Subsistemas**
+
+Siguiendo los estándares internacionales (como TIA/EIA-568), el cableado se organiza jerárquicamente en subsistemas funcionales:
+
+```text
+Estructura Jerárquica del Cableado
+│
+├── Subsistema de Campus (Backbone de Campus)
+│   ├── Interconecta edificios separados.
+│   └── Medio típico: Fibra óptica (topología de doble anillo para redundancia).
+│
+├── Subsistema Vertical (Backbone de Edificio)
+│   ├── Interconecta las plantas del edificio (subsistemas horizontales).
+│   └── Medio típico: Fibra óptica o pares trenzados de alta velocidad.
+│
+├── Subsistema Horizontal (de Planta)
+│   ├── Distribución desde el armario (Rack) hasta la roseta del usuario.
+│   ├── Topología física en estrella.
+│   └── Medio típico: Cable par trenzado (UTP/STP/FTP) Categoría 6/6A.
+│
+└── Área de Trabajo (Puesto de Usuario)
+    ├── Elementos finales: Latiguillos (patch cords), rosetas y equipos.
+```
+
+**Componentes físicos clave:**
+- **Rack (Armario de comunicaciones):** Estructura que centraliza las conexiones. Aloja paneles de parcheo (patch panels) y electrónica de red (switches).
+- **Latiguillos (Patch cords):** Cables cortos y flexibles para conectar equipos a la roseta o realizar puentes en el rack.
+- **Canaletas:** Conducciones protectoras para el tendido del cableado.
+
+**B. Medios de transmisión en cobre (Par Trenzado)**
+
+Es el medio más extendido en el subsistema horizontal. Consiste en hilos de cobre aislados y entrelazados (trenzados) para anular las interferencias electromagnéticas (EMI) y la diafonía (crosstalk).
+
+**Tipos según el apantallamiento:**
+- **UTP (Unshielded Twisted Pair):** Sin apantallamiento. Flexible y económico, pero sensible a interferencias. Es el estándar en entornos de oficina normales.
+- **FTP (Foiled Twisted Pair):** Pantalla global de aluminio.
+- **STP (Shielded Twisted Pair):** Malla metálica recubriendo cada par o el conjunto. Requiere conexión a tierra. Mayor inmunidad al ruido pero más rígido y caro.
+
+**Clasificación por Categorías (Ancho de banda y Velocidad)**
+Es fundamental para el examen conocer las prestaciones de cada categoría según los estándares TIA/EIA e ISO:
+
+- Categoría: **Cat 5e**; Frecuencia (Ancho de Banda): 100 MHz; Velocidad Típica: 1 Gbps (1000Base-T); Distancia Máx.: 100 m; Aplicación Principal: Estándar base (obsoleto en nuevas instalaciones).
+- Categoría: **Cat 6**; Frecuencia (Ancho de Banda): **250 MHz**; Velocidad Típica: 1 Gbps / 10 Gbps; Distancia Máx.: 100 m / 55 m; Aplicación Principal: Estándar actual en oficinas.
+- Categoría: **Cat 6A**; Frecuencia (Ancho de Banda): 500 MHz; Velocidad Típica: 10 Gbps (10GBASE-T); Distancia Máx.: 100 m; Aplicación Principal: Centros de datos y nuevas oficinas.
+- Categoría: **Cat 7**; Frecuencia (Ancho de Banda): 600 MHz; Velocidad Típica: 10 Gbps; Distancia Máx.: 100 m; Aplicación Principal: Entornos de alta interferencia (siempre apantallado).
+- Categoría: **Cat 8**; Frecuencia (Ancho de Banda): 2000 MHz; Velocidad Típica: 25/40 Gbps; Distancia Máx.: 30 m; Aplicación Principal: Data Centers (distancias cortas).
+
+(Nota: Cat 6 soporta 10 Gbps solo en distancias cortas, típicamente hasta 37-55 metros).
+
+**Código de colores (T568B):**
+El orden de los pares en el conector RJ45 es crítico:
+1. Blanco-Naranja, 2. Naranja, 3. Blanco-Verde, 4. Azul, 5. Blanco-Azul, 6. Verde, 7. Blanco-Marrón, 8. Marrón.
+
+**C. Fibra Óptica**
+
+Medio de transmisión basado en la luz, totalmente **inmune a interferencias electromagnéticas (EMI)**, con menor atenuación y capacidad para grandes distancias. Se compone de núcleo (core), revestimiento (cladding) y cubierta. El núcleo tiene un índice de refracción mayor que el revestimiento para confinar la luz.
+
+**Tipos de Fibra:**
+
+- Tipo: **Monomodo (SMF)**; Diámetro Núcleo: ~9 micras; Propagación: Un solo rayo de luz (modo axial).; Distancia/Uso: **Larga distancia** (> 10 Km). Campus, WAN.; Fuente de Luz: Láser
+- Tipo: **Multimodo (MMF)**; Diámetro Núcleo: 50 / 62.5 micras; Propagación: Múltiples rayos (modos).; Distancia/Uso: Corta/Media distancia (< 500 m). LAN, Backbone edificio.; Fuente de Luz: LED / Láser (VCSEL)
+
+**Conectores comunes:**
+- **ST / SC:** Conectores clásicos (ST de bayoneta, SC cuadrado de inserción).
+- **LC:** Conector de factor de forma pequeño (SFF), muy común en alta densidad.
+- **MPO/MTP:** Multifibra para alta velocidad (40G/100G).
+
+**A. Estándares IEEE 802.11 (Wi-Fi)**
+
+Es vital distinguir las bandas de frecuencia y velocidades teóricas:
+
+- Estándar: **802.11b**; Año: 1999; Frecuencia: 2.4 GHz; Velocidad Máx. (Teórica): 11 Mbps; Características Clave: Pionero, baja velocidad.
+- Estándar: **802.11a**; Año: 1999; Frecuencia: 5 GHz; Velocidad Máx. (Teórica): 54 Mbps; Características Clave: Menos alcance, menos interferencias.
+- Estándar: **802.11g**; Año: 2003; Frecuencia: 2.4 GHz; Velocidad Máx. (Teórica): 54 Mbps; Características Clave: Compatible con 802.11b.
+- Estándar: **802.11n (Wi-Fi 4)**; Año: 2009; Frecuencia: 2.4 / 5 GHz; Velocidad Máx. (Teórica): 600 Mbps; Características Clave: Introduce **MIMO** (Múltiples antenas).
+- Estándar: **802.11ac (Wi-Fi 5)**; Año: 2013; Frecuencia: 5 GHz; Velocidad Máx. (Teórica): ~1.3 - 6.9 Gbps; Características Clave: Solo 5 GHz, MU-MIMO, mayor ancho de canal.
+- Estándar: **802.11ax (Wi-Fi 6)**; Año: 2019; Frecuencia: 2.4 / 5 / 6 GHz; Velocidad Máx. (Teórica): 9.6 Gbps; Características Clave: Eficiencia (OFDMA), Wi-Fi 6E usa banda 6 GHz.
+- Estándar: **802.11be (Wi-Fi 7)**; Año: 2024; Frecuencia: 2.4 / 5 / 6 GHz; Velocidad Máx. (Teórica): ~23 Gbps; Características Clave: MLO (Multi-Link Operation), 320 MHz ancho canal.
+
+### Puntos de acceso inalámbrico
+
+**Definición y modos de operación**
+
+Un **Punto de Acceso Inalámbrico (WAP o AP)** es un dispositivo de interconexión que permite que dispositivos inalámbricos (estaciones) se conecten a una red cableada mediante estándares de comunicación por radiofrecuencia (generalmente la familia IEEE 802.11). Actúa como un puente entre el medio inalámbrico y la red Ethernet convencional.
+
+**Topologías y Modos de Funcionamiento:**
+El estándar IEEE 802.11 define fundamentalmente dos modos de arquitectura de red,:
+
+1.  **Modo Infraestructura (BSS - Basic Service Set):**
+- Es el modo más común en entornos empresariales.
+- Las comunicaciones entre los clientes inalámbricos no son directas, sino que pasan obligatoriamente a través del AP, que actúa como intermediario o estación base.
+- El AP transmite una trama de administración ("beacon") que contiene el **SSID** (Service Set Identifier), el identificador único de la red que los clientes deben conocer para asociarse.
+2.  **Modo Ad-Hoc (IBSS - Independent Basic Service Set):**
+- Configuración descentralizada donde los dispositivos se comunican directamente entre sí (punto a punto) sin necesidad de un AP ni de infraestructura cableada de soporte.
+- Es útil para redes temporales pequeñas o de emergencia.
+
+**Arquitectura de Gestión: Controladoras (WLC) y CAPWAP**
+
+En entornos corporativos ("Campus"), la gestión de cientos de APs individuales es inviable. Se utiliza una arquitectura centralizada basada en **Controladoras de LAN Inalámbrica (WLC)**.
+- **AP Ligero (Lightweight):** El AP pierde inteligencia autónoma y depende de la WLC para la configuración, políticas de seguridad y gestión del espectro de radiofrecuencia.
+- **Protocolo CAPWAP:** (Control and Provisioning of Wireless Access Points). Es el protocolo estándar utilizado para la comunicación entre el AP y la WLC.
+- Establece túneles seguros (usando **DTLS** - Datagram Transport Layer Security) para encapsular tanto el tráfico de control como, opcionalmente, el de datos de los usuarios.
+- Permite centralizar funciones críticas como la autenticación, la gestión de interferencias y el roaming (itinerancia) de usuarios entre distintos APs sin perder la sesión.
+
+**Modelos de despliegue avanzados:**
+- **Modo Local:** El AP y la WLC están en el mismo sitio físico; todo el tráfico viaja tunelizado hasta la controladora central.
+- **FlexConnect:** Ideal para oficinas remotas. El AP puede conmutar el tráfico de datos localmente (sin enviarlo a la central) si la conexión con la WLC se pierde, manteniendo la operatividad crítica.
+
+**Estándares IEEE 802.11 (Wi-Fi)**
+
+La evolución de los puntos de acceso viene marcada por las enmiendas al estándar IEEE 802.11, que definen las velocidades, frecuencias y tecnologías de modulación.
+
+- Estándar: **802.11b**; Denominación: Wi-Fi 1; Frecuencia: 2.4 GHz; Velocidad Máx. (Teórica): 11 Mbps; Tecnología Clave: DSSS (Espectro ensanchado)
+- Estándar: **802.11g**; Denominación: Wi-Fi 3; Frecuencia: 2.4 GHz; Velocidad Máx. (Teórica): 54 Mbps; Tecnología Clave: OFDM, compatible con 'b'
+- Estándar: **802.11a**; Denominación: Wi-Fi 2; Frecuencia: 5 GHz; Velocidad Máx. (Teórica): 54 Mbps; Tecnología Clave: Menos interferencias, menos alcance
+- Estándar: **802.11n**; Denominación: Wi-Fi 4; Frecuencia: 2.4 / 5 GHz; Velocidad Máx. (Teórica): 600 Mbps; Tecnología Clave: **MIMO** (Múltiples antenas)
+- Estándar: **802.11ac**; Denominación: Wi-Fi 5; Frecuencia: 5 GHz; Velocidad Máx. (Teórica): 6.9 Gbps; Tecnología Clave: MU-MIMO, canales más anchos
+- Estándar: **802.11ax**; Denominación: Wi-Fi 6 / 6E; Frecuencia: 2.4/5/**6 GHz**; Velocidad Máx. (Teórica): 9.6 Gbps; Tecnología Clave: OFDMA, eficiencia en alta densidad
+- Estándar: **802.11be**; Denominación: **Wi-Fi 7**; Frecuencia: 2.4/5/6 GHz; Velocidad Máx. (Teórica): ~23 Gbps; Tecnología Clave: MLO (Multi-Link Operation)
+
+**Seguridad en el Acceso (WPA3 y 802.1X)**
+
+La seguridad es el aspecto más crítico en la configuración de APs debido a que el medio de transmisión (el aire) es accesible públicamente.
+
+**Evolución de los protocolos de cifrado:**
+1.  **WEP:** Obsoleto y altamente inseguro. Usaba cifrado estático fácilmente rompible.
+2.  **WPA2 (802.11i):** Estándar actual mínimo. Utiliza cifrado **AES** (Advanced Encryption Standard) con protocolo CCMP.
+3.  **WPA3:** El estándar más reciente y obligatorio para **Wi-Fi 6E** y **Wi-Fi 7**. Introduce mejoras críticas,:
+- **WPA3-Personal:** Sustituye la clave precompartida tradicional por **SAE** (Simultaneous Authentication of Equals), que protege contra ataques de diccionario y fuerza bruta pasivos.
+- **WPA3-Enterprise:** Para entornos corporativos de alta seguridad, introduce la suite criptográfica de 192 bits (Suite B) y hace obligatorio el uso de **PMF** (Protected Management Frames) para evitar ataques de desconexión y honeypots.
+- **OWE (Enhanced Open):** Cifrado oportunista para redes abiertas (como aeropuertos) que cifra el tráfico sin necesidad de contraseña.
+
+**Autenticación Corporativa (802.1X):**
+En entornos empresariales, los APs no validan contraseñas locales. Actúan como autenticadores que reenvían las credenciales del usuario a un servidor **RADIUS** (como Cisco ISE o Microsoft NPS) usando el estándar **IEEE 802.1X**.
+
+### Fundamentos de monitorización
+
+**Métricas de red (latencia, jitter, pérdida de paquetes)**
+
+El rendimiento de una red de comunicaciones y su Calidad de Servicio (QoS - Quality of Service) se evalúan de forma objetiva mediante un conjunto de métricas técnicas fundamentales. Estas métricas determinan la capacidad de la infraestructura para soportar el tráfico y tienen un impacto directo y proporcional sobre la Calidad de Experiencia (QoE - Quality of Experience), que es la percepción subjetiva de satisfacción por parte del usuario final.
+
+Las arquitecturas modernas, que integran servicios convergentes (datos, voz y vídeo), exigen un control riguroso de las siguientes métricas, ya que las aplicaciones en tiempo real son extremadamente sensibles a sus variaciones.
+
+### Métricas de red (latencia, jitter, pérdida de paquetes)
+
+**Latencia (Delay)**
+
+La **latencia** o retardo es el tiempo total que tarda un paquete de datos en viajar desde su nodo de origen hasta su nodo de destino a través de la red. Frecuentemente también se mide como el tiempo de ida y vuelta (RTT - Round Trip Time).
+- **Impacto operativo:** Una latencia alta reduce drásticamente la capacidad de respuesta de las aplicaciones. Es un factor crítico para los servicios en tiempo real; por ejemplo, las comunicaciones de Voz sobre IP (VoIP) requieren latencias consistentes por debajo de los 100 milisegundos (ms) para mantener una calidad de llamada aceptable.
+- **Entornos críticos:** En sistemas de automatización industrial, robótica o telemedicina, retrasos ínfimos (incluso del 1% del tiempo de un ciclo de transmisión) pueden provocar desajustes graves, errores de movimiento o fallos de seguridad.
+- **Diagnóstico:** Tradicionalmente, la conectividad y la latencia (RTT) a nivel de red (Capa 3) se miden utilizando herramientas activas como el comando `ping`, el cual envía paquetes de solicitud de eco (Echo Request) del protocolo ICMP.
+
+**Jitter (Fluctuación del retardo)**
+
+El **jitter** se define como la variabilidad o fluctuación en el tiempo de llegada de los paquetes de un mismo flujo de datos; es decir, la desviación del tiempo de recepción de un paquete respecto a su tiempo esperado. 
+- **Comportamiento:** En una red ideal, si un origen envía paquetes cada 10 ms, el destino debería recibirlos exactamente cada 10 ms. Sin embargo, debido a las variaciones en las colas de procesamiento de los enrutadores intermedios, un paquete puede tardar 20 ms y el siguiente 30 ms. Esa diferencia es el jitter.
+- **Impacto operativo:** Aunque la latencia media global de una red sea baja, un jitter elevado introduce una inestabilidad severa en la entrega de datos. Esto degrada gravemente las comunicaciones en vivo, provocando cortes en el audio (audio dropouts) o artefactos visuales y saltos en la reproducción de vídeo (choppy media playback).
+- **Mitigación:** Para compensar el jitter, los dispositivos receptores implementan "búferes de jitter" (jitter buffers) que almacenan temporalmente los paquetes entrantes para reproducirlos a un ritmo constante, a costa de añadir una ligera latencia general a la comunicación.
+
+**Pérdida de Paquetes (Packet Loss)**
+
+La **pérdida de paquetes** es la proporción o porcentaje de paquetes de datos transmitidos que no logran llegar a su destino.
+- **Causas principales:** Generalmente es provocada por la congestión en los búferes de los switches o routers (cuando la tasa de tráfico entrante excede la capacidad de procesamiento o salida y los dispositivos se ven obligados a descartar tráfico) o por errores físicos y ruido en los enlaces de transmisión.
+- **Impacto operativo:** En aplicaciones multimedia, causa la congelación de imágenes, distorsión severa y pérdida inteligible de voz. Cargas de trabajo de misión crítica o en tiempo real experimentan fallos notables con tasas de pérdida de paquetes superiores al 0.1%.
+- **Interacción con protocolos:** En protocolos orientados a conexión y confiables como TCP, la pérdida de un paquete obliga a la retransmisión del mismo. Si el descarte es masivo (por ejemplo, mediante técnicas de control de tráfico o Policing), puede forzar retransmisiones continuas que derivan en una severa reducción del rendimiento global (fenómeno conocido como sincronización global de TCP). Por el contrario, en tráfico de tiempo real basado en UDP, el paquete simplemente se pierde definitivamente.
+
+**Rendimiento (Throughput) y Ancho de Banda (Bandwidth)**
+
+Aunque se usan frecuentemente como sinónimos, técnicamente difieren y su monitorización es vital para prever cuellos de botella:
+- **Ancho de banda (Bandwidth):** Es la capacidad máxima teórica de transmisión de un medio físico o enlace, expresada en bits por segundo (bps).
+- **Rendimiento (Throughput):** Es la tasa de transferencia de datos **efectiva** y real lograda en un momento dado de la comunicación. El rendimiento siempre es menor que el ancho de banda debido a la sobrecarga (overhead) de los encabezados de los protocolos (Ethernet, IP, TCP) y a las condiciones de latencia y pérdida de la red.
+
 **Fuentes:** [IEEE 802](https://www.ieee802.org/); [IEEE 802.3](https://www.ieee802.org/3/); [ITU: IMT-2020 e IMT-2030](https://www.itu.int/en/mediacentre/backgrounders/Pages/5G-fifth-generation-of-mobile-technologies.aspx); [ITU: marco IMT-2030](https://www.itu.int/hub/2026/12/imt-2030-framework-rapid-progress-towards-6g/); [Bluetooth SIG](https://www.bluetooth.com/specifications/); [3GPP](https://www.3gpp.org/). Cálculos y ejemplos propios.

@@ -100,4 +100,268 @@ Caso: 100 usuarios no pueden autenticarse tras cambio DNS; prioridad alta por se
 - ¿Incidente y problema? Interrupción/evento frente a causa o posible causa.
 - ¿RDP abierto a Internet recomendable? No, acceso remoto controlado.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_4](https://github.com/gabrilov/tai/blob/main/md/b4_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Administración remota
+
+La administración remota es el **conjunto de técnicas, protocolos y herramientas** que permiten a los administradores de red gestionar, configurar y supervisar dispositivos sin necesidad de acceso físico directo a los mismos. Esta capacidad resulta fundamental en entornos empresariales modernos, donde la infraestructura de red puede estar distribuida en múltiples ubicaciones geográficas, edificios o plantas, haciendo impracticable y costoso el desplazamiento físico para cada tarea administrativa.
+
+La evolución tecnológica ha transformado la administración remota de una conveniencia operativa a una **necesidad estratégica**. En organizaciones con sedes distribuidas, centros de datos remotos o infraestructuras cloud híbridas, la capacidad de gestionar dispositivos a distancia determina directamente la velocidad de respuesta ante incidentes, la eficiencia en la implementación de cambios y la capacidad de mantener niveles de servicio adecuados. Sin administración remota efectiva, problemas menores pueden escalar rápidamente debido a los tiempos de desplazamiento del personal técnico.
+
+Sin embargo, la administración remota introduce **consideraciones críticas de seguridad**. Cada mecanismo de acceso remoto constituye potencialmente un vector de ataque que podría ser explotado por actores maliciosos para comprometer dispositivos críticos de la infraestructura. Por ello, es imprescindible implementar protocolos seguros que garanticen autenticación robusta, cifrado de comunicaciones, control de acceso granular y registro exhaustivo de todas las actividades administrativas realizadas remotamente.
+
+La **diversidad de protocolos y herramientas** de administración remota responde a diferentes necesidades operativas. Mientras que protocolos como SSH proporcionan acceso interactivo seguro mediante línea de comandos para configuraciones manuales, SNMP permite la consulta automatizada de información de estado y configuración de dispositivos. Interfaces web de administración ofrecen gestión intuitiva mediante navegador, y herramientas de automatización permiten ejecutar operaciones masivas sobre múltiples dispositivos simultáneamente.
+
+La tendencia actual en administración de redes apunta hacia la **automatización progresiva** de tareas repetitivas mediante scripting y herramientas de orquestación. La gestión manual individual de cada dispositivo resulta ineficiente en redes con decenas o cientos de elementos. Scripts automatizados, plantillas de configuración y herramientas como Ansible, Python o PowerShell permiten aplicar cambios consistentes, reducir errores humanos y liberar tiempo del personal técnico para tareas de mayor valor añadido.
+
+A continuación se detallan los elementos fundamentales que componen la administración remota de dispositivos de red:
+
+| **Epígrafe** | **Contenido** |
+| --- | --- |
+| **3.3.1. SSH y acceso seguro** | Implementación de protocolos seguros para acceso remoto interactivo a dispositivos, incluyendo SSH, autenticación mediante claves públicas, deshabilitar protocolos inseguros como Telnet y configuración de acceso restringido. |
+| **3.3.2. SNMP** | Configuración y uso del Simple Network Management Protocol para monitorización y gestión de dispositivos, incluyendo versiones del protocolo, comunidades, traps y consultas de información operativa. |
+| **3.3.3. Protocolos de gestión remota** | Otros mecanismos de administración como interfaces web HTTPS, APIs REST, Netconf/Yang, consolas de gestión out-of-band y herramientas propietarias de fabricantes. |
+| **3.3.4. Automatización y scripting** | Implementación de scripts y herramientas de automatización para ejecutar tareas repetitivas, aplicar configuraciones masivas, recopilar información de múltiples dispositivos y orquestar cambios complejos de forma controlada. |
+
+La administración remota efectiva requiere un **equilibrio óptimo entre seguridad, funcionalidad y eficiencia operativa**, garantizando que los administradores pueden gestionar la infraestructura ágilmente sin comprometer la protección de los sistemas críticos.
+
+### SNMP
+
+**Arquitectura y Componentes**
+
+El modelo de gestión SNMP se basa en una arquitectura cliente-servidor compuesta por tres elementos fundamentales:
+
+1.  **Gestor SNMP (Manager):** Es la entidad central (consola de administración) que ejecuta el software de supervisión (NMS - Network Management System). Su función es consultar a los agentes, recibir alertas y procesar la información para mostrarla al administrador.
+2.  **Agente SNMP (Agent):** Es un proceso software que se ejecuta en el dispositivo gestionado (router, switch, servidor, impresora). Recopila información local sobre el estado del dispositivo y la almacena en una base de datos estructurada. Responde a las peticiones del gestor y envía alertas no solicitadas.
+3.  **MIB (Management Information Base):** Es la base de datos virtual y jerárquica que reside en el dispositivo. Define qué parámetros ("objetos gestionados") pueden ser monitorizados o configurados.
+- **Estructura:** Se organiza como un árbol invertido. Cada objeto se identifica mediante un **OID** (Object Identifier), una secuencia numérica única (ej. `1.3.6.1.2.1...`).
+- **MIB-II:** Es el estándar básico (RFC 1213) que deben soportar todos los dispositivos, incluyendo grupos como System, Interfaces o IP.
+
+**Operaciones y Mensajes SNMP**
+
+El protocolo utiliza el puerto **UDP 161** para el intercambio de mensajes de consulta/respuesta y el puerto **UDP 162** para la recepción de alertas (Traps).
+
+Las operaciones primitivas son:
+- **GET:** El gestor solicita al agente el valor de un objeto específico (ej. "¿Cuál es el uso de CPU?").
+- **GET-NEXT:** Se utiliza para recorrer secuencialmente una tabla de la MIB (ej. leer la siguiente fila de la tabla de enrutamiento).
+- **SET:** El gestor envía una orden al agente para modificar el valor de una variable (ej. "Apagar interfaz 1"). Es el mecanismo de **configuración remota**.
+- **TRAP:** El agente envía un mensaje asíncrono y no solicitado al gestor para notificar un evento crítico (ej. "Enlace caído" o "Temperatura alta").
+- **GET-BULK (SNMPv2/v3):** Permite recuperar grandes bloques de datos en una sola petición, optimizando el ancho de banda frente a múltiples `GET-NEXT`.
+
+**Versiones y Seguridad**
+
+La evolución del protocolo ha estado marcada por la necesidad de mejorar la seguridad, que era inexistente en su diseño original.
+
+| Versión | Características de Seguridad | Funcionalidad |
+| --- | --- | --- |
+| **SNMPv1** | **Inseguro**. Utiliza "comunidades" (cadenas de texto plano como contraseñas) para autenticar. Las comunidades por defecto suelen ser `public` (lectura) y `private` (escritura). No cifra los datos. | Funcionalidad básica. Contadores de 32 bits (insuficientes para redes Gigabit). |
+| **SNMPv2c** | **Inseguro**. Mantiene el esquema de comunidades de texto plano. | Introduce la operación **`GetBulk`** y contadores de 64 bits para redes de alta velocidad. |
+| **SNMPv3** | **Seguro**. Introduce el modelo **USM** (User-based Security Model). | Soporta **Autenticación** (MD5/SHA) para verificar la identidad, **Cifrado** (DES/AES) para confidencialidad y control de acceso granular. |
+
+### Protocolos de gestión remota
+
+**Protocolos de Instrumentación y Monitorización Avanzada (WMI y RMON)**
+
+Más allá del control interactivo, existen protocolos diseñados para la recolección automatizada de métricas y la gestión proactiva.
+- **WMI (Windows Management Instrumentation):**
+- Es la implementación de Microsoft del estándar WBEM (Web-Based Enterprise Management).
+- Permite obtener información detallada del estado del sistema (hardware, inventario de software, procesos) y ejecutar acciones de gestión en entornos Windows.
+- **Rendimiento:** A diferencia de SNMP, el uso intensivo de WMI puede generar una carga significativa de CPU en los equipos gestionados.
+- **RMON (Remote Monitoring):**
+- Es una extensión del protocolo SNMP (definida en RFC 1757 y RFC 2819) diseñada para mejorar la gestión de redes distribuidas y resolver problemas de escalabilidad.
+- **Funcionamiento:** Utiliza sondas o agentes inteligentes que analizan el tráfico localmente en un segmento de red. En lugar de enviar todos los datos al servidor central (lo que saturaría la red), la sonda RMON procesa la información y solo envía estadísticas acumuladas o alarmas cuando se superan ciertos umbrales.
+- **Versiones:**
+- **RMON1:** Opera en la capa 2 (Enlace), proporcionando estadísticas basadas en direcciones MAC y tramas Ethernet.
+- **RMON2:** Extiende la visibilidad a la capa 3 (Red) y superiores, permitiendo analizar el tráfico por direcciones IP y protocolos de aplicación.
+
+**Gestión de Energía y Acceso Fuera de Banda**
+
+- **WOL (Wake on LAN):**
+- Estándar que permite encender remotamente un ordenador apagado enviando una trama especial a través de la red.
+- **Requisito:** La tarjeta de red (NIC) debe ser compatible y permanecer en espera (standby) con alimentación auxiliar.
+- **Magic Packet:** El encendido se activa al recibir una trama de difusión que contiene 6 veces la dirección MAC del equipo destino, conocida como "Trama Mágica". Al operar en capa 2, normalmente no atraviesa routers (requiere forwarding dirigido para funcionar entre subredes).
+- **ACPI (Advanced Configuration and Power Interface):**
+- Especificación que permite al sistema operativo controlar la gestión de energía del hardware (suspensión, hibernación, apagado), integrándose con tecnologías como WOL para la gestión remota eficiente.
+
+### Automatización y scripting
+
+**Concepto y Beneficios de la Automatización**
+
+La automatización de redes y sistemas consiste en el uso de software para realizar tareas de gestión, configuración, pruebas y despliegue que tradicionalmente realizaban los administradores de forma manual. El objetivo no es solo la velocidad, sino la **consistencia** y la **reducción del riesgo** operativo.
+
+**Beneficios Clave:**
+- **Reducción de errores humanos:** Elimina fallos tipográficos o de procedimiento en tareas repetitivas.
+- **Escalabilidad:** Permite aplicar cambios a miles de dispositivos simultáneamente desde una ubicación central, algo inviable manualmente.
+- **Eficiencia operativa:** Libera al personal de TI de tareas tediosas (trabajo repetitivo o toil), permitiéndoles centrarse en la innovación.
+- **Cumplimiento continuo:** Asegura que los sistemas mantengan una configuración base (baseline) deseada y corrige desviaciones automáticamente (auto-remediación).
+
+**Herramientas de Scripting y Gestión de Configuración**
+
+Para implementar la automatización, se utilizan lenguajes de scripting y herramientas de gestión de configuración (CM).
+
+**1. PowerShell (Entornos Microsoft)**
+Es el marco de automatización y configuración multiplataforma de Microsoft.
+- **Cmdlets:** Los comandos en PowerShell se denominan **`cmdlets`** (pronunciado command-lets). Siguen una sintaxis `Verbo-Sustantivo` (ej. `Get-Service`, `Stop-Process`).
+- **DSC (Desired State Configuration):** Una extensión de PowerShell que permite administrar la infraestructura como código (IaC), definiendo el estado deseado de los servidores (ej. "el servicio IIS debe estar corriendo") y asegurando que se cumpla automáticamente.
+
+**2. Herramientas de Orquestación y Gestión de Configuración (CM)**
+Estas herramientas permiten definir el estado de la infraestructura de forma declarativa.
+- **Ansible:** Herramienta de automatización de código abierto que facilita el despliegue de aplicaciones y la gestión de configuraciones. Es notable por ser agentless (sin agentes), utilizando protocolos estándar como SSH para comunicarse con los nodos.
+- **Puppet / Chef / SaltStack:** Otras soluciones populares para la administración de configuraciones en sistemas Unix/Linux y Windows, que permiten la gestión centralizada y declarativa.
+
+**3. Shell Scripting (Entornos Linux/Unix)**
+El uso de scripts en **Bash** o **Perl** sigue siendo fundamental para tareas de administración local, procesamiento de logs y automatización de tareas programadas mediante `cron`.
+
+### Seguridad y detección de amenazas
+
+**Sistemas SIEM**
+
+Un sistema **SIEM** (Security Information and Event Management o Gestión de Información y Eventos de Seguridad) representa el componente analítico central en las arquitecturas de seguridad de red modernas. Esta tecnología surge de la convergencia de dos disciplinas complementarias: **SIM** (Security Information Management), enfocada en el almacenamiento, la recolección centralizada y el análisis retrospectivo de registros, y **SEM** (Security Event Management), centrada en la monitorización de la infraestructura, el análisis en tiempo real y la notificación de alertas.
+
+El objetivo fundamental de un SIEM es dotar a la organización de un repositorio centralizado que permita revisar, analizar y correlacionar los registros de auditoría y tráfico provenientes de múltiples componentes distribuidos dentro del sistema. Al centralizar esta información, los analistas de seguridad obtienen un conocimiento global de la situación (situational awareness) que sería imposible de alcanzar observando los dispositivos de red de forma aislada.
+
+### IDS e IPS
+
+**Sistema de Detección de Intrusos (IDS)**
+
+Un **IDS** (Intrusion Detection System) es un mecanismo de monitorización que analiza el tráfico de red o el comportamiento de los sistemas en busca de actividades sospechosas o violaciones de políticas, generando las alertas correspondientes.
+- **Naturaleza Pasiva:** El IDS tradicional opera "fuera de banda" (out-of-band). Se conecta típicamente a un puerto **SPAN o Mirror** en un switch, lo que le permite recibir una copia de todo el tráfico que atraviesa el punto de agregación sin interferir en el flujo real de datos.
+- **Desventajas:** Dado que no está en la línea de tránsito del tráfico (no in-line), un IDS no puede bloquear el ataque por sí mismo en tiempo real de forma directa, limitándose a alertar al administrador o al sistema de gestión de eventos (SIEM).
+- **Gestión de Alertas:** Todos los sistemas de detección generan un cierto nivel de **falsos positivos** (alertas sobre tráfico legítimo) y falsos negativos (ataques no detectados). Es necesario aplicar filtros contextuales y mantener las reglas actualizadas para evitar la "fatiga de alertas".
+- **Estándar de la Industria:** **Snort** es el sistema IDS de código abierto más común y extendido. Su eficacia se basa en un motor que utiliza un conjunto de reglas (Snort rules) que deben ser descargadas y actualizadas constantemente para identificar nuevas amenazas.
+
+**Sistema de Prevención de Intrusos (IPS)**
+
+Un **IPS** (Intrusion Prevention System) es cualquier sistema que amplía las capacidades de un IDS, añadiendo la capacidad técnica de **prevenir activamente** la intrusión intentada. 
+- **Naturaleza Activa:** A diferencia del IDS, el IPS se despliega **en línea** (in-line). Todo el tráfico debe atravesar físicamente el dispositivo IPS antes de llegar a su destino.
+- **Acciones de mitigación:** Al detectar una amenaza, el motor IPS puede ejecutar acciones inmediatas preconfiguradas, tales como: bloquear el tráfico (drop), restablecer la conexión TCP (reset), o poner en cuarentena la dirección IP del atacante durante un tiempo de expiración determinado.
+- **Impacto operativo:** Al operar en línea, el IPS debe realizar el análisis a velocidades de Gigabit para no introducir latencia (cuellos de botella) en la red. Un falso positivo en un IPS es más crítico que en un IDS, ya que implica la interrupción directa de un servicio legítimo para el usuario.
+
+**Clasificación según el Método de Detección**
+
+Tanto los sistemas IDS como los IPS utilizan principalmente dos metodologías para identificar el tráfico malicioso, las cuales son complementarias en las soluciones modernas:
+
+| Método de Detección | Mecanismo de funcionamiento | Ventajas y Limitaciones |
+| --- | --- | --- |
+| **Basado en Firmas** (Signature-based) | Compara el contenido de los paquetes contra una base de datos de patrones o cadenas de bits conocidos que corresponden a ataques documentados (firmas). | Muy rápido y preciso para ataques conocidos. Sin embargo, es ineficaz frente a ataques nuevos de "día cero" (zero-day) o ante tráfico cifrado sin descifrar previamente. |
+| **Basado en Anomalías** (Anomaly-based) | Utiliza heurística, estadísticas y algoritmos (frecuentemente apoyados por Aprendizaje Automático - ML) para establecer una **línea base** de comportamiento normal. Cualquier desviación significativa dispara la alerta. | Es capaz de detectar ataques desconocidos o nuevas variantes. El inconveniente es que genera una tasa mucho mayor de falsos positivos y requiere un periodo de entrenamiento inicial. |
+
+**Arquitectura de Implementación (NIDS vs HIDS)**
+
+Dependiendo de su ubicación y alcance, los sistemas se clasifican en:
+
+1.  **NIDS / NIPS (Network-based):** Se ubican en puntos estratégicos de la infraestructura (ej. detrás del cortafuegos perimetral o en el núcleo) para monitorizar el tráfico de segmentos enteros de red. 
+2.  **HIDS / HIPS (Host-based):** Se instalan como agentes de software en estaciones de trabajo o servidores individuales (endpoints). Monitorizan el tráfico local, las llamadas al sistema operativo y las modificaciones en los archivos del sistema, proporcionando una última línea de defensa.
+
+Esquema de implementación en red:
+
+```text
+[Despliegue IDS - Pasivo/SPAN]
+                                 Copia del tráfico
+Internet ── Firewall ── Switch ══════════════════> [ NIDS (Ej. Snort) ] ──> Alertas
+                           │
+                       Servidores
+
+[Despliegue IPS - Activo/En línea]
+
+Internet ── Firewall ── [ NIPS ] ── Switch ── Servidores
+                    (Filtra y bloquea)
+```
+
+### Sistemas SIEM
+
+**Funciones y Capacidades Técnicas del SIEM**
+
+Las normativas y marcos de seguridad, como los controles de la familia Audit and Accountability (AU) e Incident Response (IR) del NIST SP 800-53, definen las capacidades técnicas críticas que todo SIEM debe proporcionar:
+- **Ingesta y Revisión Centralizada:** El sistema debe proveer la capacidad de recolectar masivamente eventos generados por dispositivos de red (cortafuegos, routers), servidores, endpoints y aplicaciones. Esta recolección se apoya frecuentemente en el envío de registros mediante protocolos como **Syslog** (formateados a menudo bajo estándares estructurados como CEF o Common Event Format) o flujos estadísticos (NetFlow).
+- **Correlación de Eventos:** Es el motor lógico que diferencia a un SIEM de un simple servidor de logs. La correlación consiste en integrar los procesos de revisión y análisis de registros dispares para investigar y responder automáticamente a indicios de actividades ilícitas, no autorizadas o inusuales. Un evento aislado (como un intento fallido de inicio de sesión) puede no ser indicativo de un ataque, pero si el SIEM correlaciona miles de fallos en distintas máquinas seguidos de un inicio de sesión exitoso y la escalada de privilegios en el Directorio Activo, el motor lo identificará como un ataque de fuerza bruta exitoso.
+- **Detección Automatizada y Análisis de Comportamiento:** Las soluciones SIEM modernas (como Microsoft Sentinel) incorporan algoritmos de aprendizaje automático (Machine Learning) y herramientas de automatización para revisar de forma continua los registros. Estos sistemas generan alertas basadas en el análisis de desviaciones frente a unas líneas base (baselines) de comportamiento previamente establecidas para los usuarios, la red y las aplicaciones.
+- **Integración y Contextualización Avanzada:** Para reducir los falsos positivos y mejorar la capacidad de identificar actividades inapropiadas, el SIEM integra el análisis de los logs con datos externos. Esta información de contexto incluye la integración de inteligencia de amenazas (Threat Intelligence), resultados de escaneos de vulnerabilidades y datos de rendimiento de la red.
+- **Apoyo a la Respuesta ante Incidentes:** Las plataformas analíticas del SIEM son la base para establecer una capacidad operativa eficaz de manejo de incidentes. Priorizan las alertas generadas por urgencia y severidad (reducción de ruido), permitiendo a los defensores centrar los esfuerzos de investigación, contención y recuperación técnica ante las brechas más críticas.
+
+### Detección de tráfico malicioso
+
+**Enfoques y Técnicas de Detección**
+
+La evolución de las amenazas ha forzado la transición de un modelo puramente reactivo basado en firmas hacia sistemas dinámicos impulsados por Inteligencia Artificial y análisis de comportamiento.
+
+1.  **Inspección Profunda de Paquetes (DPI - Deep Packet Inspection):**
+    Analiza la carga útil (payload) del paquete hasta el nivel 7 del modelo OSI para identificar la aplicación subyacente y detectar patrones exactos de ataques.
+    
+2.  **Clasificación Conductual (Behavioral Classification):**
+    El cifrado masivo del tráfico web (HTTPS, TLS 1.3) impide el análisis tradicional de la carga útil mediante DPI. Para superar esta limitación, se implementan métodos inteligentes de gestión y detección basados en el comportamiento.
+- El sistema extrae características temporales y estadísticas del flujo que permanecen visibles a pesar del cifrado, como la distribución del tiempo entre llegadas de paquetes, el tamaño de los mismos y los patrones de ráfaga (burst patterns).
+- La aplicación de algoritmos de Aprendizaje Automático (Machine Learning) permite comparar estas métricas con modelos conductuales establecidos para identificar tráfico anómalo o malicioso con un alto grado de precisión.
+
+3.  **Filtrado de Reputación IP y DNS:**
+    Los dispositivos de seguridad perimetral se conectan a bases de datos globales que clasifican direcciones IP y nombres de dominio según su peligrosidad. Esto permite bloquear de forma preventiva el tráfico hacia servidores conocidos por distribuir malware o actuar como centros de Mando y Control (C&C) de botnets.
+
+**Tecnologías de Seguridad y Respuesta (XDR)**
+
+La arquitectura de defensa requiere la consolidación de eventos procedentes de diversos vectores.
+- **Sistemas XDR (Extended Detection and Response):**
+    Es la evolución natural del EDR (enfocado solo en el puesto de trabajo) y del SIEM tradicional. El XDR recolecta telemetría de múltiples recursos en toda la organización (registros de flujos de red, puntos finales, servicios en la nube e identidades) y centraliza la información en una única consola. Utiliza analítica avanzada para correlacionar eventos dispersos, reduciendo el ruido operativo de las alertas aisladas y automatizando la remediación del tráfico malicioso.
+- **Protección contra Código Malicioso (Sandboxing):**
+    Los cortafuegos de nueva generación (NGFW) incorporan funciones de Desarme y Reconstrucción de Contenido (CDR) en tiempo real y reenvían archivos sospechosos no reconocidos a entornos aislados (sandboxes) para analizar su comportamiento antes de permitir que alcancen al usuario final.
+- **DNS Sinkholing / Redirecting:**
+    Método utilizado para redirigir el tráfico dirigido a direcciones IP maliciosas hacia un entorno controlado (sumidero) por razones de seguridad. Permite analizar el comportamiento anómalo y evitar que las máquinas infectadas contacten con sus servidores atacantes.
+
+**Amenazas y Ataques Frecuentes en Redes**
+
+La detección de tráfico debe hacer frente a una amplia taxonomía de ataques dirigidos contra las comunicaciones de la red corporativa.
+
+| **Tipo de Ataque** | **Descripción y Mecanismo de Acción** |
+| --- | --- |
+| **Eavesdropping / Sniffing** | Ataque pasivo que compromete la confidencialidad. Consiste en la intercepción y obtención de información sin modificarla, mediante el uso de herramientas que capturan el tráfico que transita por un medio compartido (ej. redes inalámbricas o hubs). |
+| **Spoofing (MAC / IP)** | Ataque de suplantación de identidad. El atacante falsifica su dirección origen (IP o MAC) dentro de las cabeceras de red para sortear controles de acceso (ACLs) basados en listas blancas o hacerse pasar por una entidad de confianza. |
+| **Pharming** | Ataque que compromete la resolución de nombres. Consiste en manipular o corromper un servicio de infraestructura como DNS (DNS cache poisoning) para redirigir el tráfico del usuario hacia una página web falsa predeterminada por el atacante, simulando ser la original. |
+| **Phishing** | Fraude basado en ingeniería social y suplantación. Se envía un mensaje (habitualmente correo electrónico) haciéndose pasar por una entidad de confianza para solicitar datos personales, contraseñas o datos bancarios de la víctima. |
+| **Ransomware** | Código malicioso (malware) diseñado para secuestrar información. Cifra los datos del disco duro de la víctima o bloquea el acceso al sistema, exigiendo un pago económico (rescate) a cambio de la clave de descifrado. |
+| **Hoax** | Alarma falsa o bulo. Es un mensaje inofensivo distribuido por correo electrónico que alerta sobre un problema informático inexistente con la intención de engañar al usuario para que realice acciones perjudiciales en su sistema o reenvíe el mensaje masivamente. |
+
+### Respuesta ante incidentes
+
+**Fases del Proceso de Respuesta a Incidentes**
+
+Una gestión eficaz de respuesta a incidentes no se improvisa bajo ataque, sino que sigue una metodología estructurada. Según los estándares internacionales y las buenas prácticas operativas, el ciclo de vida se divide en las siguientes etapas:
+
+1.  **Preparación (Preparation):** Es la planificación de la estrategia de respuesta con base en un análisis y evaluación previa de los riesgos. Implica establecer equipos de respuesta, ubicar controles de monitorización en la red (antes de que ocurra el incidente) y garantizar que las políticas y procedimientos sean conocidos y accesibles.
+2.  **Detección y Notificación (Detection & Notification):** Utilización de alertas y herramientas de monitorización de red (como IDS o SIEM) para identificar un evento anómalo. Durante esta fase se determina quiénes deben recibir las alertas, incluyendo contingencias e informes a autoridades externas o partes interesadas (accionistas, clientes, policía) si el incidente lo requiere.
+3.  **Análisis y Respuesta Inicial (Analysis & Response):** Evaluación del alcance y el impacto real del incidente sin caer en el pánico ni sobrerreaccionar ante alertas menores. Permite establecer prioridades basadas en el riesgo analizado.
+4.  **Contención o Contramedidas (Containment & Countermeasures):** Ejecución de acciones inmediatas para frenar la propagación de la amenaza. Incluye el aislamiento de sistemas, servicios, subredes o sedes completas. Operativamente, el aislamiento lógico (físico o virtual de la red) suele ser preferible a la desconexión eléctrica, con el fin de preservar las evidencias forenses residentes en la memoria volátil de los equipos.
+5.  **Erradicación y Recuperación (Recovery):** Eliminación completa del componente malicioso y restauración paulatina de los servicios a un estado seguro y operativo. Es imperativo asegurar de manera estricta que no se están restaurando los sistemas a partir de copias de seguridad (backups) que ya hubieran sido alteradas o infectadas por el atacante. Durante esta fase se bloquean direcciones IP y protocolos a corto plazo para mitigar reincidencias.
+6.  **Seguimiento y Lecciones Aprendidas (Follow-Up):** Documentación exhaustiva de todo el evento. Se evalúa el impacto total con los directivos y se extraen lecciones para mejorar los procesos de investigación, actualizar las firmas de detección y refinar las políticas de infraestructura.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b4_5](https://github.com/gabrilov/tai/blob/main/md/b4_5.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### Autenticidad, trazabilidad y no repudio
+
+**Trazabilidad [T]**
+
+**Definición normativa (Anexo IV, RD 311/2022):**
+
+**Explicación.** La trazabilidad garantiza que es posible reconstruir el historial de acciones realizadas sobre un sistema o sobre la información, vinculando cada acción a un sujeto identificado. Es el fundamento de los registros de auditoría y de la rendición de cuentas.
+
+Se distingue de la autenticidad en que la autenticidad acredita el origen en el momento del acceso o comunicación, mientras que la trazabilidad permite reconstruir a posteriori qué hizo cada entidad y cuándo.
+
+**Amenazas típicas:**
+
+- Borrado o manipulación de registros de actividad (log tampering).
+- Accesos con cuentas compartidas o anónimas que impiden la atribución.
+- Ausencia o deficiencia de registros de auditoría.
+
+**Medidas ENS asociadas (ejemplos):**
+
+- op.exp.8 — Registro de la actividad (activado por dimensión T; escala hasta correlación automática de eventos en ALTO).
+- op.acc.1 — Identificación (por dimensiones T y A; identificador único por entidad).
+- op.acc.4 — Proceso de gestión de derechos de acceso.
+- mp.info.3 — Firma electrónica (por dimensiones I y A).
+- mp.info.4 — Sellos de tiempo (solo exigible en nivel ALTO de trazabilidad).
+
+**Relación con el artículo 24.** El artículo 24 del RD 311/2022 (Registro de actividad y detección de código dañino) concreta la exigencia de trazabilidad como requisito mínimo: «cada usuario que acceda al sistema de información deberá estar identificado de forma única, de modo que se sepa, en todo momento, quién recibe derechos de acceso, de qué tipo son éstos, y quién ha realizado una determinada actividad».
+
 **Fuentes:** [ENS, RD 311/2022](https://www.boe.es/eli/es/rd/2022/05/03/311); [CCN-STIC serie 800](https://www.ccn-cert.cni.es/es/series-ccn-stic/guias/series-ccn-stic/800-guia-esquema-nacional-de-seguridad.html); [NIST AES FIPS 197](https://csrc.nist.gov/pubs/fips/197/final); [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final); [eIDAS](https://eur-lex.europa.eu/eli/reg/2014/910/oj); [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final); [Uptime Institute: clasificación Tier](https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/). Ejemplos propios.

@@ -216,4 +216,119 @@ En cliente Windows, comprobar eventos, versión, perfil, certificados, configura
 9. ¿Qué comando informa espacio de sistemas de archivos Linux? df.
 10. ¿Un AAB equivale necesariamente a APK instalado? No, es formato de publicación.
 
+## Ampliación técnica y conceptual
+
+Los siguientes apartados son una selección adaptada de material con autorización expresa de distribución (licencia MIT). Complementan el desarrollo anterior; no sustituyen las fuentes oficiales del tema.
+
+**Fuente de los apartados siguientes:** [Gabrilov / tai, b2_4](https://github.com/gabrilov/tai/blob/main/md/b2_4.md), Copyright (c) 2026 Gabrilov, licencia MIT. Adaptación y selección para esta edición.
+
+### ReFS (Resilient File System)
+
+**Arquitectura y características de resiliencia**
+
+A diferencia de NTFS, que basa la integridad de sus metadatos en un registro de transacciones (journaling), la arquitectura de ReFS organiza sus metadatos y archivos en tablas, operando con un enfoque similar al de una base de datos relacional. 
+
+Las bases tecnológicas que dotan a ReFS de su alta tolerancia a fallos son:
+- **Sumas de verificación (Checksums / Integrity-streams)**: ReFS emplea sumas de verificación de forma predeterminada e inherente para todos sus metadatos, y ofrece la opción de activarlas también para los datos de los archivos. Esto le permite detectar corrupciones silenciosas de forma fiable e inmediata.
+- **Integración con Espacios de Almacenamiento (Storage Spaces)**: Cuando ReFS detecta una corrupción mediante un checksum defectuoso en un volumen configurado con paridad o espejo (RAID por software), se comunica automáticamente con el proveedor de almacenamiento subyacente para reparar la corrupción en línea, utilizando una copia alternativa e intacta de los datos sin requerir tiempo de inactividad.
+- **Escáner de integridad proactivo (Scrubber)**: ReFS introduce una rutina en segundo plano que analiza periódicamente el volumen validando los datos para identificar corrupciones latentes y desencadenar su reparación preventiva antes de que ocurra un fallo de lectura crítico.
+- **Salvamento de datos (Salvaging data)**: En caso extremo de que un volumen se corrompa y no exista una copia alternativa para su reparación, ReFS encapsula y aísla la parte dañada, eliminándola del espacio de nombres pero manteniendo el resto del volumen montado y en línea.
+
+### Shell y utilidades
+
+**Utilidades y herramientas del sistema**
+
+El entorno UNIX se apoya en el principio de disponer de pequeñas herramientas especializadas. Algunas de las más relevantes para la manipulación de texto y flujos son:
+
+| **Herramienta** | **Descripción y función principal** |
+| --- | --- |
+| `grep` | Busca un patrón o expresión regular en el contenido de uno o más archivos. |
+| `fgrep` | Busca cadenas literales (varios patrones). Es más rápida y no admite regex. |
+| `egrep` | Incorpora las ventajas de grep y fgrep soportando expresiones extendidas. |
+| `tee` | Descompone la entrada en dos flujos: la salida estándar y hacia un fichero. |
+| `wc` | Cuenta el número de caracteres (`-m`), líneas (`-l`), o palabras (`-w`). |
+| `vi` / `vim` | Editor de texto de consola, compacto, universal y altamente versátil. |
+
+Además de `vi` o su versión mejorada `vim`, la consola de UNIX/Linux cuenta con otros editores de texto como `nano` (basado en Curses, minimalista), `pico`, `joe`, `ed` (de gran utilidad en equipos con muy pocos recursos) o entornos complejos como `emacs`.
+
+### Gestión de energía
+
+**El estándar ACPI y los estados del sistema**
+
+Para orquestar estas políticas, el sistema operativo depende de una capa de hardware que cumpla con la especificación **ACPI** (Advanced Configuration and Power Interface), la cual forma parte integral del estándar moderno UEFI. ACPI define jerárquicamente distintos niveles de energía tanto para los dispositivos individuales (estados de D0, totalmente encendido, a D3, totalmente apagado) como para el sistema global.
+
+Los estados del sistema global se codifican desde S0 hasta S5, presentando el siguiente comportamiento operativo:
+
+| **Estado ACPI** | **Consumo y características principales** | **Proceso de reanudación de software** |
+| --- | --- | --- |
+| S0 (Totalmente encendido) | Consumo máximo. Operación normal. (Incluye la variante Modern Standby o S0 Low Power Idle). | No aplicable. |
+| S1 - S3 (Suspensión / Sleep) | Consumo reducido (en S3 la CPU está apagada). Mantiene energía para preservar la memoria RAM. | El sistema se reanuda exactamente donde se dejó (retorna a S0). |
+| S4 (Hibernación) | Corriente mínima. El administrador de energía guarda la memoria comprimida en el disco duro. | El sistema se reinicia desde el archivo de hibernación y retorna a S0. |
+| S5 (Totalmente apagado / Off) | Corriente mínima de mantenimiento para el botón de encendido y circuitos de reactivación. | Requiere un arranque completo del sistema (System boot). |
+
+**Estrategias de optimización energética en el núcleo**
+
+Para evitar que el procesador desperdicie ciclos de reloj y consuma energía innecesariamente durante los periodos de inactividad humana o lógica, los sistemas operativos implementan estrategias avanzadas:
+- **Agrupación de temporizadores y suspensión de tics**: Arquitecturas modernas, a partir de Windows 7, logran extender los tiempos de inactividad de la CPU omitiendo los tics regulares del reloj del sistema (skipping clock ticks) y agrupando múltiples temporizadores de software (coalescing software timers) para procesarlos en bloque. Adicionalmente, el núcleo puede "aparcar" lógicamente (parking) núcleos de CPU completos cuando la carga del sistema no requiere su uso.
+- **Standby Conectado (Modern Standby)**: Consiste en una variante de bajo consumo del estado operativo S0 (S0 Low Power Idle). Substituye a la suspensión tradicional (Legacy Standby, S3) permitiendo que el equipo mantenga la conectividad de red y procese tareas críticas en segundo plano, imitando el comportamiento de los teléfonos inteligentes.
+- **Optimizaciones nativas en movilidad (Android)**: El ecosistema Android aborda la eficiencia mediante la integración profunda del modo **Doze** (para forzar la inactividad de la plataforma de manera estricta) y gestores limitadores para procesos en segundo plano (App background behavior trackers).
+- **Cambio de paradigma en la compilación (ART)**: En sistemas Android, el reemplazo de la máquina virtual Dalvik por **ART (Android Runtime)** introdujo la compilación **AOT (Ahead-Of-Time)**. Al traducir el bytecode de la aplicación a instrucciones de máquina nativas de forma persistente durante el proceso de instalación, se elimina la pesada carga de traducción en tiempo de ejecución (JIT), reduciendo notablemente el trabajo sostenido de la CPU y mejorando drásticamente la duración de la batería.
+
+### Interfaz táctil
+
+**El cambio de paradigma y la simulación de entrada**
+
+En un entorno de sistema operativo móvil, el usuario ya no introduce órdenes mediante periféricos externos, sino que interactúa directamente ejecutando gestos táctiles sobre la propia pantalla, tales como presionar (pressing) y deslizar los dedos (swiping). 
+
+A nivel de hardware y software, esta evolución provocó la paulatina desaparición de los teclados físicos integrados (propios de las primeras generaciones de teléfonos inteligentes), delegando al sistema operativo la tarea de **simular un teclado virtual** directamente sobre la pantalla táctil. La introducción del soporte **multi-táctil** supuso otro avance crítico, permitiendo al núcleo del sistema operativo interpretar la entrada de datos a través de gestos simultáneos realizados con uno o más dedos.
+
+**Implementación en los principales Sistemas Operativos**
+
+La integración de la interfaz táctil requirió que los desarrolladores de sistemas operativos adaptaran sus arquitecturas internas y proporcionaran nuevas bibliotecas o frameworks de desarrollo:
+- **iOS (Apple)**: Para dotar a su ecosistema de capacidades táctiles, Apple desarrolló **Cocoa Touch**. Se trata de una Interfaz de Programación de Aplicaciones (API) basada en el lenguaje Objective-C, que proporciona los frameworks necesarios para el desarrollo de aplicaciones nativas. Su principal diferencia funcional respecto a la API de escritorio tradicional (Cocoa) radica en que Cocoa Touch está construida explícitamente para soportar las características de hardware exclusivas de la movilidad, destacando el control exhaustivo de la pantalla táctil.
+- **Microsoft Windows**: El soporte para hardware multi-táctil se introdujo de manera oficial en la arquitectura de **Windows 7**, sentando las bases para una interacción mediante gestos complejos. Posteriormente, con **Windows 8**, Microsoft implementó una arquitectura de aplicaciones universales e introdujo la interfaz **Modern UI**, diseñada desde cero para optimizar el espacio de trabajo y ofrecer una experiencia fluida tanto mediante el uso del ratón tradicional como con pantallas táctiles.
+- **BlackBerry OS**: Aunque la compañía RIM (Research In Motion) destacó por periféricos físicos propios como el trackwheel, trackball o touchpad, su sistema operativo móvil evolucionó para ofrecer soporte integral a pantallas táctiles, combinando la entrada táctil con sus herramientas clásicas de navegación.
+
+### Conectividad
+
+**Tecnologías de redes inalámbricas (Wi-Fi)**
+
+Para garantizar un acceso seguro a Internet y a recursos internos, los sistemas operativos móviles implementan de forma nativa estándares avanzados de la industria en sus pilas de red:
+- **Entornos Empresariales**: Se proporciona soporte integral para el protocolo **WPA2-Enterprise** (basado en el estándar 802.11i), el cual se integra con servidores de autenticación RADIUS y emplea cifrado autenticado **AES-128-CCM**. Adicionalmente, sistemas como iOS admiten implementaciones robustas de autenticación inalámbrica 802.1X, incluyendo EAP-TLS, EAP-TTLS y PEAP.
+- **WPA3 y evolución criptográfica**: En arquitecturas modernas (como Android 10 y superiores), se integra el estándar WPA3. En su variante personal, reemplaza la obsoleta clave precompartida (PSK) por la **Autenticación Simultánea de Iguales (SAE)**, previniendo los ataques de diccionario offline. En su variante empresarial, ofrece un modo de seguridad superior de 192 bits.
+- **Redes Públicas**: Para proteger la privacidad en entornos abiertos (como redes de cafeterías o aeropuertos) donde no hay contraseñas, los sistemas operativos móviles implementan el estándar **Wi-Fi Enhanced Open**, fundamentado tecnológicamente en **OWE** (Opportunistic Wireless Encryption o Cifrado Inalámbrico Oportunista).
+
+**Privacidad y mitigación de rastreo**
+
+Un desafío arquitectónico crítico en la conectividad móvil es evitar el rastreo persistente del usuario mediante la interceptación pasiva de las señales emitidas por sus antenas inalámbricas. 
+- **Aleatorización de direcciones MAC**: Cuando un dispositivo móvil sondea el aire buscando redes conocidas, no transmite la dirección física (MAC) real grabada en su hardware. En su lugar, el sistema operativo genera y transmite direcciones MAC aleatorias. En el ecosistema iOS, estos sondeos se categorizan técnicamente como **PNO** (Preferred Network Offload, ejecutados cuando el procesador duerme) y **ePNO** (enhanced PNO, relacionados con servicios de localización). En plataformas Android recientes, esta aleatorización se aplica por defecto tanto en las solicitudes de sondeo (probe requests) como al mantener la conexión.
+- **Privacidad DNS**: Para evitar la filtración de consultas de dominio por parte de la red celular o Wi-Fi local (DNS query leakage), el sistema operativo incorpora soporte estructurado para **DNS sobre TLS** (DNS over TLS), permitiendo a los administradores forzar su uso e impedir alteraciones manuales.
+
+**Interconexión local, celular y provisión**
+
+La interacción del dispositivo móvil con su entorno cercano y remoto exige la gestión de múltiples protocolos inalámbricos integrados:
+- **Bluetooth y ecosistemas locales (AirDrop)**: La especificación **Bluetooth Low Energy (BLE)** se utiliza para mantener un descubrimiento eficiente de dispositivos con un impacto energético casi nulo. En funciones como AirDrop de Apple, la arquitectura utiliza BLE para emitir anuncios cifrados y realizar el emparejamiento out-of-band, pero delega la transmisión pesada de archivos estableciendo una red **Wi-Fi peer-to-peer** directa entre ambos equipos, prescindiendo totalmente de puntos de acceso externos.
+- **Conectividad Celular**: Frente a amenazas como las Estaciones Base Falsas (FBS o Stingrays), el núcleo de red del sistema implementa barreras lógicas para asegurar que el tráfico tradicional de voz y SMS permanezca siempre cifrado en el aire frente a interceptaciones.
+- **Provisión automatizada mediante NFC**: Ampliamente utilizado en sincronizaciones de pago, el chip NFC (Near Field Communication) permite en entornos empresariales el alta automatizada (MDM) de terminales. Al escanear una etiqueta NFC, el sistema operativo inyecta directamente credenciales de Extensible Authentication Protocol (EAP) y certificados para conectarse a redes protegidas sin ninguna intervención manual del empleado.
+
+### Android
+
+**Kernel Linux modificado**
+
+El sistema operativo Android no emplea un núcleo desarrollado desde cero, sino que está construido y fundamentado sobre el **núcleo Linux**, operando bajo una arquitectura de tipo **monolítico**. Sin embargo, para adaptar este sistema diseñado originalmente para servidores y equipos de escritorio a las estrictas limitaciones de los dispositivos móviles (batería finita, escasez de memoria RAM y procesadores menos potentes), Google implementó una serie de modificaciones estructurales profundas en su código.
+
+(Nota académica: Para proporcionar una visión didáctica, rigurosa y exhaustiva orientada a la preparación del examen sobre las alteraciones específicas de Android, se incluye a continuación información sobre componentes arquitectónicos propios —como Wakelocks, Ashmem y el Low Memory Killer—. Esta información tecnológica fundamental en el ámbito de la movilidad es ajena a las fuentes documentales proporcionadas, las cuales se centran en el Linux estándar y sólo mencionan de forma oficial el sistema de archivos `binderfs` integrado. Se indica para que el candidato pueda verificar estos conceptos independientes si lo desea).
+
+### Historia y versiones de Android
+
+**Orígenes y la Open Handset Alliance**
+
+El ecosistema Android fue concebido originalmente por Android Inc., una compañía fundada en el año 2003 en Palo Alto, California, por Andy Rubin, Rich Miner, Nick Sears y Chris White. Su propósito fundacional era el desarrollo de software flexible y actualizable orientado inicialmente a dispositivos móviles.
+
+El hito que determinó su expansión global se produjo en julio de 2005, cuando la multinacional Google adquirió Android Inc.. Durante esta etapa temprana, la diseñadora Irina Blok creó el célebre logotipo del sistema, protagonizado por un androide verde apodado comercialmente "Andy".
+
+La presentación en sociedad del sistema operativo se formalizó el 5 de noviembre de 2007, anuncio que coincidió con la fundación de la **Open Handset Alliance (OHA)**. Este consorcio, integrado por 78 compañías del sector del hardware, software y telecomunicaciones (incluyendo a fabricantes clave como HTC, Motorola, Samsung y LG), estableció como objetivo primordial el desarrollo de estándares abiertos para dispositivos móviles.
+
+El primer teléfono móvil disponible en el mercado equipado con el sistema operativo Android fue el **HTC Dream**, lanzado oficialmente el 22 de octubre de 2008.
+
 **Fuentes:** [Microsoft Learn, documentación Windows](https://learn.microsoft.com/en-us/windows/); [Microsoft, NTFS](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview); [Linux Kernel Documentation](https://docs.kernel.org/); [The Open Group, UNIX](https://www.opengroup.org/openbrand/register/); [Android Open Source Project](https://source.android.com/docs/core/architecture); [Apple Platform Security](https://support.apple.com/guide/security/welcome/web).
